@@ -21,6 +21,16 @@ on:
       - '.github/workflows/**'
   pull_request:
     branches: [main]
+    # Daily automation/event-data PRs touch only these generated files. They are
+    # opened by github-actions[bot], so GitHub holds their pull_request run for
+    # approval; it expires after auto-merge and shows up as a failed Check.
+    # fetch-events.yml already dispatches this workflow on that branch, which
+    # publishes the Required Check status. A human PR that changes only these
+    # files can run this workflow manually (workflow_dispatch) for the status.
+    paths-ignore:
+      - 'data/seen_events.json'
+      - 'public/data/events.json'
+      - 'public/data/event-embeddings.json'
 
 permissions:
   contents: read
