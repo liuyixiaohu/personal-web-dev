@@ -18,7 +18,7 @@
     "check:all": "npm run check && npm run lint:design && npm run format:check && npm run test:unit && npm run build && npm run test:journey && npm run test:event-data"
   },
   "dependencies": {
-    "@astrojs/mdx": "^6.0.1",
+    "@astrojs/mdx": "^7.0.8",
     "@astrojs/sitemap": "^3.7.6",
     "@astrojs/svelte": "^8.1.2",
     "@huggingface/transformers": "^3.8.1",
