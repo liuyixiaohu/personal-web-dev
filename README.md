@@ -72,7 +72,9 @@ native platforms:
   Cloudflare `NOTIFY_SECRET`)
 - Resend API key: Sending access only, restricted to `kunli.co`
 
-`RESEND_API_KEY` never enters GitHub. Existing `LUMA_API_URL`, `GEMINI_API_KEY`,
+`RESEND_API_KEY` never enters GitHub. Existing `LUMA_API_URL`,
+`CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN` (for Workers AI event
+summaries, see [`docs/event-intent-and-summaries.md`](docs/event-intent-and-summaries.md)),
 Google credentials, KV bindings, and feedback storage are separate and are not
 reused by this feature.
 
