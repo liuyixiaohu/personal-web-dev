@@ -2,10 +2,14 @@ name: Fetch Events
 
 on:
   schedule:
-    # 02:38 UTC = 7:38 PM PDT. Uncommon, off-the-hour minute to dodge
+    # 07:15 UTC targets ~11:15 PM PST (12:15 AM PDT). GitHub-scheduled runs
+    # routinely land 30-40+ minutes late, so this lands near midnight Pacific
+    # on the typical day. The cron is interpreted in UTC, so the Pacific-time
+    # landing drifts ~1 hour later during PDT (~00:15 AM PDT baseline, closer
+    # to 01 AM PDT with the usual delay). We accept that seasonal drift rather
+    # than editing the cron at each DST transition. Off-the-hour minute dodges
     # GitHub's top-of-hour cron queue contention (recommended by GH docs).
-    # Switch to 03:38 UTC after DST ends in November so PST landings stay near 7 PM PT.
-    - cron: '38 2 * * *'
+    - cron: '15 7 * * *'
   workflow_dispatch: {}
 
 permissions:
