@@ -3,8 +3,14 @@ name: Notify Event Subscribers
 on:
   workflow_dispatch: {}
   schedule:
-    # Daily fallback if the event-update automation could not dispatch this workflow.
-    - cron: '47 4 * * *'
+    # Daily fallback if the event-update automation could not dispatch this
+    # workflow. 09:05 UTC = ~01:05 AM PST (02:05 AM PDT), a safe margin after
+    # the Fetch Events run that targets midnight Pacific. Fallback-only runs
+    # dispatch emails during Pacific off-hours and subscribers read them the
+    # next morning; the primary path (dispatched from fetch-events.yml once
+    # the event-data PR merges) still handles delivery on normal days.
+    # Off-the-hour minute dodges GitHub's top-of-hour cron queue contention.
+    - cron: '5 9 * * *'
 
 permissions:
   contents: read
