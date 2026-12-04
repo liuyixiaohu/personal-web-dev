@@ -110,7 +110,11 @@
   // record is deleted once the start day has passed.
   onMount(async () => {
     try {
-      const resp = await fetch(DATA_URL);
+      // Always revalidate with the server (a cheap 304 when unchanged). The
+      // /data/* Cache-Control allows stale-while-revalidate, which otherwise
+      // lets a browser that visited before the nightly refresh keep showing
+      // the previous day's catalog (and the stale banner) for up to an hour.
+      const resp = await fetch(DATA_URL, { cache: 'no-cache' });
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
       const data: EventData = await resp.json();
 
