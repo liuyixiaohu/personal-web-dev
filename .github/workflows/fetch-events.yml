@@ -6,8 +6,10 @@ on:
     # Worker (personal-web-console/workers/jobs-cron), which dispatches this
     # workflow at 9 PM Pacific year-round, because GitHub's own scheduler ran
     # hours late and skipped days. 05:00 UTC = 9 PM PST (10 PM PDT); GitHub
-    # usually lands it later still. A backup run after the Worker's run usually finds
-    # no changes and exits without a commit or subscriber email.
+    # usually lands it later still. The `check-freshness` job below skips this
+    # scheduled run when public/data/events.json was refreshed in the last
+    # 12 hours, so subscribers get at most one email per day. If the primary
+    # run failed or never landed, events.json is stale and this backup proceeds.
     - cron: '0 5 * * *'
   workflow_dispatch: {}
 
@@ -21,7 +23,56 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  check-freshness:
+    runs-on: ubuntu-latest
+    outputs:
+      proceed: ${{ steps.check.outputs.proceed }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Decide whether to run
+        id: check
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          # workflow_dispatch (primary path from the Cloudflare Worker, or a
+          # manual rerun) always proceeds; only the scheduled backup is gated.
+          if [ "$EVENT_NAME" != "schedule" ]; then
+            echo "Trigger is $EVENT_NAME; proceeding."
+            echo "proceed=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          age_seconds=$(python3 - <<'PY'
+          import json
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          data = json.loads(Path("public/data/events.json").read_text())
+          updated_at = datetime.fromisoformat(data["updated_at"])
+          now = datetime.now(timezone.utc)
+          print(int((now - updated_at).total_seconds()))
+          PY
+          )
+
+          echo "events.json age: ${age_seconds}s"
+
+          # 12 hours. Primary runs at 05:00 UTC; GitHub's scheduler lands this
+          # backup 6-11 hours later, so a successful primary is always inside
+          # this window. A skipped or failed primary leaves updated_at >24h
+          # old, which puts the backup back in charge.
+          if [ "$age_seconds" -lt 43200 ]; then
+            echo "Primary refresh is fresh (< 12h). Skipping backup run."
+            echo "proceed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "events.json is stale (>= 12h). Backup run proceeding."
+            echo "proceed=true" >> "$GITHUB_OUTPUT"
+          fi
+
   fetch:
+    needs: check-freshness
+    if: needs.check-freshness.outputs.proceed == 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
