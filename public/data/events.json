@@ -1,762 +1,40 @@
 {
-  "updated_at": "2026-12-09T18:44:17.466509+00:00",
-  "previous_updated_at": "2026-12-09T05:00:40.881931+00:00",
+  "updated_at": "2026-12-10T05:00:47.425522+00:00",
+  "previous_updated_at": "2026-12-09T18:44:17.466509+00:00",
   "new_event_ids": [
-    "evt-AzajZwCZslbzzgA",
-    "evt-CbBnMSxHxLQ9V1s",
-    "evt-CbMZMcQTOT6EKGI",
-    "evt-ComnMOYbE461prp",
-    "evt-EyDWLBJWELuLwts",
-    "evt-KUdfJrYwlFFDqWJ",
-    "evt-NBNMczmR2lAyrOb",
-    "evt-bB2HHOxTasC1IT3",
-    "evt-dFyp5Ua9355VoAR",
-    "evt-j5pewdfGJe542XA",
-    "evt-pi07y5nHaCwnF28",
-    "evt-wSsLxaESFH7vUzY",
-    "evt-z9jLh9TgFUyG59i"
+    "evt-2ZR3KTMmb4OCDGM",
+    "evt-5AYlBzv65f2F9yV",
+    "evt-6qHokVG2Xfk4AH0",
+    "evt-760lSFSkdEIPzg4",
+    "evt-9AXFZgNDl6buSIl",
+    "evt-AB5WuzkQAK9qbqv",
+    "evt-AtM5JhyoErPe8ol",
+    "evt-B9RhDaMRzWinBd0",
+    "evt-BpnKEYXgFYNWvyd",
+    "evt-HSQHsg5O6k19Adj",
+    "evt-ICQAl7kQ4nsa1h0",
+    "evt-NtQIdTMEFKJt9Xu",
+    "evt-PwWXZZ8BQ2kVcd6",
+    "evt-Ty4fJl3fIfncM9k",
+    "evt-XW3bzGmA19lZOqi",
+    "evt-aPSx3Xo23LmSBRx",
+    "evt-bx9p3KsogAGGBQ6",
+    "evt-h1AXLmbLIePBN8x",
+    "evt-h5zgdRxS6pb8MUL",
+    "evt-ixWM6xWLJL6S3ll",
+    "evt-jr7VXe6lxskfJ7T",
+    "evt-mgDaqfPoUn2DWsV",
+    "evt-oqZup9HfigJBJ1h",
+    "evt-qW4EBH6L8ETfhOs",
+    "evt-rMqCYNNk2EEVsXE",
+    "evt-s1iSknXN1KEP8Nl",
+    "evt-tdybfDjx37sLQtC",
+    "evt-uVFxyrsBep4Iwvr",
+    "evt-v3DA7QN5SNn2y1a",
+    "evt-vubbmpqKL47WG3B",
+    "evt-xD9A3zdm0QdgSLu"
   ],
   "events": [
-    {
-      "api_id": "evt-qYgIBxaZoA9w99O",
-      "name": "AI INFRA SUMMIT 6",
-      "url": "https://lu.ma/aiinfra6",
-      "start_at": "2026-12-09T16:30:00.000Z",
-      "end_at": "2026-12-10T05:00:00.000Z",
-      "timezone": "America/Los_Angeles",
-      "location": "San Francisco, CA",
-      "geo": {
-        "city": "San Francisco",
-        "region": "California",
-        "region_short": "CA",
-        "country_code": "US",
-        "latitude": 37.74697745443855,
-        "longitude": -122.38586390537102
-      },
-      "location_type": "offline",
-      "calendar_name": "Ignite Community",
-      "host_names": [
-        "Ylla Chavez",
-        "Bill Barry",
-        "Brandon Omoregie",
-        "Serena Yu",
-        "Troy Runsten",
-        "Gracelyn Pham",
-        "Sarah Kumar",
-        "Maggie Zheng"
-      ],
-      "guest_count": 0,
-      "is_free": false,
-      "price_cents": 99500,
-      "price_currency": "usd",
-      "categories": [
-        "AI Events (Bay Area)"
-      ],
-      "first_seen_at": "2026-07-31T05:51:05.209398+00:00",
-      "summary": "Enterprise leaders, infrastructure providers, and developers gather to discuss AI infrastructure challenges, agentic workloads, and moving pilots into production.",
-      "summary_source_hash": "62e2b41fbc475c543f92ce825271a83ff5529d9ad7476ae30b6290e40433f43a",
-      "summary_checked_at": "2026-11-30T12:09:50.600468+00:00"
-    },
-    {
-      "api_id": "evt-pBrV8yR8End4oTl",
-      "name": "Next Version: AI For Boring Industries",
-      "url": "https://lu.ma/ncdde41v",
-      "start_at": "2026-12-09T17:00:00.000Z",
-      "end_at": "2026-12-09T19:00:00.000Z",
-      "timezone": "America/Los_Angeles",
-      "location": "San Francisco, CA",
-      "geo": {
-        "city": "San Francisco",
-        "region": "California",
-        "region_short": "CA",
-        "country_code": "US",
-        "latitude": 37.772471599999996,
-        "longitude": -122.41296140000001
-      },
-      "location_type": "offline",
-      "calendar_name": "Next Version",
-      "host_names": [
-        "Li Jiang"
-      ],
-      "guest_count": 0,
-      "is_free": true,
-      "price_cents": null,
-      "price_currency": null,
-      "categories": [
-        "AI Events (Bay Area)"
-      ],
-      "first_seen_at": "2026-12-04T04:55:08.541584+00:00",
-      "summary": null,
-      "summary_source_hash": "11732de9973bd23bbeec0b6a55d62a3ca55db0d3aba79c0dc9507a0154969a41",
-      "summary_checked_at": "2026-12-04T04:55:23.584797+00:00"
-    },
-    {
-      "api_id": "evt-kSrawMOD58DOkjJ",
-      "name": "[SF] AI Builder Tour with Bluehost, $30000 awards",
-      "url": "https://lu.ma/mw8tgeah",
-      "start_at": "2026-12-09T17:00:00.000Z",
-      "end_at": "2026-12-10T01:00:00.000Z",
-      "timezone": "America/Los_Angeles",
-      "location": "San Francisco, CA",
-      "geo": {
-        "city": "San Francisco",
-        "region": "California",
-        "region_short": "CA",
-        "country_code": "US",
-        "latitude": 37.787180301394876,
-        "longitude": -122.41901030852728
-      },
-      "location_type": "offline",
-      "calendar_name": "AICamp",
-      "host_names": [
-        "AICamp admin",
-        "Krisha Jasani"
-      ],
-      "guest_count": 0,
-      "is_free": true,
-      "price_cents": null,
-      "price_currency": null,
-      "categories": [
-        "AI Events (Bay Area)"
-      ],
-      "first_seen_at": "2026-11-19T22:54:55.969820+00:00",
-      "summary": "Entrepreneurs and developers will attend builder showcases, participate in interactive AI workshops, and compete for innovation awards.",
-      "summary_source_hash": "035378b898b55b7c6458e720535368e61095cf6a11d649b33f7ce1aee6da489f",
-      "summary_checked_at": "2026-12-04T15:59:10.692898+00:00"
-    },
-    {
-      "api_id": "evt-cOixLmji9ofL2qo",
-      "name": "CoffeeRun with AgentRun at Corgi Cafe",
-      "url": "https://lu.ma/grepai-yp91",
-      "start_at": "2026-12-09T18:00:00.000Z",
-      "end_at": "2026-12-09T20:00:00.000Z",
-      "timezone": "America/Los_Angeles",
-      "location": "San Francisco, CA",
-      "geo": {
-        "city": "San Francisco",
-        "region": "California",
-        "region_short": "CA",
-        "country_code": "US",
-        "latitude": 37.7905114,
-        "longitude": -122.40446019999999
-      },
-      "location_type": "offline",
-      "calendar_name": "Grep AI Events",
-      "host_names": [
-        "Jucely Marie Rivera",
-        "AJ Asver",
-        "Miguel Rios Berrios",
-        "Jeanette Li",
-        "Laura Dang",
-        "Samuel Rivera"
-      ],
-      "guest_count": 56,
-      "is_free": true,
-      "price_cents": null,
-      "price_currency": null,
-      "categories": [
-        "AI Events (Bay Area)"
-      ],
-      "first_seen_at": "2026-12-04T04:55:08.541584+00:00",
-      "summary": "Build agents with one-on-one help from the AgentRun team and network with other builders.",
-      "summary_source_hash": "a462755f3b4927e6abc030e6277734386568c5144f52e06042d41bc6e53a2ef7",
-      "summary_checked_at": "2026-12-04T04:55:23.584797+00:00"
-    },
-    {
-      "api_id": "evt-t5mSgDMm7wOAKfD",
-      "name": "Cold Brew, Hot Takes: Building Trust in AI for Life Sciences",
-      "url": "https://lu.ma/gru39gju",
-      "start_at": "2026-12-09T18:00:00.000Z",
-      "end_at": "2026-12-09T20:00:00.000Z",
-      "timezone": "America/Los_Angeles",
-      "location": "San Francisco, CA",
-      "geo": {
-        "city": "San Francisco",
-        "region": "California",
-        "region_short": "CA",
-        "country_code": "US",
-        "latitude": 37.789975399999996,
-        "longitude": -122.39141759999998
-      },
-      "location_type": "offline",
-      "calendar_name": "Cycore",
-      "host_names": [
-        "Kevin Barona",
-        "Michelle (Sasha) Hunt",
-        "Matt Plisky"
-      ],
-      "guest_count": 12,
-      "is_free": true,
-      "price_cents": null,
-      "price_currency": null,
-      "categories": [
-        "AI Events (Bay Area)"
-      ],
-      "first_seen_at": "2026-12-05T14:03:33.426403+00:00",
-      "summary": "Founders and operators discuss AI in life sciences, including validation and audit trails.",
-      "summary_source_hash": "9b4dec817d49afdcd83cb28ebb47accd3006d81db9b82f6f97d15f34b4ed03b3",
-      "summary_checked_at": "2026-12-05T14:03:46.394098+00:00"
-    },
-    {
-      "api_id": "evt-cEt09SZAiPnIxsV",
-      "name": "ai x bio coffee morning",
-      "url": "https://lu.ma/0m9zd5al",
-      "start_at": "2026-12-09T18:30:00.000Z",
-      "end_at": "2026-12-09T19:30:00.000Z",
-      "timezone": "America/Los_Angeles",
-      "location": "San Francisco, CA",
-      "geo": {
-        "city": "San Francisco",
-        "region": "California",
-        "region_short": "CA",
-        "country_code": "US",
-        "latitude": 37.7983069,
-        "longitude": -122.42460849999999
-      },
-      "location_type": "offline",
-      "calendar_name": "Personal",
-      "host_names": [
-        "Jialin Feng",
-        "Keanu Clark"
-      ],
-      "guest_count": 0,
-      "is_free": true,
-      "price_cents": null,
-      "price_currency": null,
-      "categories": [
-        "AI Events (Bay Area)"
-      ],
-      "first_seen_at": "2026-12-09T05:00:28.738956+00:00",
-      "summary": null,
-      "summary_source_hash": "77c38ae5ff8df428730a1bb7a93801fec112cc84c42d6d8a4d0c0f32cbf89801",
-      "summary_checked_at": "2026-12-09T05:00:41.049918+00:00"
-    },
-    {
-      "api_id": "evt-LLgVHUDmqxm5MKm",
-      "name": "Effective AI Transformation Leadership",
-      "url": "https://lu.ma/vncjriii",
-      "start_at": "2026-12-09T19:30:00.000Z",
-      "end_at": "2026-12-09T21:30:00.000Z",
-      "timezone": "America/Los_Angeles",
-      "location": "Menlo Park, CA",
-      "geo": {
-        "city": "Menlo Park",
-        "region": "California",
-        "region_short": "CA",
-        "country_code": "US",
-        "latitude": 37.45841390050185,
-        "longitude": -122.17429843412998
-      },
-      "location_type": "offline",
-      "calendar_name": "Post-Industrial Institute",
-      "host_names": [
-        "Frode Odegard"
-      ],
-      "guest_count": 0,
-      "is_free": true,
-      "price_cents": null,
-      "price_currency": null,
-      "categories": [
-        "AI Events (Bay Area)"
-      ],
-      "first_seen_at": "2026-12-04T04:55:08.541584+00:00",
-      "summary": "Executives discuss AI transformation leadership and use a scorecard to identify strengths and gaps.",
-      "summary_source_hash": "81c32341b83818adf40dffcb02b7d294c6655ddc1cb109f3e0c039eefa5f362b",
-      "summary_checked_at": "2026-12-04T04:55:23.584797+00:00"
-    },
-    {
-      "api_id": "evt-YytpgfH6oLFOzXl",
-      "name": "SF Cowork + Vibecode with Base44",
-      "url": "https://lu.ma/aisnack-jj22",
-      "start_at": "2026-12-09T20:00:00.000Z",
-      "end_at": "2026-12-10T01:00:00.000Z",
-      "timezone": "America/Los_Angeles",
-      "location": "San Francisco, CA",
-      "geo": {
-        "city": "San Francisco",
-        "region": "California",
-        "region_short": "CA",
-        "country_code": "US",
-        "latitude": 37.796653678951714,
-        "longitude": -122.39660474978217
-      },
-      "location_type": "offline",
-      "calendar_name": "AI Snack Club",
-      "host_names": [
-        "Monica Abrams",
-        "Piper Coronel",
-        "Monica Rodriguez - Base44",
-        "Base44"
-      ],
-      "guest_count": 17,
-      "is_free": true,
-      "price_cents": null,
-      "price_currency": null,
-      "categories": [
-        "AI Events (Bay Area)"
-      ],
-      "first_seen_at": "2026-12-09T05:00:28.738956+00:00",
-      "summary": null,
-      "summary_source_hash": "3d5d7e27fc913220e1dfb15dee3fb52831fce2d5c62aa314e0cb5e913b6406b1",
-      "summary_checked_at": "2026-12-09T05:00:41.049918+00:00"
-    },
-    {
-      "api_id": "evt-xHxODt6acRReMZn",
-      "name": "INFERENCE: DECEMBER // Cowork & Chill 🧑‍💻☕️",
-      "url": "https://lu.ma/3jjp66rs",
-      "start_at": "2026-12-09T22:00:00.000Z",
-      "end_at": "2026-12-10T02:00:00.000Z",
-      "timezone": "America/Los_Angeles",
-      "location": "San Francisco, CA",
-      "geo": {
-        "city": "San Francisco",
-        "region": "California",
-        "region_short": "CA",
-        "country_code": "US",
-        "latitude": 37.7939022,
-        "longitude": -122.3966443
-      },
-      "location_type": "offline",
-      "calendar_name": "Inference.net",
-      "host_names": [
-        "Victoria Liao",
-        "Sam Hogan"
-      ],
-      "guest_count": 0,
-      "is_free": true,
-      "price_cents": null,
-      "price_currency": null,
-      "categories": [
-        "Tech Events (Bay Area)"
-      ],
-      "first_seen_at": "2026-10-30T12:13:29.711167+00:00",
-      "summary": "Developers and community members gather at an open office for a casual afternoon of coworking, networking, and conversation.",
-      "summary_source_hash": "61835903d12f8215a002af700f012f1948de56336f4ac7e7e111aa8fd9b34078",
-      "summary_checked_at": "2026-12-07T16:43:25.029305+00:00"
-    },
-    {
-      "api_id": "evt-ZyHohdMlknjHaHk",
-      "name": "Founders, Inc. Frontier Preview",
-      "url": "https://lu.ma/fdotinc-frontier",
-      "start_at": "2026-12-10T00:00:00.000Z",
-      "end_at": "2026-12-10T02:00:00.000Z",
-      "timezone": "America/Los_Angeles",
-      "location": "San Francisco, CA",
-      "geo": {
-        "city": "San Francisco",
-        "region": "California",
-        "region_short": "CA",
-        "country_code": "US",
-        "latitude": 37.8069129,
-        "longitude": -122.4318963
-      },
-      "location_type": "offline",
-      "calendar_name": "Founders, Inc. Events",
-      "host_names": [
-        "Mike Shin",
-        "Founders, Inc.",
-        "haseab 🌵",
-        "Hubert Thieblot",
-        "Ruslan",
-        "Dante",
-        "Aiden Blumenstein",
-        "Furqan Rydhan",
-        "Stavan Patel",
-        "Adrianna Lakatos"
-      ],
-      "guest_count": 259,
-      "is_free": true,
-      "price_cents": null,
-      "price_currency": null,
-      "categories": [
-        "Tech Events (Bay Area)"
-      ],
-      "first_seen_at": "2026-12-04T15:58:54.409745+00:00",
-      "summary": "Attendees learn about Frontier I, a program for ambitious founders, and its vision, structure, and application process.",
-      "summary_source_hash": "add4851f8e46ec2f96adfd7f308e1ae301f1c1b74d5cf0779e1f52a0be7cd692",
-      "summary_checked_at": "2026-12-04T15:59:10.692898+00:00"
-    },
-    {
-      "api_id": "evt-ZpydpfmWPeAOfQh",
-      "name": "Anthropic x Sim Hackathon",
-      "url": "https://lu.ma/wkbxlawk",
-      "start_at": "2026-12-10T00:00:00.000Z",
-      "end_at": "2026-12-10T05:00:00.000Z",
-      "timezone": "America/Los_Angeles",
-      "location": "San Francisco, CA",
-      "geo": {
-        "city": "San Francisco",
-        "region": "California",
-        "region_short": "CA",
-        "country_code": "US",
-        "latitude": 37.777793952001794,
-        "longitude": -122.40991733899372
-      },
-      "location_type": "offline",
-      "calendar_name": "Personal",
-      "host_names": [
-        "Andrew Caslow",
-        "Emir Karabeg"
-      ],
-      "guest_count": 0,
-      "is_free": true,
-      "price_cents": null,
-      "price_currency": null,
-      "categories": [
-        "AI Events (Bay Area)"
-      ],
-      "first_seen_at": "2026-11-25T07:28:50.773254+00:00",
-      "summary": "Participants will compete in a hackathon using Claude and Sim APIs for a grand prize.",
-      "summary_source_hash": "780476d99de0b035890b01e0817d01615e9c60966bc5ac063f8b23e33e65c623",
-      "summary_checked_at": "2026-12-04T04:55:23.584797+00:00"
-    },
-    {
-      "api_id": "evt-TkMymsYRZC7Pow3",
-      "name": "Climate x AI",
-      "url": "https://lu.ma/jjt0npt1",
-      "start_at": "2026-12-10T00:00:00.000Z",
-      "end_at": "2026-12-10T02:00:00.000Z",
-      "timezone": "America/Los_Angeles",
-      "location": "San Francisco, CA",
-      "geo": {
-        "city": "San Francisco",
-        "region": "California",
-        "region_short": "CA",
-        "country_code": "US",
-        "latitude": 37.78840809496975,
-        "longitude": -122.39980943477887
-      },
-      "location_type": "offline",
-      "calendar_name": "Personal",
-      "host_names": [
-        "Climate Capital",
-        "Sundeep Ahuja",
-        "Ian Campbell",
-        "Juan Pablo Soulier"
-      ],
-      "guest_count": 120,
-      "is_free": true,
-      "price_cents": null,
-      "price_currency": null,
-      "categories": [
-        "AI Events (Bay Area)"
-      ],
-      "first_seen_at": "2026-11-25T07:28:50.773254+00:00",
-      "summary": "Industry leaders and founders will attend a fireside chat discussing artificial intelligence applications in autonomous electric aircraft perception and vision.",
-      "summary_source_hash": "b0ae4aff97ce624c4c62e5ae147e03d393a1228b6a83b1d6f2518b0b8e5287aa",
-      "summary_checked_at": "2026-12-04T04:55:23.584797+00:00"
-    },
-    {
-      "api_id": "evt-QK5F2E2Pdm3PdAx",
-      "name": "Personal AI Agents Builders Meetup # 6",
-      "url": "https://lu.ma/neh4do8p",
-      "start_at": "2026-12-10T00:00:00.000Z",
-      "end_at": "2026-12-10T01:00:00.000Z",
-      "timezone": "America/Los_Angeles",
-      "location": "San Francisco, CA",
-      "geo": {
-        "city": "San Francisco",
-        "region": "California",
-        "region_short": "CA",
-        "country_code": "US",
-        "latitude": 37.790408992023295,
-        "longitude": -122.40787070728538
-      },
-      "location_type": "offline",
-      "calendar_name": "SF Personal AI Agents",
-      "host_names": [
-        "Kaushik Immadisetty"
-      ],
-      "guest_count": 0,
-      "is_free": true,
-      "price_cents": null,
-      "price_currency": null,
-      "categories": [
-        "AI Events (Bay Area)"
-      ],
-      "first_seen_at": "2026-12-04T19:20:26.134674+00:00",
-      "summary": null,
-      "summary_source_hash": "3e1ab227ea507e815de4d3c9684a2e0b81658d1316a8ce29e55bbed695013e94",
-      "summary_checked_at": "2026-12-04T19:20:38.938130+00:00"
-    },
-    {
-      "api_id": "evt-StOqieUTTrhVjro",
-      "name": "Design Chat with John Bai, SpaceXSI",
-      "url": "https://lu.ma/john-bai-spc",
-      "start_at": "2026-12-10T00:30:00.000Z",
-      "end_at": "2026-12-10T02:00:00.000Z",
-      "timezone": "America/Los_Angeles",
-      "location": "San Francisco, CA",
-      "geo": {
-        "city": "San Francisco",
-        "region": "California",
-        "region_short": "CA",
-        "country_code": "US",
-        "latitude": 37.78120024712545,
-        "longitude": -122.39147513145556
-      },
-      "location_type": "offline",
-      "calendar_name": "South Park Commons",
-      "host_names": [
-        "South Park Commons",
-        "Soleio"
-      ],
-      "guest_count": 0,
-      "is_free": true,
-      "price_cents": null,
-      "price_currency": null,
-      "categories": [
-        "AI Events (Bay Area)"
-      ],
-      "first_seen_at": "2026-11-19T22:54:55.969820+00:00",
-      "summary": "Product designers and technologists attend a design chat exploring how emerging tools are reshaping the role, process, and craft of product design.",
-      "summary_source_hash": "569ab97dd08b8870c4eacff8242efd494e15d81c952d2390b26cb41f9ce256d4",
-      "summary_checked_at": "2026-12-04T15:59:10.692898+00:00"
-    },
-    {
-      "api_id": "evt-8GNm29y5c409jEK",
-      "name": "FULU Action Hour",
-      "url": "https://lu.ma/6el33ji9",
-      "start_at": "2026-12-10T01:00:00.000Z",
-      "end_at": "2026-12-10T04:00:00.000Z",
-      "timezone": "America/Los_Angeles",
-      "location": "San Francisco, CA",
-      "geo": {
-        "city": "San Francisco",
-        "region": "California",
-        "region_short": "CA",
-        "country_code": "US",
-        "latitude": 37.7624302,
-        "longitude": -122.4185361
-      },
-      "location_type": "offline",
-      "calendar_name": "Personal",
-      "host_names": [
-        "Egor Tsebro"
-      ],
-      "guest_count": 5,
-      "is_free": true,
-      "price_cents": null,
-      "price_currency": null,
-      "categories": [
-        "Tech Events (Bay Area)"
-      ],
-      "first_seen_at": "2026-12-08T05:00:30.896802+00:00",
-      "summary": "Attendees learn to write and provide public comments to advocate on community issues.",
-      "summary_source_hash": "55dac9082d185eda73bc56db4cffb8230803a5c2ec2334ae08b00e9d128e1f5a",
-      "summary_checked_at": "2026-12-08T05:00:42.559493+00:00"
-    },
-    {
-      "api_id": "evt-ebm1keEVHXwYOVw",
-      "name": "Holiday Networking Event",
-      "url": "https://lu.ma/ncrtetli",
-      "start_at": "2026-12-10T01:00:00.000Z",
-      "end_at": "2026-12-10T04:00:00.000Z",
-      "timezone": "America/Los_Angeles",
-      "location": "San Francisco, CA",
-      "geo": {
-        "city": "San Francisco",
-        "region": "California",
-        "region_short": "CA",
-        "country_code": "US",
-        "latitude": 37.7836677829156,
-        "longitude": -122.42277905395619
-      },
-      "location_type": "offline",
-      "calendar_name": "10X Growth Strategies",
-      "host_names": [
-        "Preethy Padmanabhan",
-        "Orbis86 | Soniya",
-        "Deep",
-        "Mohini",
-        "nitin bajaj",
-        "Tessa Zhang",
-        "Nick Abraham",
-        "Michael Noffsinger",
-        "asan"
-      ],
-      "guest_count": 516,
-      "is_free": false,
-      "price_cents": 20000,
-      "price_currency": "usd",
-      "categories": [
-        "AI Events (Bay Area)"
-      ],
-      "first_seen_at": "2026-11-14T09:18:24.440488+00:00",
-      "summary": null,
-      "summary_source_hash": "f4905707980f064fcafd57344b03162cd14c4d41dfa094f92b07a15da4ca5bab",
-      "summary_checked_at": "2026-12-06T05:00:44.081250+00:00"
-    },
-    {
-      "api_id": "evt-rD3KVMCaWTl7HgH",
-      "name": "Llama Lounge 28: The AI Startup Event Series @ Adobe SF",
-      "url": "https://lu.ma/llamalounge28",
-      "start_at": "2026-12-10T01:00:00.000Z",
-      "end_at": "2026-12-10T04:30:00.000Z",
-      "timezone": "America/Los_Angeles",
-      "location": "San Francisco, CA",
-      "geo": {
-        "city": "San Francisco",
-        "region": "California",
-        "region_short": "CA",
-        "country_code": "US",
-        "latitude": 37.77180777785154,
-        "longitude": -122.40466325407111
-      },
-      "location_type": "offline",
-      "calendar_name": "Llama Lounge: The AI Startup Series",
-      "host_names": [
-        "Jeremiah Owyang"
-      ],
-      "guest_count": 847,
-      "is_free": true,
-      "price_cents": null,
-      "price_currency": null,
-      "categories": [
-        "AI Events (Bay Area)"
-      ],
-      "first_seen_at": "2026-11-03T09:57:09.183400+00:00",
-      "summary": "Artificial intelligence founders, investors, and corporate decision-makers gather to watch ten startup pitches, explore a demo floor, and network.",
-      "summary_source_hash": "966955390dda8202f7cd22e68dfb48fa4a056f610bd6cb2e8a26d0fb6692463e",
-      "summary_checked_at": "2026-11-30T12:09:50.600468+00:00"
-    },
-    {
-      "api_id": "evt-wLVcfiHBXZh9inH",
-      "name": "MegaSec Cybersecurity Summit 2026: AI & Cybersecurity — 2026 in Review, 2027 in Focus",
-      "url": "https://lu.ma/yhfnpiew",
-      "start_at": "2026-12-10T01:00:00.000Z",
-      "end_at": "2026-12-10T04:00:00.000Z",
-      "timezone": "America/Los_Angeles",
-      "location": "Menlo Park, CA",
-      "geo": {
-        "city": "Menlo Park",
-        "region": "California",
-        "region_short": "CA",
-        "country_code": "US",
-        "latitude": 37.45804771112689,
-        "longitude": -122.18742706465022
-      },
-      "location_type": "offline",
-      "calendar_name": "Personal",
-      "host_names": [
-        "MegaSec",
-        "Dilara Rustam"
-      ],
-      "guest_count": 155,
-      "is_free": true,
-      "price_cents": null,
-      "price_currency": null,
-      "categories": [
-        "AI Events (Bay Area)"
-      ],
-      "first_seen_at": "2026-11-26T11:24:13.907174+00:00",
-      "summary": "Attendees will explore emerging technologies, enterprise security, and digital innovation with industry executives and cybersecurity experts.",
-      "summary_source_hash": "4369ea3e5a4b72b0440d2a4d79502f91c4519e19403c5d051d4b13a511b0fec2",
-      "summary_checked_at": "2026-12-04T04:55:23.584797+00:00"
-    },
-    {
-      "api_id": "evt-Oxjstich1P6nCOW",
-      "name": "People, Pinot & AI: For People Leaders🍷✨",
-      "url": "https://lu.ma/4u08h8ok",
-      "start_at": "2026-12-10T01:00:00.000Z",
-      "end_at": "2026-12-10T03:30:00.000Z",
-      "timezone": "America/Los_Angeles",
-      "location": "San Francisco, CA",
-      "geo": {
-        "city": "San Francisco",
-        "region": "California",
-        "region_short": "CA",
-        "country_code": "US",
-        "latitude": 37.77983958246786,
-        "longitude": -122.39391224028135
-      },
-      "location_type": "offline",
-      "calendar_name": "Talent AI Lounge",
-      "host_names": [
-        "Mabel Liang",
-        "Andrew McLeod",
-        "Jonathon Troughton",
-        "Matthew DiPietro"
-      ],
-      "guest_count": 0,
-      "is_free": true,
-      "price_cents": null,
-      "price_currency": null,
-      "categories": [
-        "AI Events (Bay Area)"
-      ],
-      "first_seen_at": "2026-11-19T22:54:55.969820+00:00",
-      "summary": "People and talent leaders gather for wine and small-group discussions exploring hiring and trust-building in the age of artificial intelligence.",
-      "summary_source_hash": "f210abe03265ba0fb7a9b43404ed3a6c32ccd3ecfe5a5a48e3b9eaa4a268dd3d",
-      "summary_checked_at": "2026-12-04T15:59:10.692898+00:00"
-    },
-    {
-      "api_id": "evt-Ixj20KGdtoPpXfT",
-      "name": "San Francisco | Claude for Investors",
-      "url": "https://lu.ma/claudeforinvestors",
-      "start_at": "2026-12-10T01:00:00.000Z",
-      "end_at": "2026-12-10T05:00:00.000Z",
-      "timezone": "America/Los_Angeles",
-      "location": "San Francisco, CA",
-      "geo": {
-        "city": "San Francisco",
-        "region": "California",
-        "region_short": "CA",
-        "country_code": "US",
-        "latitude": 37.77930382254794,
-        "longitude": -122.39158490050873
-      },
-      "location_type": "offline",
-      "calendar_name": "Claude Community Events",
-      "host_names": [
-        "Ricardo Lira de la Vega",
-        "Santiago Zavala",
-        "Regina Zurutuza",
-        "Dhruv Kanetkar"
-      ],
-      "guest_count": 0,
-      "is_free": true,
-      "price_cents": null,
-      "price_currency": null,
-      "categories": [
-        "AI Events (Bay Area)"
-      ],
-      "first_seen_at": "2026-11-19T22:54:55.969820+00:00",
-      "summary": "Investors participate in a hands-on workshop to learn how to use Claude for reading documents, market maps, and fund management workflows.",
-      "summary_source_hash": "6d4fee40a512f8706f1c70da6449508f1b2f56d6763465cb4efd45aa2c60e3ae",
-      "summary_checked_at": "2026-12-04T15:59:10.692898+00:00"
-    },
-    {
-      "api_id": "evt-3bSTl35lih69e6N",
-      "name": "SF Tech Holiday Party: AI, Physical AI, Robotics--Angel Launch Partner",
-      "url": "https://lu.ma/angellaunchdec9",
-      "start_at": "2026-12-10T01:00:00.000Z",
-      "end_at": "2026-12-10T04:00:00.000Z",
-      "timezone": "America/Los_Angeles",
-      "location": "San Francisco, CA",
-      "geo": {
-        "city": "San Francisco",
-        "region": "California",
-        "region_short": "CA",
-        "country_code": "US",
-        "latitude": 37.784563899999995,
-        "longitude": -122.42145660000001
-      },
-      "location_type": "offline",
-      "calendar_name": "Angel Launch",
-      "host_names": [
-        "Zahava Stroud",
-        "Preethy Padmanabhan"
-      ],
-      "guest_count": 102,
-      "is_free": true,
-      "price_cents": null,
-      "price_currency": null,
-      "categories": [
-        "AI Events (Bay Area)"
-      ],
-      "first_seen_at": "2026-12-08T05:00:30.896802+00:00"
-    },
     {
       "api_id": "evt-9aJSRjE9psLxDg3",
       "name": "WorkOS Agent Night - The Holiday Special",
@@ -779,7 +57,7 @@
         "WorkOS",
         "Michael Grinich"
       ],
-      "guest_count": 1481,
+      "guest_count": 1615,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -790,492 +68,6 @@
       "summary": null,
       "summary_source_hash": "db277f51cdbed13f7930afb4b8948687712a0bbfa78464720d1e8f45540c2b98",
       "summary_checked_at": "2026-12-04T04:55:23.584797+00:00"
-    },
-    {
-      "api_id": "evt-CO1UvcEL7dzNJIM",
-      "name": "Nerd Sniped: Project Demos and Casual Hang",
-      "url": "https://lu.ma/i0j194lg",
-      "start_at": "2026-12-10T01:30:00.000Z",
-      "end_at": "2026-12-10T04:30:00.000Z",
-      "timezone": "America/Los_Angeles",
-      "location": "San Francisco, CA",
-      "geo": {
-        "city": "San Francisco",
-        "region": "California",
-        "region_short": "CA",
-        "country_code": "US",
-        "latitude": 37.7708552,
-        "longitude": -122.4199593
-      },
-      "location_type": "offline",
-      "calendar_name": "Personal",
-      "host_names": [
-        "Deacon Santiago",
-        "Bobby Faber"
-      ],
-      "guest_count": 23,
-      "is_free": true,
-      "price_cents": null,
-      "price_currency": null,
-      "categories": [
-        "Tech Events (Bay Area)"
-      ],
-      "first_seen_at": "2026-12-05T14:03:33.426403+00:00",
-      "summary": "Enthusiastic nerds share and discuss their projects, including demos and casual conversations.",
-      "summary_source_hash": "e121f85eecccf92569487ea0286931d5ef0785446d31e664a9344d7d6f6f59bb",
-      "summary_checked_at": "2026-12-05T14:03:46.394098+00:00"
-    },
-    {
-      "api_id": "evt-CAt3kxV8TOGh72w",
-      "name": "Planet @ AGU 2026: An Evening of Earth Science, Innovation & Networking",
-      "url": "https://lu.ma/llvw1aai",
-      "start_at": "2026-12-10T01:30:00.000Z",
-      "end_at": "2026-12-10T04:30:00.000Z",
-      "timezone": "America/Los_Angeles",
-      "location": "San Francisco, CA",
-      "geo": {
-        "city": "San Francisco",
-        "region": "California",
-        "region_short": "CA",
-        "country_code": "US",
-        "latitude": 37.7833477,
-        "longitude": -122.3956663
-      },
-      "location_type": "offline",
-      "calendar_name": "Personal",
-      "host_names": [
-        "William O'Neal",
-        "Austin Stone",
-        "Caitlin Ochoa-Llamas"
-      ],
-      "guest_count": 0,
-      "is_free": true,
-      "price_cents": null,
-      "price_currency": null,
-      "categories": [
-        "Tech Events (Bay Area)"
-      ],
-      "first_seen_at": "2026-11-07T09:09:28.022471+00:00",
-      "summary": "Researchers, geospatial enthusiasts, and industry partners will gather to review Earth science innovations, celebrate competition winners, and experience live demonstrations of a new AI application.",
-      "summary_source_hash": "07c49e213031ca8d8c67cb1f608e6437bfcefa39fd878a9b9a8f3c7cb1fb47f3",
-      "summary_checked_at": "2026-12-07T16:43:25.029305+00:00"
-    },
-    {
-      "api_id": "evt-Xlp5kLjgmI1dN6A",
-      "name": "SF Game Dev Holiday Party + Indie Arcade Expo with Unity",
-      "url": "https://lu.ma/sfgamedev-holiday-party-2026",
-      "start_at": "2026-12-10T01:30:00.000Z",
-      "end_at": "2026-12-10T05:00:00.000Z",
-      "timezone": "America/Los_Angeles",
-      "location": "San Francisco, CA",
-      "geo": {
-        "city": "San Francisco",
-        "region": "California",
-        "region_short": "CA",
-        "country_code": "US",
-        "latitude": 37.7711099,
-        "longitude": -122.4127726
-      },
-      "location_type": "offline",
-      "calendar_name": "SF Game Development",
-      "host_names": [
-        "Jordan"
-      ],
-      "guest_count": 218,
-      "is_free": true,
-      "price_cents": null,
-      "price_currency": null,
-      "categories": [
-        "Tech Events (Bay Area)"
-      ],
-      "first_seen_at": "2026-11-17T11:02:30.257875+00:00",
-      "summary": "Game developers and enthusiasts gather for a holiday party featuring playable indie games, roundtables, networking opportunities, and a prize raffle.",
-      "summary_source_hash": "39e788d209e494e4dbf9ffc0d29cfdae7ab90e6224750b99da5688849547cfdf",
-      "summary_checked_at": "2026-12-04T04:55:23.584797+00:00"
-    },
-    {
-      "api_id": "evt-8oTyhZ0lP3yiO3x",
-      "name": "AI Vanguard Collective 2026 Q4 Event - AI vs. AI in Cybersecurity: Are We Doomed?",
-      "url": "https://lu.ma/3klwxk2f",
-      "start_at": "2026-12-10T01:30:00.000Z",
-      "end_at": "2026-12-10T04:30:00.000Z",
-      "timezone": "America/Los_Angeles",
-      "location": "San Mateo, CA",
-      "geo": {
-        "city": "San Mateo",
-        "region": "California",
-        "region_short": "CA",
-        "country_code": "US",
-        "latitude": 37.55469355502683,
-        "longitude": -122.28863709906265
-      },
-      "location_type": "offline",
-      "calendar_name": "Personal",
-      "host_names": [
-        "Andrew Dong",
-        "Annie Gherini"
-      ],
-      "guest_count": 78,
-      "is_free": true,
-      "price_cents": null,
-      "price_currency": null,
-      "categories": [
-        "AI Events (Bay Area)"
-      ],
-      "first_seen_at": "2026-11-16T10:06:10.830033+00:00",
-      "summary": null,
-      "summary_source_hash": "b2746be975927de82ba0823d8c04356e10e1c4b22803644e7b413aa9270861e3",
-      "summary_checked_at": "2026-12-07T16:43:25.029305+00:00"
-    },
-    {
-      "api_id": "evt-5usifSKsKTNtNtM",
-      "name": "AI x Hardware Engineering Dinner",
-      "url": "https://lu.ma/4u4zole3",
-      "start_at": "2026-12-10T01:30:00.000Z",
-      "end_at": "2026-12-10T04:30:00.000Z",
-      "timezone": "America/Los_Angeles",
-      "location": "Mountain View, California",
-      "geo": {
-        "city": "Mountain View",
-        "region": "California",
-        "region_short": "",
-        "country_code": "US",
-        "latitude": 37.4033429,
-        "longitude": -122.11201179999998
-      },
-      "location_type": "offline",
-      "calendar_name": "Simr Events",
-      "host_names": [
-        "Ceylin Yenier",
-        "Burak Yenier | Scaling AI x Physics"
-      ],
-      "guest_count": 0,
-      "is_free": true,
-      "price_cents": null,
-      "price_currency": null,
-      "categories": [
-        "AI Events (Bay Area)"
-      ],
-      "first_seen_at": "2026-12-06T14:13:22.058020+00:00",
-      "summary": "Attendees will learn about building robust data pipelines for physical product development.",
-      "summary_source_hash": "b8d6d5fa25619d6da86673cd6d34e21dfc26b19075246b4900db603cd55bf332",
-      "summary_checked_at": "2026-12-07T05:00:37.505454+00:00"
-    },
-    {
-      "api_id": "evt-qsMRL2srkrVARZ7",
-      "name": "When Agents Spend | Zof Agent Control Series",
-      "url": "https://lu.ma/l0l2y0e9",
-      "start_at": "2026-12-10T01:30:00.000Z",
-      "end_at": "2026-12-10T04:30:00.000Z",
-      "timezone": "America/Los_Angeles",
-      "location": "San Francisco, CA",
-      "geo": {
-        "city": "San Francisco",
-        "region": "California",
-        "region_short": "CA",
-        "country_code": "US",
-        "latitude": 37.7897442,
-        "longitude": -122.3972337
-      },
-      "location_type": "offline",
-      "calendar_name": "Zof Agent Control Series",
-      "host_names": [
-        "Kevin",
-        "Zof"
-      ],
-      "guest_count": 166,
-      "is_free": true,
-      "price_cents": null,
-      "price_currency": null,
-      "categories": [
-        "AI Events (Bay Area)"
-      ],
-      "first_seen_at": "2026-11-25T07:28:50.773254+00:00",
-      "summary": "Finance and technology professionals will explore agent commerce governance through a leadership panel, interactive transaction replay, and audience Q&A.",
-      "summary_source_hash": "9f558f2da8e0d4667a4c947036ad747bc40925dd1718246b728e814b880c0080",
-      "summary_checked_at": "2026-12-04T04:55:23.584797+00:00"
-    },
-    {
-      "api_id": "evt-rPZHuFyXFhHto2q",
-      "name": "Dinner with Earthmover & Friends at AGU",
-      "url": "https://lu.ma/8i54dnnj",
-      "start_at": "2026-12-10T02:00:00.000Z",
-      "end_at": "2026-12-10T05:00:00.000Z",
-      "timezone": "America/Los_Angeles",
-      "location": "San Francisco, CA",
-      "geo": {
-        "city": "San Francisco",
-        "region": "California",
-        "region_short": "CA",
-        "country_code": "US",
-        "latitude": 37.785756000000006,
-        "longitude": -122.39980149999998
-      },
-      "location_type": "offline",
-      "calendar_name": "Personal",
-      "host_names": [
-        "Margaret Francis",
-        "Ryan Abernathey",
-        "Joe Hamman"
-      ],
-      "guest_count": 69,
-      "is_free": true,
-      "price_cents": null,
-      "price_currency": null,
-      "categories": [
-        "Tech Events (Bay Area)"
-      ],
-      "first_seen_at": "2026-12-04T04:55:08.541584+00:00",
-      "summary": "Attendees will discuss data and share a family-style Chinese feast with the Earth science community.",
-      "summary_source_hash": "bc20abddd18e92053a1e5b1eb6a303d059ba890caa3a810d3d270a44d4bf8247",
-      "summary_checked_at": "2026-12-04T04:55:23.584797+00:00"
-    },
-    {
-      "api_id": "evt-AlTX8J0SWF6jW2a",
-      "name": "Equinox x Corgi: Founders Strength Sesh",
-      "url": "https://lu.ma/usecorgi-ygqo",
-      "start_at": "2026-12-10T02:00:00.000Z",
-      "end_at": "2026-12-10T03:00:00.000Z",
-      "timezone": "America/Los_Angeles",
-      "location": "San Francisco, CA",
-      "geo": {
-        "city": "San Francisco",
-        "region": "California",
-        "region_short": "CA",
-        "country_code": "US",
-        "latitude": 37.791857,
-        "longitude": -122.40128650000001
-      },
-      "location_type": "offline",
-      "calendar_name": "Corgi",
-      "host_names": [
-        "Sienna Cole",
-        "Laura Dang",
-        "Kate Shanberge",
-        "Christian Ramirez",
-        "Anamika Khaleghian",
-        "Emily Wong"
-      ],
-      "guest_count": 15,
-      "is_free": true,
-      "price_cents": null,
-      "price_currency": null,
-      "categories": [
-        "Tech Events (Bay Area)"
-      ],
-      "first_seen_at": "2026-12-09T05:00:28.738956+00:00",
-      "summary": "Attendees will participate in a directed strength training class and mingle with founders and builders.",
-      "summary_source_hash": "2e2179b7799ad86ef040a2e54f9b93893afa1a7a2e1fba7ba503d2c0d4cc843c",
-      "summary_checked_at": "2026-12-09T05:00:41.049918+00:00"
-    },
-    {
-      "api_id": "evt-BYtLKUrezDCyBxj",
-      "name": "Hardware Pitch Night @ Studio 45",
-      "url": "https://lu.ma/a18ttyex",
-      "start_at": "2026-12-10T02:00:00.000Z",
-      "end_at": "2026-12-10T05:00:00.000Z",
-      "timezone": "America/Los_Angeles",
-      "location": "San Francisco, CA",
-      "geo": {
-        "city": "San Francisco",
-        "region": "California",
-        "region_short": "CA",
-        "country_code": "US",
-        "latitude": 37.74534319196059,
-        "longitude": -122.42019432782196
-      },
-      "location_type": "offline",
-      "calendar_name": "Studio 45 - informal spaces SF",
-      "host_names": [
-        "Nate Padgett"
-      ],
-      "guest_count": 291,
-      "is_free": true,
-      "price_cents": null,
-      "price_currency": null,
-      "categories": [
-        "Tech Events (Bay Area)"
-      ],
-      "first_seen_at": "2026-11-25T07:28:50.773254+00:00",
-      "summary": "Attendees will see live pitches and demos from hardware startups and receive feedback from a panel of investors.",
-      "summary_source_hash": "87b744f9905b452867395f1a0b10d3d276a4cc32d2d902f78d8ccdf0b826da1b",
-      "summary_checked_at": "2026-12-04T04:55:23.584797+00:00"
-    },
-    {
-      "api_id": "evt-iYkO1owsp8MM03B",
-      "name": "Open Data Infrastructure | SF Meetup 001",
-      "url": "https://lu.ma/xl00aw3l",
-      "start_at": "2026-12-10T02:00:00.000Z",
-      "end_at": "2026-12-10T04:00:00.000Z",
-      "timezone": "America/Los_Angeles",
-      "location": "San Francisco, CA",
-      "geo": {
-        "city": "San Francisco",
-        "region": "California",
-        "region_short": "CA",
-        "country_code": "US",
-        "latitude": 37.779170650943755,
-        "longitude": -122.39326934252274
-      },
-      "location_type": "offline",
-      "calendar_name": "Open Data Infrastructure Meetups",
-      "host_names": [
-        "Jacqueline Au",
-        "Kyle Cheung",
-        "Greybeam",
-        "Arsham Eslami"
-      ],
-      "guest_count": 187,
-      "is_free": true,
-      "price_cents": null,
-      "price_currency": null,
-      "categories": [
-        "Tech Events (Bay Area)"
-      ],
-      "first_seen_at": "2026-11-11T09:47:01.453376+00:00",
-      "summary": "Data and platform engineers will attend technical talks covering the open lakehouse stack, data access layers, and cross-engine observability.",
-      "summary_source_hash": "5b94a43dfc01740eead0e46229acf9d3e26aa61df998d63925ef1e15a08b1cb6",
-      "summary_checked_at": "2026-11-27T11:19:08.191512+00:00"
-    },
-    {
-      "api_id": "evt-bPCPtJ28a3j0FGM",
-      "name": "AI 101 Series: The AI Customer Desk That Grows Your Business",
-      "url": "https://lu.ma/build-74l2",
-      "start_at": "2026-12-10T02:00:00.000Z",
-      "end_at": "2026-12-10T03:00:00.000Z",
-      "timezone": "America/Los_Angeles",
-      "location": "San Francisco, CA",
-      "geo": {
-        "city": "San Francisco",
-        "region": "California",
-        "region_short": "CA",
-        "country_code": "US",
-        "latitude": 37.7962299,
-        "longitude": -122.39413929999999
-      },
-      "location_type": "offline",
-      "calendar_name": "Build with AI Club",
-      "host_names": [
-        "Arjita Sethi",
-        "Rhythm Gandhi",
-        "Build with AI Club",
-        "SHACK15"
-      ],
-      "guest_count": 46,
-      "is_free": true,
-      "price_cents": null,
-      "price_currency": null,
-      "categories": [
-        "AI Events (Bay Area)"
-      ],
-      "first_seen_at": "2026-10-30T12:13:29.711167+00:00",
-      "summary": "Founders, consultants, coaches, and community builders will learn how to build an automated customer intake and response system to handle repeat questions.",
-      "summary_source_hash": "04a71cc23375f3c162ef7bfc18e750a8d50543af41bbc2bbcd500b0ffa982e7f",
-      "summary_checked_at": "2026-12-07T16:43:25.029305+00:00"
-    },
-    {
-      "api_id": "evt-1EbN9eGRP5ADakR",
-      "name": "AI Tech & Startup Night — San Francisco",
-      "url": "https://lu.ma/3risyr3g",
-      "start_at": "2026-12-10T02:00:00.000Z",
-      "end_at": "2026-12-10T05:00:00.000Z",
-      "timezone": "America/Los_Angeles",
-      "location": "San Francisco, CA",
-      "geo": {
-        "city": "San Francisco",
-        "region": "California",
-        "region_short": "CA",
-        "country_code": "US",
-        "latitude": 37.78900153606731,
-        "longitude": -122.44750296672345
-      },
-      "location_type": "offline",
-      "calendar_name": "NOMAD STARTUP & INVESTOR EVENTS",
-      "host_names": [
-        "NomadGlobalHub"
-      ],
-      "guest_count": 15,
-      "is_free": false,
-      "price_cents": 2900,
-      "price_currency": "usd",
-      "categories": [
-        "AI Events (Bay Area)"
-      ],
-      "first_seen_at": "2026-11-19T22:54:55.969820+00:00",
-      "summary": "Tech professionals, founders, and investors gather for curated networking and live early-stage AI startup pitches followed by audience Q&A.",
-      "summary_source_hash": "5ffbbe0ae06a388e43daf3b55422b595cf5ead2167c14a8363426ce637ec4d6a",
-      "summary_checked_at": "2026-12-04T15:59:10.692898+00:00"
-    },
-    {
-      "api_id": "evt-yTAR3ymH6PpxJQV",
-      "name": "Best Move Club: Chess Community Event Series",
-      "url": "https://lu.ma/qvjrcweb",
-      "start_at": "2026-12-10T02:00:00.000Z",
-      "end_at": "2026-12-10T04:30:00.000Z",
-      "timezone": "America/Los_Angeles",
-      "location": "San Francisco, CA",
-      "geo": {
-        "city": "San Francisco",
-        "region": "California",
-        "region_short": "CA",
-        "country_code": "US",
-        "latitude": 37.78810771751475,
-        "longitude": -122.4003740868638
-      },
-      "location_type": "offline",
-      "calendar_name": "OpenRouter Events",
-      "host_names": [
-        "Dasha Shunina",
-        "OpenRouter"
-      ],
-      "guest_count": 0,
-      "is_free": true,
-      "price_cents": null,
-      "price_currency": null,
-      "categories": [
-        "AI Events (Bay Area)"
-      ],
-      "first_seen_at": "2026-11-21T10:06:58.605309+00:00",
-      "summary": "Founders, engineers, product leaders, and AI researchers will gather for an evening of casual chess games, networking, and conversation inside a historic library and chess room.",
-      "summary_source_hash": "0003adefcbea02e806e4a5aaa9f99b37592170d539cc6ee8b441a48825636450",
-      "summary_checked_at": "2026-12-05T14:03:46.394098+00:00"
-    },
-    {
-      "api_id": "evt-IiWko2TN3zS9oTD",
-      "name": "Bits in Bio and Nucleate Present: What Is a Dead Drug Program Worth? AI from Preclinical to the Clinic",
-      "url": "https://lu.ma/klv3dcim",
-      "start_at": "2026-12-10T02:00:00.000Z",
-      "end_at": "2026-12-10T04:30:00.000Z",
-      "timezone": "America/Los_Angeles",
-      "location": "San Francisco, CA",
-      "geo": {
-        "city": "San Francisco",
-        "region": "California",
-        "region_short": "CA",
-        "country_code": "US",
-        "latitude": 37.791999,
-        "longitude": -122.39882579999998
-      },
-      "location_type": "offline",
-      "calendar_name": "Personal",
-      "host_names": [
-        "Aaron Blotnick",
-        "Yizi Mao",
-        "Shantenu Agarwal",
-        "Fiona Connolly",
-        "Lexi Bounds"
-      ],
-      "guest_count": 189,
-      "is_free": true,
-      "price_cents": null,
-      "price_currency": null,
-      "categories": [
-        "AI Events (Bay Area)"
-      ],
-      "first_seen_at": "2026-11-22T10:10:34.061398+00:00",
-      "summary": "Experts discuss AI's role in preclinical and clinical drug development using data from failed programs.",
-      "summary_source_hash": "b9609b36a72a654208fc8a241e0a10dcd66899456ec49843ee82b895edd33a61",
-      "summary_checked_at": "2026-12-06T14:13:38.172345+00:00"
     },
     {
       "api_id": "evt-bA4Zzdl5CLH5oBr",
@@ -1304,7 +96,7 @@
         "Amplitude Community",
         "Rebecca Galdos"
       ],
-      "guest_count": 250,
+      "guest_count": 266,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -1315,208 +107,6 @@
       "summary": "Creators, builders, and marketers will use AI tools like Codex and Pollo AI during a hands-on hack night to brainstorm, generate, and premier short brand videos.",
       "summary_source_hash": "e777812b7a42b65fd1efa234ce18166b27c4e27badc30c4d747da8b39d0843b8",
       "summary_checked_at": "2026-12-07T16:43:25.029305+00:00"
-    },
-    {
-      "api_id": "evt-3U5KlXOEgKTlYR1",
-      "name": "Ethics after AGI: A Conversation with Peter Singer and Rob Reich",
-      "url": "https://lu.ma/6nugn61r",
-      "start_at": "2026-12-10T02:00:00.000Z",
-      "end_at": "2026-12-10T05:00:00.000Z",
-      "timezone": "America/Los_Angeles",
-      "location": "San Francisco, CA",
-      "geo": {
-        "city": "San Francisco",
-        "region": "California",
-        "region_short": "CA",
-        "country_code": "US",
-        "latitude": 37.7543922,
-        "longitude": -122.41850269999999
-      },
-      "location_type": "offline",
-      "calendar_name": "Gray Area",
-      "host_names": [
-        "Gray Area"
-      ],
-      "guest_count": 525,
-      "is_free": false,
-      "price_cents": 500,
-      "price_currency": "usd",
-      "categories": [
-        "AI Events (Bay Area)"
-      ],
-      "first_seen_at": "2026-11-21T10:06:58.605309+00:00",
-      "summary": "Attendees will listen to a panel discussion with ethical thinkers Peter Singer and Rob Reich regarding the principles and politics required to guide humanity through transformations driven by AGI.",
-      "summary_source_hash": "fe9a6966ebcb679a7ba74edbbeca6e6932765517cb1dde49d13135b3342f62a1",
-      "summary_checked_at": "2026-12-05T14:03:46.394098+00:00"
-    },
-    {
-      "api_id": "evt-KcU7lyPSt7QDOPn",
-      "name": "Founders Build Night: Walk Out With a Working Tool",
-      "url": "https://lu.ma/tuvjaa7f",
-      "start_at": "2026-12-10T02:00:00.000Z",
-      "end_at": "2026-12-10T04:00:00.000Z",
-      "timezone": "America/Los_Angeles",
-      "location": "Oakland, CA",
-      "geo": {
-        "city": "Oakland",
-        "region": "California",
-        "region_short": "CA",
-        "country_code": "US",
-        "latitude": 37.8071464,
-        "longitude": -122.27001980000001
-      },
-      "location_type": "offline",
-      "calendar_name": "Personal",
-      "host_names": [
-        "Chris Lele",
-        "Boardy Boardman"
-      ],
-      "guest_count": 0,
-      "is_free": false,
-      "price_cents": 1000,
-      "price_currency": "usd",
-      "categories": [
-        "AI Events (Bay Area)"
-      ],
-      "first_seen_at": "2026-12-08T05:00:30.896802+00:00",
-      "summary": "Attendees build a working tool for their company using AI models like Claude and ChatGPT.",
-      "summary_source_hash": "1054fa4116626189723b06d9773ef9c2f3a131e98d444379cc32041a932bbb1a",
-      "summary_checked_at": "2026-12-08T05:00:42.559493+00:00"
-    },
-    {
-      "api_id": "evt-tGFPASWN3UGohOQ",
-      "name": "Founder/VC Dinner @ Pilot",
-      "url": "https://lu.ma/v7qawszn",
-      "start_at": "2026-12-10T02:00:00.000Z",
-      "end_at": "2026-12-10T05:00:00.000Z",
-      "timezone": "America/Los_Angeles",
-      "location": "San Francisco, CA",
-      "geo": {
-        "city": "San Francisco",
-        "region": "California",
-        "region_short": "CA",
-        "country_code": "US",
-        "latitude": 37.795174973601156,
-        "longitude": -122.4013888858503
-      },
-      "location_type": "offline",
-      "calendar_name": "Founders Bay",
-      "host_names": [
-        "Mariane Bekker",
-        "Astrid Arias",
-        "Founders Bay",
-        "Salen Nhean",
-        "Madison Lee"
-      ],
-      "guest_count": 0,
-      "is_free": false,
-      "price_cents": 2000,
-      "price_currency": "usd",
-      "categories": [
-        "AI Events (Bay Area)"
-      ],
-      "first_seen_at": "2026-10-30T12:13:29.711167+00:00",
-      "summary": "Founders and venture capitalists connect over a shared dinner and a panel discussion exploring strategies for making early-stage startups truly scalable.",
-      "summary_source_hash": "9b9a36192a64f225feb9c57ac2e83136f8258f030f0741d169abb29fcc998410",
-      "summary_checked_at": "2026-11-30T12:09:50.600468+00:00"
-    },
-    {
-      "api_id": "evt-DyfzWtuNJarAEIC",
-      "name": "Humongous AI Meetup",
-      "url": "https://lu.ma/x8c9fyxw",
-      "start_at": "2026-12-10T02:00:00.000Z",
-      "end_at": "2026-12-10T04:00:00.000Z",
-      "timezone": "America/Los_Angeles",
-      "location": "San Francisco, CA",
-      "geo": {
-        "city": "San Francisco",
-        "region": "California",
-        "region_short": "CA",
-        "country_code": "US",
-        "latitude": 37.797238248478436,
-        "longitude": -122.42248332980562
-      },
-      "location_type": "offline",
-      "calendar_name": "Machina Ventures",
-      "host_names": [
-        "Matthew Stepka"
-      ],
-      "guest_count": 0,
-      "is_free": true,
-      "price_cents": null,
-      "price_currency": null,
-      "categories": [
-        "AI Events (Bay Area)"
-      ],
-      "first_seen_at": "2026-11-19T22:54:55.969820+00:00",
-      "summary": "Artificial intelligence enthusiasts gather over cocktails to debate how increasingly powerful technology intersects with human nature, behavior, and ethics.",
-      "summary_source_hash": "c2755f513925191c24db84de1fcf2fa7fe432805b8e33f7fed2c71b8f8fdd575",
-      "summary_checked_at": "2026-12-04T15:59:10.692898+00:00"
-    },
-    {
-      "api_id": "evt-QHfVVXnWe3ibtvb",
-      "name": "vLLM x AMD Meetup: Agentic Inference",
-      "url": "https://lu.ma/vllm-r0zt",
-      "start_at": "2026-12-10T02:00:00.000Z",
-      "end_at": "2026-12-10T05:00:00.000Z",
-      "timezone": "America/Los_Angeles",
-      "location": "San Francisco, CA",
-      "geo": {
-        "city": "San Francisco",
-        "region": "California",
-        "region_short": "CA",
-        "country_code": "US",
-        "latitude": 37.776046848761126,
-        "longitude": -122.40435041448032
-      },
-      "location_type": "offline",
-      "calendar_name": "vLLM Meetups and Events",
-      "host_names": [
-        "Matt D",
-        "Chuan Li"
-      ],
-      "guest_count": 0,
-      "is_free": true,
-      "price_cents": null,
-      "price_currency": null,
-      "categories": [
-        "AI Events (Bay Area)"
-      ],
-      "first_seen_at": "2026-11-27T11:18:55.542404+00:00",
-      "summary": "Attendees will explore agentic inference and the AMD Instinct GPUs through technical talks and networking.",
-      "summary_source_hash": "462ef2d09b902896fe73b6656a5536800a55f658bac5d2bc530bb34bb72f9192",
-      "summary_checked_at": "2026-12-04T15:59:10.692898+00:00"
-    },
-    {
-      "api_id": "evt-ywmNqxyDbDepBw9",
-      "name": "What's worth building now?",
-      "url": "https://lu.ma/helv3730",
-      "start_at": "2026-12-10T02:00:00.000Z",
-      "end_at": "2026-12-10T03:30:00.000Z",
-      "timezone": "America/Los_Angeles",
-      "location": "San Francisco, CA",
-      "geo": {
-        "city": "San Francisco",
-        "region": "California",
-        "region_short": "CA",
-        "country_code": "US",
-        "latitude": 37.79173563506859,
-        "longitude": -122.40190285798747
-      },
-      "location_type": "offline",
-      "calendar_name": "Ivo Talent Calendar",
-      "host_names": [],
-      "guest_count": 56,
-      "is_free": true,
-      "price_cents": null,
-      "price_currency": null,
-      "categories": [
-        "AI Events (Bay Area)"
-      ],
-      "first_seen_at": "2026-12-04T04:55:08.541584+00:00",
-      "summary": "Designers discuss what's worth building in the age of AI and share real stories from their experiences.",
-      "summary_source_hash": "c0d0cc17a95639705b6ff7751569b2ac5d1f447728fc02f6d2dffdcbf52bc9b6",
-      "summary_checked_at": "2026-12-04T04:55:23.584797+00:00"
     },
     {
       "api_id": "evt-URlw5XTdfSDSKJT",
@@ -1551,39 +141,6 @@
       "summary": null,
       "summary_source_hash": "d1d373b27fd92bc7f063fa85f7c052f25c31da8aaf2d152d2dc2f3b17ff3e425",
       "summary_checked_at": "2026-12-06T14:13:38.172345+00:00"
-    },
-    {
-      "api_id": "evt-h7P6fcLJBCifbx4",
-      "name": "Pitch & Run San Francisco",
-      "url": "https://lu.ma/ltiating",
-      "start_at": "2026-12-10T02:30:00.000Z",
-      "end_at": "2026-12-10T04:30:00.000Z",
-      "timezone": "America/Los_Angeles",
-      "location": "San Francisco, CA",
-      "geo": {
-        "city": "San Francisco",
-        "region": "California",
-        "region_short": "CA",
-        "country_code": "US",
-        "latitude": 37.7781411,
-        "longitude": -122.3909379
-      },
-      "location_type": "offline",
-      "calendar_name": "Viviana Hurtado Pitch & Run SF",
-      "host_names": [
-        "Viviana Hurtado"
-      ],
-      "guest_count": 14,
-      "is_free": true,
-      "price_cents": null,
-      "price_currency": null,
-      "categories": [
-        "Tech Events (Bay Area)"
-      ],
-      "first_seen_at": "2026-12-06T05:00:31.490690+00:00",
-      "summary": null,
-      "summary_source_hash": "f5c0ca5a480c30bff52cdc2e023a1cdda21349ad3b9d1533909512fdf9075044",
-      "summary_checked_at": "2026-12-06T05:00:44.081250+00:00"
     },
     {
       "api_id": "evt-NoleBV3XJfcXuUQ",
@@ -1622,244 +179,6 @@
       "summary_checked_at": "2026-12-04T04:55:23.584797+00:00"
     },
     {
-      "api_id": "evt-fYo5dRfJg5s0cdO",
-      "name": "AI for Education Demo Night @ Antler",
-      "url": "https://lu.ma/n69oqvs8",
-      "start_at": "2026-12-10T02:30:00.000Z",
-      "end_at": "2026-12-10T05:00:00.000Z",
-      "timezone": "America/Los_Angeles",
-      "location": "San Francisco, CA",
-      "geo": {
-        "city": "San Francisco",
-        "region": "California",
-        "region_short": "CA",
-        "country_code": "US",
-        "latitude": 37.78166480081415,
-        "longitude": -122.39163856781752
-      },
-      "location_type": "offline",
-      "calendar_name": "Worldwide Studios",
-      "host_names": [
-        "Michael Raspuzzi",
-        "Dylan Holland"
-      ],
-      "guest_count": 111,
-      "is_free": true,
-      "price_cents": null,
-      "price_currency": null,
-      "categories": [
-        "AI Events (Bay Area)"
-      ],
-      "first_seen_at": "2026-11-19T22:54:55.969820+00:00",
-      "summary": "Attendees will watch project demonstrations from an open-source AI fellowship and participate in an open mic session.",
-      "summary_source_hash": "c820e7c6837cdbbfad806ee452a6899a713a007348d5a75cfa817e35c422ab3d",
-      "summary_checked_at": "2026-12-04T15:59:10.692898+00:00"
-    },
-    {
-      "api_id": "evt-2V97SBlA6iFSkk8",
-      "name": "All In on AI Search: Poker Night for Marketing Leaders",
-      "url": "https://lu.ma/7re8cnuv",
-      "start_at": "2026-12-10T02:30:00.000Z",
-      "end_at": "2026-12-10T06:00:00.000Z",
-      "timezone": "America/Los_Angeles",
-      "location": "San Francisco, CA",
-      "geo": {
-        "city": "San Francisco",
-        "region": "California",
-        "region_short": "CA",
-        "country_code": "US",
-        "latitude": 37.76667695420074,
-        "longitude": -122.45332266393709
-      },
-      "location_type": "offline",
-      "calendar_name": "Hexa House",
-      "host_names": [
-        "Grégor Cayla",
-        "Hexa"
-      ],
-      "guest_count": 12,
-      "is_free": true,
-      "price_cents": null,
-      "price_currency": null,
-      "categories": [
-        "AI Events (Bay Area)"
-      ],
-      "first_seen_at": "2026-12-07T05:00:24.852782+00:00",
-      "summary": "Marketing leaders play Texas Hold'em and discuss AI search with industry peers.",
-      "summary_source_hash": "1d73ed9fcb0fc303448fa4cab6ed4a90c91892343a77d68e6723e4b009d42264",
-      "summary_checked_at": "2026-12-07T05:00:37.505454+00:00"
-    },
-    {
-      "api_id": "evt-iczOKO31YekG4JS",
-      "name": "Dinner & Demo Night - Physical AI",
-      "url": "https://lu.ma/k17yeg7d",
-      "start_at": "2026-12-10T02:30:00.000Z",
-      "end_at": "2026-12-10T04:30:00.000Z",
-      "timezone": "America/Los_Angeles",
-      "location": "San Jose, CA",
-      "geo": {
-        "city": "San Jose",
-        "region": "California",
-        "region_short": "CA",
-        "country_code": "US",
-        "latitude": 37.4026834,
-        "longitude": -121.933016
-      },
-      "location_type": "offline",
-      "calendar_name": "South Bay Robotics",
-      "host_names": [
-        "Asem"
-      ],
-      "guest_count": 274,
-      "is_free": true,
-      "price_cents": null,
-      "price_currency": null,
-      "categories": [
-        "AI Events (Bay Area)"
-      ],
-      "first_seen_at": "2026-11-19T22:54:55.969820+00:00",
-      "summary": "Robotics engineers, researchers, and founders will gather to showcase hardware prototypes, examine physical AI experiments, and network over dinner.",
-      "summary_source_hash": "fa7604f087424abd31737462e6665485fb34ef3ea8d4a0fc6e9dc7fa59545cdd",
-      "summary_checked_at": "2026-12-04T15:59:10.692898+00:00"
-    },
-    {
-      "api_id": "evt-IpdpuIXqzDZeFOE",
-      "name": "Founders, Operators & Investors: Data Center Drinks w/ RegLayer",
-      "url": "https://lu.ma/p1fabwh6",
-      "start_at": "2026-12-10T02:30:00.000Z",
-      "end_at": "2026-12-10T04:30:00.000Z",
-      "timezone": "America/Los_Angeles",
-      "location": "San Francisco, CA",
-      "geo": {
-        "city": "San Francisco",
-        "region": "California",
-        "region_short": "CA",
-        "country_code": "US",
-        "latitude": 37.79898946125039,
-        "longitude": -122.40438308328902
-      },
-      "location_type": "offline",
-      "calendar_name": "Founders & Operators",
-      "host_names": [
-        "Stephan Rihs",
-        "RegLayer",
-        "Founders & Operators"
-      ],
-      "guest_count": 0,
-      "is_free": true,
-      "price_cents": null,
-      "price_currency": null,
-      "categories": [
-        "AI Events (Bay Area)"
-      ],
-      "first_seen_at": "2026-11-29T10:54:02.288049+00:00",
-      "summary": "Founders, operators, and investors gather for a curated mixer to discuss recent developments, trends, and policies regarding data centers and artificial intelligence infrastructure.",
-      "summary_source_hash": "ea9dbce210b6fe84fae85fa98774eae5149ca30faf2fbe895b226ace8df7fbef",
-      "summary_checked_at": "2026-12-06T14:13:38.172345+00:00"
-    },
-    {
-      "api_id": "evt-fAyT75ABE56vzUx",
-      "name": "How to build products agents want?",
-      "url": "https://lu.ma/zfo2h3w6",
-      "start_at": "2026-12-10T02:30:00.000Z",
-      "end_at": "2026-12-10T05:00:00.000Z",
-      "timezone": "America/Los_Angeles",
-      "location": "San Francisco, CA",
-      "geo": {
-        "city": "San Francisco",
-        "region": "California",
-        "region_short": "CA",
-        "country_code": "US",
-        "latitude": 37.786980299999996,
-        "longitude": -122.39447709999999
-      },
-      "location_type": "offline",
-      "calendar_name": "TinyFish Events",
-      "host_names": [
-        "Lisa Akselrod",
-        "TinyFish",
-        "Sahar Mor (Bond AI)",
-        "Jeffrey",
-        "Nayeem Rahman"
-      ],
-      "guest_count": 186,
-      "is_free": true,
-      "price_cents": null,
-      "price_currency": null,
-      "categories": [
-        "AI Events (Bay Area)"
-      ],
-      "first_seen_at": "2026-12-02T03:20:52.013613+00:00"
-    },
-    {
-      "api_id": "evt-DsG0D1crKIqFs7E",
-      "name": "🧙🏼Build & Chill Project Jam🧙🏾‍♂️: Bring Your Project, Ideas, or Advice🧙🏻‍♂️",
-      "url": "https://lu.ma/1ulizcvf",
-      "start_at": "2026-12-10T03:00:00.000Z",
-      "end_at": "2026-12-10T05:00:00.000Z",
-      "timezone": "America/Los_Angeles",
-      "location": "Santa Clara, CA",
-      "geo": {
-        "city": "Santa Clara",
-        "region": "California",
-        "region_short": "CA",
-        "country_code": "US",
-        "latitude": 37.451017,
-        "longitude": -121.9210195
-      },
-      "location_type": "offline",
-      "calendar_name": "HD Calendar",
-      "host_names": [
-        "Hacker Dojo",
-        "Lucy Hu"
-      ],
-      "guest_count": 17,
-      "is_free": true,
-      "price_cents": null,
-      "price_currency": null,
-      "categories": [
-        "Tech Events (Bay Area)"
-      ],
-      "first_seen_at": "2026-11-25T07:28:50.773254+00:00",
-      "summary": "Innovators, hackers, and creatives gather to collaborate on personal projects, assist with community tasks, and connect in a casual co-working space.",
-      "summary_source_hash": "ecaec8fd3b5bee0aa5ed989d0c533dc781df76129b779be6bacd8e2cd68ab473",
-      "summary_checked_at": "2026-12-04T04:55:23.584797+00:00"
-    },
-    {
-      "api_id": "evt-vFAZS5Ml2Ez7AOZ",
-      "name": "Cambrian Night #1: against humanoids.",
-      "url": "https://lu.ma/mpktaly6",
-      "start_at": "2026-12-10T03:00:00.000Z",
-      "end_at": "2026-12-10T05:00:00.000Z",
-      "timezone": "America/Los_Angeles",
-      "location": "San Francisco, CA",
-      "geo": {
-        "city": "San Francisco",
-        "region": "California",
-        "region_short": "CA",
-        "country_code": "US",
-        "latitude": 37.787419576285274,
-        "longitude": -122.39528162956974
-      },
-      "location_type": "offline",
-      "calendar_name": "Cambrian Nights",
-      "host_names": [
-        "Daniel Van Zant",
-        "Harry Gandhi"
-      ],
-      "guest_count": 0,
-      "is_free": true,
-      "price_cents": null,
-      "price_currency": null,
-      "categories": [
-        "Tech Events (Bay Area)"
-      ],
-      "first_seen_at": "2026-11-08T09:24:30.583940+00:00",
-      "summary": "Robotics builders and researchers gather to showcase unconventional robots that diverge from standard humanoid designs while enjoying food and refreshments.",
-      "summary_source_hash": "e784db0212b144adacbbb4c8368ed09e9e6c475dca120585e708662f154a65b8",
-      "summary_checked_at": "2026-12-07T16:43:25.029305+00:00"
-    },
-    {
       "api_id": "evt-MCLGlQFzFD5mvDV",
       "name": "Assistant Benchmark Presents: Agent Wars",
       "url": "https://lu.ma/hz1hopu7",
@@ -1881,7 +200,7 @@
         "David Pawlan",
         "Brittney Le Roy"
       ],
-      "guest_count": 559,
+      "guest_count": 628,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -1892,41 +211,6 @@
       "summary": "Founders and builders will put consumer AI agents to the test on real-world tasks, showcasing how different products approach problems and demonstrating what they can accomplish.",
       "summary_source_hash": "c7d9d35ba2ee7ca1b369948b17eb0184cd6fca174b49b76a10c6e3e12d7cf788",
       "summary_checked_at": "2026-12-05T14:03:46.394098+00:00"
-    },
-    {
-      "api_id": "evt-p2ahAVUwa60G0Xm",
-      "name": "BioML Seminar 5.3 - Training a multimodal foundation model across human cancer types",
-      "url": "https://lu.ma/bioml-wg17",
-      "start_at": "2026-12-10T03:00:00.000Z",
-      "end_at": "2026-12-10T05:00:00.000Z",
-      "timezone": "America/Los_Angeles",
-      "location": "Berkeley, CA",
-      "geo": {
-        "city": "Berkeley",
-        "region": "California",
-        "region_short": "CA",
-        "country_code": "US",
-        "latitude": 37.8738312,
-        "longitude": -122.26693650000001
-      },
-      "location_type": "offline",
-      "calendar_name": "BioML @ Berkeley",
-      "host_names": [
-        "Arshia Nayebnazar",
-        "Sarrah Rose",
-        "Lucas Gu"
-      ],
-      "guest_count": 89,
-      "is_free": true,
-      "price_cents": null,
-      "price_currency": null,
-      "categories": [
-        "AI Events (Bay Area)"
-      ],
-      "first_seen_at": "2026-12-04T04:55:08.541584+00:00",
-      "summary": "Ryo Kita introduces OCTO-vc, a multimodal foundation model trained on human tumor data across 20 cancer types.",
-      "summary_source_hash": "b7d158729689758b1bd5926b6c5ce7138f12c7838d03780eddadcfc7d6810aca",
-      "summary_checked_at": "2026-12-04T04:55:23.584797+00:00"
     },
     {
       "api_id": "evt-saDuNt5JVttTWWL",
@@ -1963,36 +247,6 @@
       "summary_checked_at": "2026-12-04T15:59:10.692898+00:00"
     },
     {
-      "api_id": "evt-WSX6dDLutoemEHZ",
-      "name": "Go-to-Market in the AI Era: What Still Works",
-      "url": "https://lu.ma/0b4uyrbn",
-      "start_at": "2026-12-10T03:00:00.000Z",
-      "end_at": "2026-12-10T05:00:00.000Z",
-      "timezone": "America/Los_Angeles",
-      "location": "Santa Clara, CA",
-      "geo": {
-        "city": "Santa Clara",
-        "region": "California",
-        "region_short": "CA",
-        "country_code": "US",
-        "latitude": 37.3956272,
-        "longitude": -121.9853718
-      },
-      "location_type": "offline",
-      "calendar_name": "Personal",
-      "host_names": [
-        "Barry Li"
-      ],
-      "guest_count": 59,
-      "is_free": true,
-      "price_cents": null,
-      "price_currency": null,
-      "categories": [
-        "AI Events (Bay Area)"
-      ],
-      "first_seen_at": "2026-12-04T04:55:08.541584+00:00"
-    },
-    {
       "api_id": "evt-oLYmGhOjtXBQTpo",
       "name": "The Demo Worked. Now What? Humanoids After-Party",
       "url": "https://lu.ma/zw55g4p0",
@@ -2005,8 +259,8 @@
         "region": "California",
         "region_short": "CA",
         "country_code": "US",
-        "latitude": 37.38548841800752,
-        "longitude": -121.92441914322953
+        "latitude": 37.38349617218367,
+        "longitude": -121.92499182515866
       },
       "location_type": "offline",
       "calendar_name": "DeepReach",
@@ -2017,7 +271,7 @@
         "Calvin Zhou",
         "Candice Hu"
       ],
-      "guest_count": 97,
+      "guest_count": 113,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -2028,39 +282,6 @@
       "summary": null,
       "summary_source_hash": "b3a65ec4f465f75191431497043e8043f11c2ebe2f0998af49f99e080cf4d3a8",
       "summary_checked_at": "2026-12-06T05:00:44.081250+00:00"
-    },
-    {
-      "api_id": "evt-gwrZLHD1lKbbxLf",
-      "name": "Venture Dynamics: Discussion & Dinner",
-      "url": "https://lu.ma/founders-4ooj",
-      "start_at": "2026-12-10T03:00:00.000Z",
-      "end_at": "2026-12-10T05:00:00.000Z",
-      "timezone": "America/Los_Angeles",
-      "location": "Los Altos, CA",
-      "geo": {
-        "city": "Los Altos",
-        "region": "California",
-        "region_short": "CA",
-        "country_code": "US",
-        "latitude": 37.39926577485304,
-        "longitude": -122.1079308455501
-      },
-      "location_type": "offline",
-      "calendar_name": "Founders Creative",
-      "host_names": [
-        "Mala Ramakrishnan"
-      ],
-      "guest_count": 5,
-      "is_free": false,
-      "price_cents": 9900,
-      "price_currency": "usd",
-      "categories": [
-        "AI Events (Bay Area)"
-      ],
-      "first_seen_at": "2026-12-09T05:00:28.738956+00:00",
-      "summary": "Attendees will discuss early-stage AI venture dynamics and explore topics like sourcing and diligence frameworks.",
-      "summary_source_hash": "9616fdf8318b7ad4729f2b39b9f455a688895d0a5b3066abebc21ec6fadac81b",
-      "summary_checked_at": "2026-12-09T05:00:41.049918+00:00"
     },
     {
       "api_id": "evt-aBYMc6eScQo3TMM",
@@ -2083,7 +304,7 @@
       "host_names": [
         "Kailash Chanda"
       ],
-      "guest_count": 20,
+      "guest_count": 22,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -2116,7 +337,7 @@
       "host_names": [
         "Andy Cai"
       ],
-      "guest_count": 31,
+      "guest_count": 30,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -2162,40 +383,6 @@
       "summary": "This selective annual conference gathers scientists, foundation executives, and technology leaders to discuss research funding mechanisms, peer review evaluation, and the integration of artificial intelligence into scientific workflows.",
       "summary_source_hash": "f9392ad9480fe30e956f6b7df5204d88ed2a7c0428268ffeaf824f83d240a2c2",
       "summary_checked_at": "2026-11-30T12:09:50.600468+00:00"
-    },
-    {
-      "api_id": "evt-3dqplt2xdBXlgvR",
-      "name": "Amazon Bedrock Jam Session",
-      "url": "https://lu.ma/szvnes8s",
-      "start_at": "2026-12-10T18:00:00.000Z",
-      "end_at": "2026-12-10T21:00:00.000Z",
-      "timezone": "America/Los_Angeles",
-      "location": "San Francisco, CA",
-      "geo": {
-        "city": "San Francisco",
-        "region": "California",
-        "region_short": "CA",
-        "country_code": "US",
-        "latitude": 37.7906639,
-        "longitude": -122.39912749999999
-      },
-      "location_type": "offline",
-      "calendar_name": "AWS San Francisco User Group",
-      "host_names": [
-        "Asako Hayase",
-        "Yash Bhadiyadra"
-      ],
-      "guest_count": 0,
-      "is_free": true,
-      "price_cents": null,
-      "price_currency": null,
-      "categories": [
-        "AI Events (Bay Area)"
-      ],
-      "first_seen_at": "2026-11-25T07:28:50.773254+00:00",
-      "summary": "Participants solve real-world, open-ended cloud computing problems in a team-based, gamified environment using AWS services during an interactive meetup session.",
-      "summary_source_hash": "cc4f3c432a6dd9cb3ecab57f7ab4a4eea66978b58037e21fc8cd854271687d68",
-      "summary_checked_at": "2026-12-04T04:55:23.584797+00:00"
     },
     {
       "api_id": "evt-SrrmgYK78CUHYBE",
@@ -2252,7 +439,7 @@
       "host_names": [
         "BAD Collective"
       ],
-      "guest_count": 32,
+      "guest_count": 33,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -2285,7 +472,7 @@
       "host_names": [
         "Aravinda Seshadri"
       ],
-      "guest_count": 44,
+      "guest_count": 54,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -2420,7 +607,7 @@
         "Zahava Stroud",
         "Benjamin Shlemis"
       ],
-      "guest_count": 32,
+      "guest_count": 40,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -2453,7 +640,7 @@
       "host_names": [
         "Heba Alazzeh"
       ],
-      "guest_count": 293,
+      "guest_count": 328,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -2557,7 +744,7 @@
       "host_names": [
         "OpenStages Team"
       ],
-      "guest_count": 261,
+      "guest_count": 264,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -2590,7 +777,7 @@
       "host_names": [
         "Sunil Paul"
       ],
-      "guest_count": 57,
+      "guest_count": 62,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -2735,7 +922,7 @@
         "Nora Peterson",
         "Keith Brisson"
       ],
-      "guest_count": 67,
+      "guest_count": 70,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -2772,7 +959,7 @@
         "The AI Collective",
         "AJ Green"
       ],
-      "guest_count": 166,
+      "guest_count": 168,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -2805,7 +992,7 @@
       "host_names": [
         "Khyati Brahmbhatt"
       ],
-      "guest_count": 43,
+      "guest_count": 51,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -2839,7 +1026,7 @@
         "Madison Lee",
         "Manish Tyagi"
       ],
-      "guest_count": 130,
+      "guest_count": 141,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -2913,7 +1100,7 @@
         "AJ Green",
         "Sahar Mor (Bond AI)"
       ],
-      "guest_count": 493,
+      "guest_count": 531,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -2979,7 +1166,7 @@
         "Jose Luiz Sarabia Torres",
         "Jocelyn"
       ],
-      "guest_count": 156,
+      "guest_count": 162,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -3082,7 +1269,7 @@
         "Luca Stirbat",
         "Razvan Stoica"
       ],
-      "guest_count": 104,
+      "guest_count": 105,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -3151,7 +1338,7 @@
         "Bright Data",
         "HackerSquad"
       ],
-      "guest_count": 170,
+      "guest_count": 173,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -3184,7 +1371,7 @@
       "host_names": [
         "Jesse Casman"
       ],
-      "guest_count": 67,
+      "guest_count": 72,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -3223,7 +1410,7 @@
         "Sahar Mor (Bond AI)",
         "Tony Dang"
       ],
-      "guest_count": 282,
+      "guest_count": 286,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -3257,7 +1444,7 @@
         "Ceren İnce",
         "Sahin Boydas"
       ],
-      "guest_count": 29,
+      "guest_count": 30,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -3369,7 +1556,10 @@
       "categories": [
         "AI Events (Bay Area)"
       ],
-      "first_seen_at": "2026-12-09T18:44:04.507678+00:00"
+      "first_seen_at": "2026-12-09T18:44:04.507678+00:00",
+      "summary": null,
+      "summary_source_hash": "16c0a3393e2fe609afc8ec4110f702bf94ff2c8b25e0753463b20bb6c99de9f4",
+      "summary_checked_at": "2026-12-10T05:00:47.636588+00:00"
     },
     {
       "api_id": "evt-83FwKVtT4u56nQT",
@@ -3394,7 +1584,7 @@
         "George Pickett",
         "Founders Cafe"
       ],
-      "guest_count": 201,
+      "guest_count": 198,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -3429,9 +1619,9 @@
         "Hitesh Jain",
         "Tyler Campos",
         "Aviral",
-        "Madhav Donthula"
+        "Wingman"
       ],
-      "guest_count": 82,
+      "guest_count": 87,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -3467,7 +1657,7 @@
         "Meg Hildreth",
         "Ora"
       ],
-      "guest_count": 189,
+      "guest_count": 191,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -3572,7 +1762,7 @@
         "Kevin Hsieh",
         "Hudson Cheng"
       ],
-      "guest_count": 17,
+      "guest_count": 26,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -3639,9 +1829,10 @@
       "location_type": "offline",
       "calendar_name": "IMasons Silicon Valley",
       "host_names": [
-        "Marketing Lumber"
+        "Marketing Lumber",
+        "Brittany Perry"
       ],
-      "guest_count": 22,
+      "guest_count": 25,
       "is_free": false,
       "price_cents": 2500,
       "price_currency": "usd",
@@ -3675,7 +1866,7 @@
         "Lexi Lewtan",
         "Logan Pugh"
       ],
-      "guest_count": 140,
+      "guest_count": 137,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -3789,6 +1980,39 @@
       "summary_checked_at": "2026-12-08T05:00:42.559493+00:00"
     },
     {
+      "api_id": "evt-5AYlBzv65f2F9yV",
+      "name": "An Evening with Botto",
+      "url": "https://lu.ma/node-AnEveningWithBotto",
+      "start_at": "2026-12-11T02:00:00.000Z",
+      "end_at": "2026-12-11T05:00:00.000Z",
+      "timezone": "America/Los_Angeles",
+      "location": "Palo Alto, CA",
+      "geo": {
+        "city": "Palo Alto",
+        "region": "California",
+        "region_short": "CA",
+        "country_code": "US",
+        "latitude": 37.4444693,
+        "longitude": -122.1627873
+      },
+      "location_type": "offline",
+      "calendar_name": "NODE",
+      "host_names": [
+        "NODE"
+      ],
+      "guest_count": 50,
+      "is_free": true,
+      "price_cents": null,
+      "price_currency": null,
+      "categories": [
+        "AI Events (Bay Area)"
+      ],
+      "first_seen_at": "2026-12-10T05:00:37.236714+00:00",
+      "summary": "Attendees will interact with Botto's artwork and hear from its creator and a former BottoDAO leader",
+      "summary_source_hash": "3a322f1821bc8dd9fd29632797f5015b1f6e60a18a76bcb4b56469f3d6c7e7d9",
+      "summary_checked_at": "2026-12-10T05:00:47.636588+00:00"
+    },
+    {
       "api_id": "evt-A1nJ4fRPjepTwA3",
       "name": "Artificially Curious",
       "url": "https://lu.ma/stw3suil",
@@ -3847,7 +2071,7 @@
         "Grafana Labs",
         "Sabri Karagonen"
       ],
-      "guest_count": 155,
+      "guest_count": 152,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -3914,7 +2138,7 @@
         "Lex Mustafin",
         "romeo diaz"
       ],
-      "guest_count": 19,
+      "guest_count": 20,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -3985,7 +2209,7 @@
         "Matt Herselman",
         "Cyril Picard"
       ],
-      "guest_count": 160,
+      "guest_count": 179,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -4058,7 +2282,7 @@
         "Evan Wineland",
         "Pablo Vela"
       ],
-      "guest_count": 361,
+      "guest_count": 365,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -4091,7 +2315,7 @@
       "host_names": [
         "Stop The AI Race"
       ],
-      "guest_count": 17,
+      "guest_count": 18,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -4123,9 +2347,10 @@
       "calendar_name": "Personal",
       "host_names": [
         "Vasudha Badri-Paul",
-        "Raheel Javaid"
+        "Raheel Javaid",
+        "Saba A. Handjani"
       ],
-      "guest_count": 39,
+      "guest_count": 42,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -4163,7 +2388,7 @@
         "Garvin Meyers",
         "Tyler Lux"
       ],
-      "guest_count": 616,
+      "guest_count": 641,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -4197,7 +2422,7 @@
         "David Hansen",
         "Matt Freed"
       ],
-      "guest_count": 194,
+      "guest_count": 204,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -4208,6 +2433,37 @@
       "summary": null,
       "summary_source_hash": "2ceabbbc58087ab9eafe919430da497393eb081de951945fdfa174d89b41233a",
       "summary_checked_at": "2026-12-07T05:00:37.505454+00:00"
+    },
+    {
+      "api_id": "evt-HSQHsg5O6k19Adj",
+      "name": "San Francisco Confidential",
+      "url": "https://lu.ma/atoms-sfconfidential",
+      "start_at": "2026-12-11T02:30:00.000Z",
+      "end_at": "2026-12-11T04:30:00.000Z",
+      "timezone": "America/Los_Angeles",
+      "location": "San Francisco, CA",
+      "geo": {
+        "city": "San Francisco",
+        "region": "California",
+        "region_short": "CA",
+        "country_code": "US",
+        "latitude": 37.77157508930784,
+        "longitude": -122.41109864621131
+      },
+      "location_type": "offline",
+      "calendar_name": "Atoms",
+      "host_names": [],
+      "guest_count": 0,
+      "is_free": true,
+      "price_cents": null,
+      "price_currency": null,
+      "categories": [
+        "Tech Events (Bay Area)"
+      ],
+      "first_seen_at": "2026-12-10T05:00:37.236714+00:00",
+      "summary": "Attendees will hear a fireside conversation about building a business and network with go-to-market talent",
+      "summary_source_hash": "f0daa5d6714b556ba7104df6e7da74fadb668dd7eddbfe52492c280d7e913b31",
+      "summary_checked_at": "2026-12-10T05:00:47.636588+00:00"
     },
     {
       "api_id": "evt-KtBeIue57pkX1J0",
@@ -4232,7 +2488,7 @@
         "Jason Carman",
         "Maxie Harrington"
       ],
-      "guest_count": 42,
+      "guest_count": 47,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -4276,6 +2532,40 @@
       "summary_checked_at": "2026-12-08T05:00:42.559493+00:00"
     },
     {
+      "api_id": "evt-NtQIdTMEFKJt9Xu",
+      "name": "BASIS 2026 End of Year Banquet",
+      "url": "https://lu.ma/kb2fuvcc",
+      "start_at": "2026-12-11T02:30:00.000Z",
+      "end_at": "2026-12-11T04:30:00.000Z",
+      "timezone": "America/Los_Angeles",
+      "location": "Berkeley, CA",
+      "geo": {
+        "city": "Berkeley",
+        "region": "California",
+        "region_short": "CA",
+        "country_code": "US",
+        "latitude": 37.8761356,
+        "longitude": -122.25798879999999
+      },
+      "location_type": "offline",
+      "calendar_name": "Personal",
+      "host_names": [
+        "Berkeley AI Safety Initiative (BASIS)",
+        "Katia Bravo"
+      ],
+      "guest_count": 39,
+      "is_free": true,
+      "price_cents": null,
+      "price_currency": null,
+      "categories": [
+        "AI Events (Bay Area)"
+      ],
+      "first_seen_at": "2026-12-10T05:00:37.236714+00:00",
+      "summary": "Attendees celebrate BASIS, connect with students, and hear lightning talks on AI safety.",
+      "summary_source_hash": "8a173dd40919abd3bff1ea30448eeba51ce1c29157f1281f1854a1007b7da5ea",
+      "summary_checked_at": "2026-12-10T05:00:47.636588+00:00"
+    },
+    {
       "api_id": "evt-nIXZ3f4gXTscR9d",
       "name": "Dedicated Inference Is Coming to Town: By GMI Cloud",
       "url": "https://lu.ma/n8p21paa",
@@ -4299,7 +2589,7 @@
         "Haomin Hu",
         "Brian Bensch"
       ],
-      "guest_count": 87,
+      "guest_count": 118,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -4336,7 +2626,7 @@
         "nader dabit",
         "Matt Bergland"
       ],
-      "guest_count": 254,
+      "guest_count": 258,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -4369,7 +2659,7 @@
       "host_names": [
         "Damon Moon"
       ],
-      "guest_count": 60,
+      "guest_count": 61,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -4443,7 +2733,7 @@
         "Michael Critz",
         "Óscar Morales Vivó"
       ],
-      "guest_count": 96,
+      "guest_count": 107,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -4476,7 +2766,7 @@
       "host_names": [
         "Lex Mustafin"
       ],
-      "guest_count": 18,
+      "guest_count": 20,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -4590,6 +2880,75 @@
       "summary_checked_at": "2026-12-08T16:18:44.164377+00:00"
     },
     {
+      "api_id": "evt-h1AXLmbLIePBN8x",
+      "name": "Gen AI Show Annual Summit: 2027, The Signal in the Noise",
+      "url": "https://lu.ma/m1be3ao3",
+      "start_at": "2026-12-11T19:30:00.000Z",
+      "end_at": "2026-12-12T01:00:00.000Z",
+      "timezone": "America/Los_Angeles",
+      "location": "Mountain View, CA",
+      "geo": {
+        "city": "Mountain View",
+        "region": "California",
+        "region_short": "CA",
+        "country_code": "US",
+        "latitude": 37.3959985,
+        "longitude": -122.0545509
+      },
+      "location_type": "offline",
+      "calendar_name": "Gen AI Show",
+      "host_names": [
+        "Lyn Zhang",
+        "Norton Neo",
+        "Carina J",
+        "Maggie Yang"
+      ],
+      "guest_count": 22,
+      "is_free": false,
+      "price_cents": 19500,
+      "price_currency": "usd",
+      "categories": [
+        "AI Events (Bay Area)"
+      ],
+      "first_seen_at": "2026-12-10T05:00:37.236714+00:00",
+      "summary": null,
+      "summary_source_hash": "08ff12057341366eca452ce25db89bcf59e2b58d6f7ec577ba74168c994c5c21",
+      "summary_checked_at": "2026-12-10T05:00:47.636588+00:00"
+    },
+    {
+      "api_id": "evt-XW3bzGmA19lZOqi",
+      "name": "Co-work at Homebrew Club – Open House Edition!",
+      "url": "https://lu.ma/q5lqh6zx",
+      "start_at": "2026-12-11T20:00:00.000Z",
+      "end_at": "2026-12-12T01:00:00.000Z",
+      "timezone": "America/Los_Angeles",
+      "location": "San Francisco, California",
+      "geo": {
+        "city": "San Francisco",
+        "region": "California",
+        "region_short": "",
+        "country_code": "US",
+        "latitude": 37.7881685,
+        "longitude": -122.40528239999998
+      },
+      "location_type": "offline",
+      "calendar_name": "Homebrew Club",
+      "host_names": [
+        "Erick Davidson"
+      ],
+      "guest_count": 8,
+      "is_free": true,
+      "price_cents": null,
+      "price_currency": null,
+      "categories": [
+        "Tech Events (Bay Area)"
+      ],
+      "first_seen_at": "2026-12-10T05:00:37.236714+00:00",
+      "summary": null,
+      "summary_source_hash": "24f65284d19b39d3b75bd76c6dffda352b5e7ebba5efe332a565d8a51ac82ded",
+      "summary_checked_at": "2026-12-10T05:00:47.636588+00:00"
+    },
+    {
       "api_id": "evt-Zh1px2OqHXUCU9w",
       "name": "OpenAI Forum Community Meetup: Connect, Create & Explore AI - Working Lunch",
       "url": "https://lu.ma/h7mf2kr9",
@@ -4611,7 +2970,7 @@
         "Priscilla Lau",
         "Austin Volz | I.GURU"
       ],
-      "guest_count": 100,
+      "guest_count": 97,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -4645,7 +3004,7 @@
         "Jane",
         "9Zero"
       ],
-      "guest_count": 21,
+      "guest_count": 24,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -4691,6 +3050,39 @@
       "summary_checked_at": "2026-12-04T04:55:23.584797+00:00"
     },
     {
+      "api_id": "evt-760lSFSkdEIPzg4",
+      "name": "“Office hours”",
+      "url": "https://lu.ma/7va80xm3",
+      "start_at": "2026-12-11T21:00:00.000Z",
+      "end_at": "2026-12-12T00:00:00.000Z",
+      "timezone": "America/Los_Angeles",
+      "location": "San Francisco, CA",
+      "geo": {
+        "city": "San Francisco",
+        "region": "California",
+        "region_short": "CA",
+        "country_code": "US",
+        "latitude": 37.7770356,
+        "longitude": -122.40845429999997
+      },
+      "location_type": "offline",
+      "calendar_name": "Personal",
+      "host_names": [
+        "Jesse Cutler"
+      ],
+      "guest_count": 8,
+      "is_free": true,
+      "price_cents": null,
+      "price_currency": null,
+      "categories": [
+        "Tech Events (Bay Area)"
+      ],
+      "first_seen_at": "2026-12-10T05:00:37.236714+00:00",
+      "summary": null,
+      "summary_source_hash": "a2d565f028feb78634d01dda35ab13476e9f718c875033dfbd47055e250e5260",
+      "summary_checked_at": "2026-12-10T05:00:47.636588+00:00"
+    },
+    {
       "api_id": "evt-FU3NMnGmk2mHEnr",
       "name": "UC Berkeley SCET Collider Cup XIX + SCET Expo",
       "url": "https://lu.ma/up9km2vj",
@@ -4711,7 +3103,7 @@
       "host_names": [
         "UC Berkeley SCET"
       ],
-      "guest_count": 395,
+      "guest_count": 419,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -4784,7 +3176,7 @@
       "host_names": [
         "Sofia Baah"
       ],
-      "guest_count": 75,
+      "guest_count": 79,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -4865,6 +3257,39 @@
       "summary": "Attendees will learn how security teams protect growing companies and tackle real-world challenges",
       "summary_source_hash": "5b9cba32f6e3aee189aa87a39c271ffbc984e346284ae622eecfd9a41f236268",
       "summary_checked_at": "2026-12-08T05:00:42.559493+00:00"
+    },
+    {
+      "api_id": "evt-AtM5JhyoErPe8ol",
+      "name": "Backing AI Agents: Live Networking",
+      "url": "https://lu.ma/founders-fc3v",
+      "start_at": "2026-12-11T22:00:00.000Z",
+      "end_at": "2026-12-11T23:30:00.000Z",
+      "timezone": "America/Los_Angeles",
+      "location": "Palo Alto, CA",
+      "geo": {
+        "city": "Palo Alto",
+        "region": "California",
+        "region_short": "CA",
+        "country_code": "US",
+        "latitude": 37.42083558446318,
+        "longitude": -122.11164151209438
+      },
+      "location_type": "offline",
+      "calendar_name": "Founders Creative",
+      "host_names": [
+        "Mala Ramakrishnan"
+      ],
+      "guest_count": 3,
+      "is_free": false,
+      "price_cents": 2000,
+      "price_currency": "usd",
+      "categories": [
+        "AI Events (Bay Area)"
+      ],
+      "first_seen_at": "2026-12-10T05:00:37.236714+00:00",
+      "summary": null,
+      "summary_source_hash": "47a127581edecd18eb10ac7b32aff734777f16f281cb6d25e845bb5282df70fd",
+      "summary_checked_at": "2026-12-10T05:00:47.636588+00:00"
     },
     {
       "api_id": "evt-VVLBFgVplaXoCTE",
@@ -5037,6 +3462,39 @@
       "summary_checked_at": "2026-12-05T14:03:46.394098+00:00"
     },
     {
+      "api_id": "evt-aPSx3Xo23LmSBRx",
+      "name": "Deal Me In: Creator Dinner at Cognition",
+      "url": "https://lu.ma/ytfftzjw",
+      "start_at": "2026-12-12T02:00:00.000Z",
+      "end_at": "2026-12-12T04:00:00.000Z",
+      "timezone": "America/Los_Angeles",
+      "location": "San Francisco, CA",
+      "geo": {
+        "city": "San Francisco",
+        "region": "California",
+        "region_short": "CA",
+        "country_code": "US",
+        "latitude": 37.778929543698325,
+        "longitude": -122.39682879233082
+      },
+      "location_type": "offline",
+      "calendar_name": "Personal",
+      "host_names": [
+        "Nick Tao"
+      ],
+      "guest_count": 11,
+      "is_free": true,
+      "price_cents": null,
+      "price_currency": null,
+      "categories": [
+        "Tech Events (Bay Area)"
+      ],
+      "first_seen_at": "2026-12-10T05:00:37.236714+00:00",
+      "summary": "Attendees will tour the Cognition office, have catered dinner and play games.",
+      "summary_source_hash": "f783486711e579a66cadb7bdb05838735da3c3a9e87df4bd899981caf4adc6c4",
+      "summary_checked_at": "2026-12-10T05:00:47.636588+00:00"
+    },
+    {
       "api_id": "evt-uq65BF1EG8zh0I2",
       "name": "Millionaire Dinner Club",
       "url": "https://lu.ma/millionaireclub",
@@ -5091,9 +3549,10 @@
       "calendar_name": "Overlap",
       "host_names": [
         "Lillie Winger",
-        "casey traina"
+        "casey traina",
+        "Jonathan Baer"
       ],
-      "guest_count": 29,
+      "guest_count": 32,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -5129,7 +3588,7 @@
         "Josh Hamilton",
         "Nalin Semwal"
       ],
-      "guest_count": 6,
+      "guest_count": 7,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -5176,46 +3635,6 @@
       "summary_checked_at": "2026-12-07T16:43:25.029305+00:00"
     },
     {
-      "api_id": "evt-FPjL0rPiXXii3Zy",
-      "name": "Poker Night for B2B Founders",
-      "url": "https://lu.ma/b2b-founders-poker",
-      "start_at": "2026-12-12T02:30:00.000Z",
-      "end_at": "2026-12-12T06:00:00.000Z",
-      "timezone": "America/Los_Angeles",
-      "location": "San Francisco, CA",
-      "geo": {
-        "city": "San Francisco",
-        "region": "California",
-        "region_short": "CA",
-        "country_code": "US",
-        "latitude": 37.787881932563444,
-        "longitude": -122.39027597126874
-      },
-      "location_type": "offline",
-      "calendar_name": "The AI Collective",
-      "host_names": [
-        "Melody Yang",
-        "Lily Yang",
-        "Adrika Guha",
-        "TinyFish",
-        "Stephen Campbell",
-        "Xinchi Qi",
-        "Roohbani Kaur",
-        "Ashraj Grewal"
-      ],
-      "guest_count": 0,
-      "is_free": true,
-      "price_cents": null,
-      "price_currency": null,
-      "categories": [
-        "Tech Events (Bay Area)"
-      ],
-      "first_seen_at": "2026-11-28T10:47:24.300582+00:00",
-      "summary": "Technical B2B founders play poker and discuss business growth",
-      "summary_source_hash": "b46cce363bf8a9cfd7793a10f9e54345ad33a42b8027983ac409efb1fba33e6e",
-      "summary_checked_at": "2026-12-05T14:03:46.394098+00:00"
-    },
-    {
       "api_id": "evt-zf0bwE9bJB2fRuA",
       "name": "2 new exhibitions opening at tiat | art & technology gallery",
       "url": "https://lu.ma/tiatgallery",
@@ -5249,6 +3668,36 @@
       "summary_checked_at": "2026-11-25T07:29:03.784248+00:00"
     },
     {
+      "api_id": "evt-tdybfDjx37sLQtC",
+      "name": "EWOR x XENIA HOUSE DINNER",
+      "url": "https://lu.ma/ewor-l4ng",
+      "start_at": "2026-12-12T03:00:00.000Z",
+      "end_at": "2026-12-12T06:00:00.000Z",
+      "timezone": "America/Los_Angeles",
+      "location": "San Francisco, CA",
+      "geo": {
+        "city": "San Francisco",
+        "region": "California",
+        "region_short": "CA",
+        "country_code": "US",
+        "latitude": 37.80348473142095,
+        "longitude": -122.42497650142829
+      },
+      "location_type": "offline",
+      "calendar_name": "EWOR",
+      "host_names": [
+        "EWOR Team"
+      ],
+      "guest_count": 0,
+      "is_free": true,
+      "price_cents": null,
+      "price_currency": null,
+      "categories": [
+        "Tech Events (Bay Area)"
+      ],
+      "first_seen_at": "2026-12-10T05:00:37.236714+00:00"
+    },
+    {
       "api_id": "evt-08I2IfFA4sTBjHG",
       "name": "⚡Lightning Talks⚡",
       "url": "https://lu.ma/hzcozlek",
@@ -5270,7 +3719,7 @@
         "Hacker Dojo",
         "Louis Roehrs"
       ],
-      "guest_count": 13,
+      "guest_count": 12,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -5338,7 +3787,7 @@
         "Nahuel Candia",
         "Ariel"
       ],
-      "guest_count": 18,
+      "guest_count": 19,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -5404,7 +3853,7 @@
       "host_names": [
         "Ale Borda"
       ],
-      "guest_count": 16,
+      "guest_count": 17,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -5542,7 +3991,7 @@
         "Heng xuan",
         "Chloe Tan"
       ],
-      "guest_count": 24,
+      "guest_count": 25,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -5577,7 +4026,7 @@
         "Mariane Bekker",
         "Kristen Patton"
       ],
-      "guest_count": 548,
+      "guest_count": 595,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -5602,8 +4051,8 @@
         "region": "California",
         "region_short": "CA",
         "country_code": "US",
-        "latitude": 37.7822672,
-        "longitude": -122.4099607
+        "latitude": 37.7869785,
+        "longitude": -122.39447000000001
       },
       "location_type": "offline",
       "calendar_name": "MERRY SHIPMAS 🎄",
@@ -5612,7 +4061,6 @@
         "Sahar Mor (Bond AI)",
         "Nebius Developer Community",
         "Pat Santiago",
-        "Luxor Agent Cloud",
         "AI Valley",
         "Fetch.ai Innovation Lab"
       ],
@@ -5623,7 +4071,10 @@
       "categories": [
         "AI Events (Bay Area)"
       ],
-      "first_seen_at": "2026-12-01T19:49:00.358147+00:00"
+      "first_seen_at": "2026-12-01T19:49:00.358147+00:00",
+      "summary": null,
+      "summary_source_hash": "b1c45b7e7a50218e37ea6c0797f25d905878b02b505f6431be591e30dc96ac99",
+      "summary_checked_at": "2026-12-10T05:00:47.636588+00:00"
     },
     {
       "api_id": "evt-SXzhr3EZcc40cEF",
@@ -5650,7 +4101,7 @@
         "Mike Shin",
         "Fouzil Ali"
       ],
-      "guest_count": 13,
+      "guest_count": 18,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -5687,7 +4138,7 @@
         "Nikul Bhatt",
         "Bill Pearce"
       ],
-      "guest_count": 111,
+      "guest_count": 119,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -5720,7 +4171,7 @@
       "host_names": [
         "Ellie Yoon"
       ],
-      "guest_count": 29,
+      "guest_count": 36,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -5767,7 +4218,7 @@
     },
     {
       "api_id": "evt-EWn8CmPiFr29x12",
-      "name": "In-Person TKS Demo Day",
+      "name": "TKS Demo Day | Innovate, San Francisco 26/27",
       "url": "https://lu.ma/fy829zm5",
       "start_at": "2026-12-12T20:00:00.000Z",
       "end_at": "2026-12-13T00:00:00.000Z",
@@ -5930,7 +4381,7 @@
       "host_names": [
         "Arshi Chadha"
       ],
-      "guest_count": 27,
+      "guest_count": 29,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -5997,7 +4448,7 @@
       "host_names": [
         "Godavari Hughes"
       ],
-      "guest_count": 47,
+      "guest_count": 49,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -6032,7 +4483,7 @@
         "alex perry",
         "Rachel Heleva"
       ],
-      "guest_count": 35,
+      "guest_count": 42,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -6170,10 +4621,10 @@
         "Lenka Huang",
         "Anna Hong",
         "B.E.L.L.E",
-        "Jane Zhang",
+        "Jane",
         "Kris Gao"
       ],
-      "guest_count": 176,
+      "guest_count": 187,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -6243,7 +4694,7 @@
         "Niharika Suravarjjala",
         "Ramanathan srinivasan"
       ],
-      "guest_count": 14,
+      "guest_count": 15,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -6310,7 +4761,7 @@
       "host_names": [
         "NODE"
       ],
-      "guest_count": 145,
+      "guest_count": 146,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -6343,7 +4794,7 @@
       "host_names": [
         "John Komarnicki"
       ],
-      "guest_count": 307,
+      "guest_count": 324,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -6351,40 +4802,6 @@
         "AI Events (Bay Area)"
       ],
       "first_seen_at": "2026-12-05T05:00:32.599257+00:00"
-    },
-    {
-      "api_id": "evt-CO0p9zMMeKQ7RsT",
-      "name": "如何在AI时代培养有韧性的孩子—— 与三位作者面对面的读书分享会",
-      "url": "https://lu.ma/hwokeiw0",
-      "start_at": "2026-12-14T00:15:00.000Z",
-      "end_at": "2026-12-14T02:00:00.000Z",
-      "timezone": "America/Los_Angeles",
-      "location": "Santa Clara, CA",
-      "geo": {
-        "city": "Santa Clara",
-        "region": "California",
-        "region_short": "CA",
-        "country_code": "US",
-        "latitude": 37.3235709,
-        "longitude": -121.96807489999999
-      },
-      "location_type": "offline",
-      "calendar_name": "Personal",
-      "host_names": [
-        "Herpower AI",
-        "Lucy Chen"
-      ],
-      "guest_count": 8,
-      "is_free": false,
-      "price_cents": 1000,
-      "price_currency": "usd",
-      "categories": [
-        "AI Events (Bay Area)"
-      ],
-      "first_seen_at": "2026-11-19T22:54:55.969820+00:00",
-      "summary": "Attendees will participate in a book sharing and discussion panel exploring how to help children build resilience in the age of artificial intelligence.",
-      "summary_source_hash": "d9c7187fe9baa6c53df5411d0fddfc73407c030abf59fdd1ad2767486102d2b5",
-      "summary_checked_at": "2026-12-04T15:59:10.692898+00:00"
     },
     {
       "api_id": "evt-yJ4qGBfGRijtjmn",
@@ -6409,7 +4826,7 @@
         "Rachel Heleva",
         "Adrian Freed"
       ],
-      "guest_count": 10,
+      "guest_count": 11,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -6477,7 +4894,7 @@
       "host_names": [
         "Yujian Tang"
       ],
-      "guest_count": 255,
+      "guest_count": 261,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -6488,6 +4905,74 @@
       "summary": null,
       "summary_source_hash": "83d080d2fcfc6736581df175a552989fcf0347d114e44c522730941fd7927be2",
       "summary_checked_at": "2026-12-07T16:43:25.029305+00:00"
+    },
+    {
+      "api_id": "evt-9AXFZgNDl6buSIl",
+      "name": "Meet The Drapers: Season 10 Live Finale",
+      "url": "https://lu.ma/05j5st66",
+      "start_at": "2026-12-14T23:30:00.000Z",
+      "end_at": "2026-12-15T02:00:00.000Z",
+      "timezone": "America/Los_Angeles",
+      "location": "Oakland, CA",
+      "geo": {
+        "city": "Oakland",
+        "region": "California",
+        "region_short": "CA",
+        "country_code": "US",
+        "latitude": 37.8029948,
+        "longitude": -122.262114
+      },
+      "location_type": "offline",
+      "calendar_name": "Personal",
+      "host_names": [
+        "Meet The Drapers"
+      ],
+      "guest_count": 7,
+      "is_free": true,
+      "price_cents": null,
+      "price_currency": null,
+      "categories": [
+        "Tech Events (Bay Area)"
+      ],
+      "first_seen_at": "2026-12-10T05:00:37.236714+00:00",
+      "summary": "Six founders pitch to a panel of judges for a $1 million investment.",
+      "summary_source_hash": "43336a55efa8ad5584abeaff3f2e1bce179d2953de4e2341a1ea4516398763ee",
+      "summary_checked_at": "2026-12-10T05:00:47.636588+00:00"
+    },
+    {
+      "api_id": "evt-jr7VXe6lxskfJ7T",
+      "name": "Robots In The Loop",
+      "url": "https://lu.ma/3rdx4xpx",
+      "start_at": "2026-12-15T00:30:00.000Z",
+      "end_at": "2026-12-15T03:30:00.000Z",
+      "timezone": "America/Los_Angeles",
+      "location": "San Francisco, CA",
+      "geo": {
+        "city": "San Francisco",
+        "region": "California",
+        "region_short": "CA",
+        "country_code": "US",
+        "latitude": 37.7950302,
+        "longitude": -122.39683409999999
+      },
+      "location_type": "offline",
+      "calendar_name": "Personal",
+      "host_names": [
+        "Shreepath Jain",
+        "Thane Hunt",
+        "Emerson Standish"
+      ],
+      "guest_count": 19,
+      "is_free": true,
+      "price_cents": null,
+      "price_currency": null,
+      "categories": [
+        "AI Events (Bay Area)"
+      ],
+      "first_seen_at": "2026-12-10T05:00:37.236714+00:00",
+      "summary": null,
+      "summary_source_hash": "7c658a4b70c456ec3ebdd0473ffe41f7b6bd9607b803197e3c748522c894001b",
+      "summary_checked_at": "2026-12-10T05:00:47.636588+00:00"
     },
     {
       "api_id": "evt-XwNvcRcaDuV2gnx",
@@ -6616,7 +5101,7 @@
         "William Yu",
         "Michael Sedique"
       ],
-      "guest_count": 81,
+      "guest_count": 93,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -6650,7 +5135,7 @@
         "Arushi Jain",
         "Cris Dobbins"
       ],
-      "guest_count": 93,
+      "guest_count": 100,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -6686,7 +5171,7 @@
         "Meg Hildreth",
         "Manufact (YC S25)"
       ],
-      "guest_count": 132,
+      "guest_count": 144,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -6697,6 +5182,39 @@
       "summary": "Founders and builders will network over food, drinks, and a multi-table poker night featuring professional dealers.",
       "summary_source_hash": "9b241f506c682e96fde6055102c7cceb36c0b1e1c7364a0fe7c3d933082dba0b",
       "summary_checked_at": "2026-12-04T04:55:23.584797+00:00"
+    },
+    {
+      "api_id": "evt-AB5WuzkQAK9qbqv",
+      "name": "Why you should found an AI safety startup",
+      "url": "https://lu.ma/qvix254y",
+      "start_at": "2026-12-15T02:30:00.000Z",
+      "end_at": "2026-12-15T05:00:00.000Z",
+      "timezone": "America/Los_Angeles",
+      "location": "San Francisco, CA",
+      "geo": {
+        "city": "San Francisco",
+        "region": "California",
+        "region_short": "CA",
+        "country_code": "US",
+        "latitude": 37.786980299999996,
+        "longitude": -122.39447709999999
+      },
+      "location_type": "offline",
+      "calendar_name": "Personal",
+      "host_names": [
+        "Jim Savage"
+      ],
+      "guest_count": 0,
+      "is_free": true,
+      "price_cents": null,
+      "price_currency": null,
+      "categories": [
+        "AI Events (Bay Area)"
+      ],
+      "first_seen_at": "2026-12-10T05:00:37.236714+00:00",
+      "summary": "Hear from leaders about technical AI safety problems and the funding ecosystem",
+      "summary_source_hash": "278132a4609e75d2dd0c51a76ffbb87c4ac3755e24ba845c1e18f5a92cbf8a03",
+      "summary_checked_at": "2026-12-10T05:00:47.636588+00:00"
     },
     {
       "api_id": "evt-pi07y5nHaCwnF28",
@@ -6791,7 +5309,7 @@
         "Javier Garza",
         "AISecEng Community"
       ],
-      "guest_count": 267,
+      "guest_count": 287,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -6804,39 +5322,34 @@
       "summary_checked_at": "2026-12-09T18:44:17.631886+00:00"
     },
     {
-      "api_id": "evt-Wh9Q697PK49cp6S",
-      "name": "Main Street AI Lab 01: Hands-On AI for Small Business Owners",
-      "url": "https://lu.ma/emergent-84c6",
-      "start_at": "2026-12-15T22:30:00.000Z",
-      "end_at": "2026-12-16T00:30:00.000Z",
+      "api_id": "evt-xD9A3zdm0QdgSLu",
+      "name": "Compute Stack Forum: Conversation with Mike Davies, Intel",
+      "url": "https://lu.ma/q8ho97qh",
+      "start_at": "2026-12-15T19:00:00.000Z",
+      "end_at": "2026-12-15T21:00:00.000Z",
       "timezone": "America/Los_Angeles",
-      "location": "Sunnyvale, CA",
+      "location": "San Francisco, CA",
       "geo": {
-        "city": "Sunnyvale",
+        "city": "San Francisco",
         "region": "California",
         "region_short": "CA",
         "country_code": "US",
-        "latitude": 37.3719916,
-        "longitude": -122.05345410000001
+        "latitude": 37.78156511558154,
+        "longitude": -122.39150945830832
       },
       "location_type": "offline",
-      "calendar_name": "Emergent",
+      "calendar_name": "South Park Commons",
       "host_names": [
-        "Emergent Team",
-        "Kyle Morrison",
-        "Tina Park"
+        "South Park Commons"
       ],
-      "guest_count": 17,
+      "guest_count": 0,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
       "categories": [
         "AI Events (Bay Area)"
       ],
-      "first_seen_at": "2026-12-09T05:00:28.738956+00:00",
-      "summary": "Build a working AI tool for your business with coaches and other owners.",
-      "summary_source_hash": "c979c33c441156d3f38e95c69ad70c5de687a09f17bdaef0b405662119169242",
-      "summary_checked_at": "2026-12-09T05:00:41.049918+00:00"
+      "first_seen_at": "2026-12-10T05:00:37.236714+00:00"
     },
     {
       "api_id": "evt-M4olrePvgtfvUrb",
@@ -6894,7 +5407,7 @@
         "Irina Nazarova",
         "Cat Stevans"
       ],
-      "guest_count": 129,
+      "guest_count": 133,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -6926,9 +5439,10 @@
       "calendar_name": "Personal",
       "host_names": [
         "Sumeru Chatterjee",
-        "Pipelin.ai"
+        "Pipelin.ai",
+        "Pipelin Team"
       ],
-      "guest_count": 60,
+      "guest_count": 73,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -7029,7 +5543,7 @@
       "host_names": [
         "PagerDuty"
       ],
-      "guest_count": 7,
+      "guest_count": 8,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -7063,7 +5577,7 @@
         "TatianaSF com",
         "Colton Kaplan"
       ],
-      "guest_count": 766,
+      "guest_count": 765,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -7094,7 +5608,7 @@
         "Daytona",
         "FounderCoHo"
       ],
-      "guest_count": 284,
+      "guest_count": 301,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -7193,7 +5707,7 @@
       "host_names": [
         "Sherwood Callaway"
       ],
-      "guest_count": 134,
+      "guest_count": 135,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -7259,7 +5773,7 @@
       "host_names": [
         "Circuit Launch"
       ],
-      "guest_count": 205,
+      "guest_count": 207,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -7295,7 +5809,7 @@
         "Evan Powell",
         "Silicon Valley AI Hub"
       ],
-      "guest_count": 127,
+      "guest_count": 135,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -7401,7 +5915,7 @@
         "Deepgram Events",
         "Sahar Mor (Bond AI)"
       ],
-      "guest_count": 276,
+      "guest_count": 284,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -7641,7 +6155,7 @@
         "Mahan Soltanzadeh",
         "Dave Nielsen"
       ],
-      "guest_count": 179,
+      "guest_count": 183,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -7743,7 +6257,7 @@
         "Vidya Narayanan",
         "Meridian by Pilot"
       ],
-      "guest_count": 139,
+      "guest_count": 147,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -7776,7 +6290,7 @@
       "host_names": [
         "Silicon Valley AI Nexus"
       ],
-      "guest_count": 59,
+      "guest_count": 65,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -7809,7 +6323,7 @@
       "host_names": [
         "Drew Breunig"
       ],
-      "guest_count": 164,
+      "guest_count": 165,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -7842,7 +6356,7 @@
       "host_names": [
         "Zahava Stroud"
       ],
-      "guest_count": 151,
+      "guest_count": 156,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -7915,7 +6429,7 @@
         "Preethy Padmanabhan",
         "OffChain Global"
       ],
-      "guest_count": 456,
+      "guest_count": 464,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -7988,7 +6502,7 @@
         "Chris Kuang",
         "Anil Dewan"
       ],
-      "guest_count": 31,
+      "guest_count": 33,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -8021,7 +6535,7 @@
       "host_names": [
         "Deacon Santiago"
       ],
-      "guest_count": 10,
+      "guest_count": 13,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -8102,6 +6616,40 @@
       "summary_checked_at": "2026-12-04T15:59:10.692898+00:00"
     },
     {
+      "api_id": "evt-WqC8F3RG5hRjxqo",
+      "name": "Dune: Part Three [Pre-release Screening] - Fireworks x LangChain",
+      "url": "https://lu.ma/fireworks-imk2",
+      "start_at": "2026-12-17T02:00:00.000Z",
+      "end_at": "2026-12-17T05:45:00.000Z",
+      "timezone": "America/Los_Angeles",
+      "location": "San Francisco, CA",
+      "geo": {
+        "city": "San Francisco",
+        "region": "California",
+        "region_short": "CA",
+        "country_code": "US",
+        "latitude": 37.7562178,
+        "longitude": -122.4191225
+      },
+      "location_type": "offline",
+      "calendar_name": "Fireworks",
+      "host_names": [
+        "Michaela O'Reilly",
+        "Fireworks"
+      ],
+      "guest_count": 0,
+      "is_free": true,
+      "price_cents": null,
+      "price_currency": null,
+      "categories": [
+        "Tech Events (Bay Area)"
+      ],
+      "first_seen_at": "2026-11-25T07:28:50.773254+00:00",
+      "summary": "Engineers and sci-fi enthusiasts will watch an exclusive early screening of a feature film, enjoy food and drinks at a private bar, and receive themed merchandise.",
+      "summary_source_hash": "6deee5facedd861b8d161f1038890ba9c13cee86bde11a2a6731a5c1fdd7714a",
+      "summary_checked_at": "2026-12-04T04:55:23.584797+00:00"
+    },
+    {
       "api_id": "evt-IncLMJ0dCa1mcqO",
       "name": "Emergent Holiday Mixer",
       "url": "https://lu.ma/emergent-lapv",
@@ -8175,6 +6723,40 @@
       "summary_checked_at": "2026-12-09T05:00:41.049918+00:00"
     },
     {
+      "api_id": "evt-yCoyz5C090oAHX8",
+      "name": "Manos Accelerator Holiday Networking",
+      "url": "https://lu.ma/k51remxi",
+      "start_at": "2026-12-17T02:00:00.000Z",
+      "end_at": "2026-12-17T05:00:00.000Z",
+      "timezone": "America/Los_Angeles",
+      "location": "San Francisco, CA",
+      "geo": {
+        "city": "San Francisco",
+        "region": "California",
+        "region_short": "CA",
+        "country_code": "US",
+        "latitude": 37.78701127163547,
+        "longitude": -122.40081199120515
+      },
+      "location_type": "offline",
+      "calendar_name": "Manos Global Events",
+      "host_names": [
+        "Jessica Vaitiare CHIN FOO",
+        "Sylvia Flores"
+      ],
+      "guest_count": 110,
+      "is_free": true,
+      "price_cents": null,
+      "price_currency": null,
+      "categories": [
+        "Tech Events (Bay Area)"
+      ],
+      "first_seen_at": "2026-11-26T11:24:13.907174+00:00",
+      "summary": "Entrepreneurs, investors, and family offices connect during an evening featuring startup pitches, food, drinks, and networking opportunities.",
+      "summary_source_hash": "eeb1d18b84645998f005262706623bc0f473ee24da4ef9dce58b89a92807859c",
+      "summary_checked_at": "2026-12-04T04:55:23.584797+00:00"
+    },
+    {
       "api_id": "evt-GF9r1iLjvBzgIdV",
       "name": "Metal Meetup 🏭",
       "url": "https://lu.ma/0nj8h6c0",
@@ -8196,7 +6778,7 @@
         "Nate Padgett",
         "Zach Glabman"
       ],
-      "guest_count": 103,
+      "guest_count": 130,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -8207,6 +6789,39 @@
       "summary": "Attendees watch screenings of Made Right Here and discuss American manufacturing.",
       "summary_source_hash": "4bf37d07dbb6afbead9d5cca8d6ac4bdb63cc5e488dd69b127a7250d93803a62",
       "summary_checked_at": "2026-12-07T05:00:37.505454+00:00"
+    },
+    {
+      "api_id": "evt-YePzMjt7Fi1uWyH",
+      "name": "Patch Bay — [Lightning Talks] OPEN CALL",
+      "url": "https://lu.ma/oxzrawlf",
+      "start_at": "2026-12-17T02:00:00.000Z",
+      "end_at": "2026-12-17T04:00:00.000Z",
+      "timezone": "America/Los_Angeles",
+      "location": "San Francisco, CA",
+      "geo": {
+        "city": "San Francisco",
+        "region": "California",
+        "region_short": "CA",
+        "country_code": "US",
+        "latitude": 37.7543922,
+        "longitude": -122.41850269999999
+      },
+      "location_type": "offline",
+      "calendar_name": "Gray Area",
+      "host_names": [
+        "Gray Area"
+      ],
+      "guest_count": 0,
+      "is_free": false,
+      "price_cents": 2500,
+      "price_currency": "usd",
+      "categories": [
+        "Tech Events (Bay Area)"
+      ],
+      "first_seen_at": "2026-12-06T14:13:22.058020+00:00",
+      "summary": null,
+      "summary_source_hash": "5f0914722abf1395891c19583a88a2ca8f14852d1bc69f558a1ebad9078a9e46",
+      "summary_checked_at": "2026-12-06T14:13:38.172345+00:00"
     },
     {
       "api_id": "evt-aoQcvOp9yj5Q4eQ",
@@ -8277,107 +6892,6 @@
       "summary_checked_at": "2026-12-05T14:03:46.394098+00:00"
     },
     {
-      "api_id": "evt-WqC8F3RG5hRjxqo",
-      "name": "Dune: Part Three [Pre-release Screening] - Fireworks x LangChain",
-      "url": "https://lu.ma/fireworks-imk2",
-      "start_at": "2026-12-17T02:00:00.000Z",
-      "end_at": "2026-12-17T05:45:00.000Z",
-      "timezone": "America/Los_Angeles",
-      "location": "San Francisco, CA",
-      "geo": {
-        "city": "San Francisco",
-        "region": "California",
-        "region_short": "CA",
-        "country_code": "US",
-        "latitude": 37.7562178,
-        "longitude": -122.4191225
-      },
-      "location_type": "offline",
-      "calendar_name": "Fireworks",
-      "host_names": [
-        "Michaela O'Reilly",
-        "Fireworks"
-      ],
-      "guest_count": 0,
-      "is_free": true,
-      "price_cents": null,
-      "price_currency": null,
-      "categories": [
-        "Tech Events (Bay Area)"
-      ],
-      "first_seen_at": "2026-11-25T07:28:50.773254+00:00",
-      "summary": "Engineers and sci-fi enthusiasts will watch an exclusive early screening of a feature film, enjoy food and drinks at a private bar, and receive themed merchandise.",
-      "summary_source_hash": "6deee5facedd861b8d161f1038890ba9c13cee86bde11a2a6731a5c1fdd7714a",
-      "summary_checked_at": "2026-12-04T04:55:23.584797+00:00"
-    },
-    {
-      "api_id": "evt-yCoyz5C090oAHX8",
-      "name": "Manos Accelerator Holiday Networking",
-      "url": "https://lu.ma/k51remxi",
-      "start_at": "2026-12-17T02:00:00.000Z",
-      "end_at": "2026-12-17T05:00:00.000Z",
-      "timezone": "America/Los_Angeles",
-      "location": "San Francisco, CA",
-      "geo": {
-        "city": "San Francisco",
-        "region": "California",
-        "region_short": "CA",
-        "country_code": "US",
-        "latitude": 37.78701127163547,
-        "longitude": -122.40081199120515
-      },
-      "location_type": "offline",
-      "calendar_name": "Manos Global Events",
-      "host_names": [
-        "Jessica Vaitiare CHIN FOO",
-        "Sylvia Flores"
-      ],
-      "guest_count": 109,
-      "is_free": true,
-      "price_cents": null,
-      "price_currency": null,
-      "categories": [
-        "Tech Events (Bay Area)"
-      ],
-      "first_seen_at": "2026-11-26T11:24:13.907174+00:00",
-      "summary": "Entrepreneurs, investors, and family offices connect during an evening featuring startup pitches, food, drinks, and networking opportunities.",
-      "summary_source_hash": "eeb1d18b84645998f005262706623bc0f473ee24da4ef9dce58b89a92807859c",
-      "summary_checked_at": "2026-12-04T04:55:23.584797+00:00"
-    },
-    {
-      "api_id": "evt-YePzMjt7Fi1uWyH",
-      "name": "Patch Bay — [Lightning Talks] OPEN CALL",
-      "url": "https://lu.ma/oxzrawlf",
-      "start_at": "2026-12-17T02:00:00.000Z",
-      "end_at": "2026-12-17T04:00:00.000Z",
-      "timezone": "America/Los_Angeles",
-      "location": "San Francisco, CA",
-      "geo": {
-        "city": "San Francisco",
-        "region": "California",
-        "region_short": "CA",
-        "country_code": "US",
-        "latitude": 37.7543922,
-        "longitude": -122.41850269999999
-      },
-      "location_type": "offline",
-      "calendar_name": "Gray Area",
-      "host_names": [
-        "Gray Area"
-      ],
-      "guest_count": 0,
-      "is_free": false,
-      "price_cents": 2500,
-      "price_currency": "usd",
-      "categories": [
-        "Tech Events (Bay Area)"
-      ],
-      "first_seen_at": "2026-12-06T14:13:22.058020+00:00",
-      "summary": null,
-      "summary_source_hash": "5f0914722abf1395891c19583a88a2ca8f14852d1bc69f558a1ebad9078a9e46",
-      "summary_checked_at": "2026-12-06T14:13:38.172345+00:00"
-    },
-    {
       "api_id": "evt-ZCc2gATbmNbXWHB",
       "name": "AI 101 Series: The AI Stack That Survived 2026",
       "url": "https://lu.ma/build-f25k",
@@ -8401,7 +6915,7 @@
         "Build with AI Club",
         "SHACK15"
       ],
-      "guest_count": 57,
+      "guest_count": 59,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -8467,7 +6981,7 @@
       "host_names": [
         "Devan Sood"
       ],
-      "guest_count": 7,
+      "guest_count": 9,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -8536,7 +7050,7 @@
         "Sahar Mor (Bond AI)",
         "Deepgram Events"
       ],
-      "guest_count": 72,
+      "guest_count": 73,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -8569,7 +7083,7 @@
       "host_names": [
         "Doug Purcell"
       ],
-      "guest_count": 32,
+      "guest_count": 37,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -8614,6 +7128,42 @@
       "summary": "Attendees collaborate on projects, lend a hand, or hang out with innovators and hackers.",
       "summary_source_hash": "ecaec8fd3b5bee0aa5ed989d0c533dc781df76129b779be6bacd8e2cd68ab473",
       "summary_checked_at": "2026-12-08T16:18:44.164377+00:00"
+    },
+    {
+      "api_id": "evt-gGQkmynXX6VNf3i",
+      "name": "Christmas Rendezvous",
+      "url": "https://lu.ma/pressclubxmas",
+      "start_at": "2026-12-17T03:00:00.000Z",
+      "end_at": "2026-12-17T05:00:00.000Z",
+      "timezone": "America/Los_Angeles",
+      "location": "San Francisco, CA",
+      "geo": {
+        "city": "San Francisco",
+        "region": "California",
+        "region_short": "CA",
+        "country_code": "US",
+        "latitude": 37.78911480836608,
+        "longitude": -122.39975236296833
+      },
+      "location_type": "offline",
+      "calendar_name": "Press Club",
+      "host_names": [
+        "Farouk Ramzan",
+        "Kathy Wang",
+        "Alex Avak",
+        "Levan Rohe"
+      ],
+      "guest_count": 130,
+      "is_free": true,
+      "price_cents": null,
+      "price_currency": null,
+      "categories": [
+        "Tech Events (Bay Area)"
+      ],
+      "first_seen_at": "2026-11-28T10:47:24.300582+00:00",
+      "summary": null,
+      "summary_source_hash": "05dd3bc64526dfa0481bcb84f011ae5d30477c6c2aaa1a389d60ee1545f71bb7",
+      "summary_checked_at": "2026-12-10T05:00:47.636588+00:00"
     },
     {
       "api_id": "evt-hGXSJJ5ZUCY86En",
@@ -8670,7 +7220,7 @@
       "host_names": [
         "Startup Valley"
       ],
-      "guest_count": 53,
+      "guest_count": 54,
       "is_free": false,
       "price_cents": 2200,
       "price_currency": "usd",
@@ -8704,7 +7254,7 @@
         "Agata Braja",
         "Hamid Farzaneh"
       ],
-      "guest_count": 91,
+      "guest_count": 93,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -8878,7 +7428,7 @@
       "host_names": [
         "Mike Anderson"
       ],
-      "guest_count": 60,
+      "guest_count": 62,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -8981,9 +7531,10 @@
         "Brenna Showalter",
         "Render Events",
         "Xaviera Ho",
-        "Xaviera Ho"
+        "Xaviera Ho",
+        "Adam O'Donnell"
       ],
-      "guest_count": 182,
+      "guest_count": 218,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -9248,7 +7799,7 @@
         "Circuit Launch",
         "Prasanna Kumar"
       ],
-      "guest_count": 89,
+      "guest_count": 92,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -9294,6 +7845,39 @@
       "summary": null,
       "summary_source_hash": "68ad1e4eb7b884371678bf0e85d0821a477503119ce9f037a5a5d7eeba5447d4",
       "summary_checked_at": "2026-12-04T06:47:12.590454+00:00"
+    },
+    {
+      "api_id": "evt-ixWM6xWLJL6S3ll",
+      "name": "Influence What Gets Built in Women's Health",
+      "url": "https://lu.ma/yfsn7dmv",
+      "start_at": "2026-12-18T02:00:00.000Z",
+      "end_at": "2026-12-18T05:00:00.000Z",
+      "timezone": "America/Los_Angeles",
+      "location": "Emerald Hills, CA",
+      "geo": {
+        "city": "Emerald Hills",
+        "region": "California",
+        "region_short": "CA",
+        "country_code": "US",
+        "latitude": 37.4594604608055,
+        "longitude": -122.26772769941675
+      },
+      "location_type": "offline",
+      "calendar_name": "Auzora Fund - Women's hormonal health, enabled by technology",
+      "host_names": [
+        "Holly Roland"
+      ],
+      "guest_count": 0,
+      "is_free": true,
+      "price_cents": null,
+      "price_currency": null,
+      "categories": [
+        "Tech Events (Bay Area)"
+      ],
+      "first_seen_at": "2026-12-10T05:00:37.236714+00:00",
+      "summary": null,
+      "summary_source_hash": "e73848137d3c344247df5b4dcc354a1fcb33781eaeeff97d7576426fb34ef75f",
+      "summary_checked_at": "2026-12-10T05:00:47.636588+00:00"
     },
     {
       "api_id": "evt-qFjTZC0Cga67XlG",
@@ -9354,7 +7938,7 @@
         "Jesse Hu",
         "Ke Huang"
       ],
-      "guest_count": 12,
+      "guest_count": 11,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -9388,7 +7972,7 @@
         "Keren Duque",
         "Yulia U"
       ],
-      "guest_count": 5,
+      "guest_count": 10,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -9457,7 +8041,7 @@
       "host_names": [
         "Devan Sood"
       ],
-      "guest_count": 17,
+      "guest_count": 29,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -9491,7 +8075,7 @@
         "Lex Mustafin",
         "Jason Stine"
       ],
-      "guest_count": 31,
+      "guest_count": 50,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -9560,7 +8144,7 @@
         "Nick Locascio",
         "Andy Qin"
       ],
-      "guest_count": 22,
+      "guest_count": 56,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -9594,9 +8178,9 @@
         "The ThinkTank.VC",
         "BDev Ventures"
       ],
-      "guest_count": 41,
+      "guest_count": 42,
       "is_free": false,
-      "price_cents": 2500,
+      "price_cents": 5000,
       "price_currency": "usd",
       "categories": [
         "Tech Events (Bay Area)"
@@ -9628,7 +8212,7 @@
         "Bluejay",
         "Deepgram Events"
       ],
-      "guest_count": 10,
+      "guest_count": 19,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -9777,6 +8361,36 @@
       "summary_checked_at": "2026-12-05T14:03:46.394098+00:00"
     },
     {
+      "api_id": "evt-s1iSknXN1KEP8Nl",
+      "name": "Meta Mafia Demo Day #1 — Bay Area",
+      "url": "https://lu.ma/w8kexkid",
+      "start_at": "2026-12-19T00:00:00.000Z",
+      "end_at": "2026-12-19T02:00:00.000Z",
+      "timezone": "America/Los_Angeles",
+      "location": "San Jose, CA",
+      "geo": {
+        "city": "San Jose",
+        "region": "California",
+        "region_short": "CA",
+        "country_code": "US",
+        "latitude": 37.3876645,
+        "longitude": -121.93014629999999
+      },
+      "location_type": "offline",
+      "calendar_name": "Metamafia",
+      "host_names": [
+        "Neo Zhang"
+      ],
+      "guest_count": 8,
+      "is_free": false,
+      "price_cents": 1000,
+      "price_currency": "usd",
+      "categories": [
+        "Tech Events (Bay Area)"
+      ],
+      "first_seen_at": "2026-12-10T05:00:37.236714+00:00"
+    },
+    {
       "api_id": "evt-I2pV53LBLpk6kxQ",
       "name": "c0mpiled: Video Game Showcase!",
       "url": "https://lu.ma/8dqvsr1o",
@@ -9865,7 +8479,7 @@
       "host_names": [
         "Circuit Launch"
       ],
-      "guest_count": 11,
+      "guest_count": 12,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -9876,6 +8490,37 @@
       "summary": "Attendees work on robot, AI, and electronics projects, participate in appliance repairs with guidance, and join artificial intelligence discussions during an open house workshop.",
       "summary_source_hash": "c036312f7bccbbb00993f9a1b8558a03fb7e26a0b50928a58fe3ff03ee50d723",
       "summary_checked_at": "2026-12-09T05:00:41.049918+00:00"
+    },
+    {
+      "api_id": "evt-v3DA7QN5SNn2y1a",
+      "name": "Models of One: A Post-NeurIPS Mixer for Personalization AI Folks",
+      "url": "https://lu.ma/noi3gm5n",
+      "start_at": "2026-12-19T03:30:00.000Z",
+      "end_at": "2026-12-19T05:00:00.000Z",
+      "timezone": "America/Los_Angeles",
+      "location": "San Mateo, CA",
+      "geo": {
+        "city": "San Mateo",
+        "region": "California",
+        "region_short": "CA",
+        "country_code": "US",
+        "latitude": 37.5669709,
+        "longitude": -122.3266151
+      },
+      "location_type": "offline",
+      "calendar_name": "Personal",
+      "host_names": [
+        "Ariel Cheng",
+        "Fafa"
+      ],
+      "guest_count": 15,
+      "is_free": true,
+      "price_cents": null,
+      "price_currency": null,
+      "categories": [
+        "AI Events (Bay Area)"
+      ],
+      "first_seen_at": "2026-12-10T05:00:37.236714+00:00"
     },
     {
       "api_id": "evt-T2JF8OxwMHSiDkT",
@@ -9898,7 +8543,7 @@
       "host_names": [
         "Arshi Chadha"
       ],
-      "guest_count": 26,
+      "guest_count": 27,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -9943,6 +8588,39 @@
       "summary": "Participants examine real attacks on artificial intelligence models and agents, explore defense mechanisms, and occasionally observe live demonstrations during a security meetup.",
       "summary_source_hash": "fc059e3c9a9b77ede5ef39541e024e58319b41da5414b129bb67c8ea3a0f6c68",
       "summary_checked_at": "2026-12-09T05:00:41.049918+00:00"
+    },
+    {
+      "api_id": "evt-B9RhDaMRzWinBd0",
+      "name": "Robotics Workshop: Build Your Own Robot",
+      "url": "https://lu.ma/7jqqqmze",
+      "start_at": "2026-12-19T23:00:00.000Z",
+      "end_at": "2026-12-20T01:00:00.000Z",
+      "timezone": "America/Los_Angeles",
+      "location": "San Francisco, CA",
+      "geo": {
+        "city": "San Francisco",
+        "region": "California",
+        "region_short": "CA",
+        "country_code": "US",
+        "latitude": 37.766359099999995,
+        "longitude": -122.42353539999999
+      },
+      "location_type": "offline",
+      "calendar_name": "Aesthetic Intelligence Circle (AIC)",
+      "host_names": [
+        "Aesthetic Intelligence Circle",
+        "Molly Wang",
+        "Derek Tao",
+        "AI START Academy"
+      ],
+      "guest_count": 7,
+      "is_free": false,
+      "price_cents": 1500,
+      "price_currency": "usd",
+      "categories": [
+        "Tech Events (Bay Area)"
+      ],
+      "first_seen_at": "2026-12-10T05:00:37.236714+00:00"
     },
     {
       "api_id": "evt-sX4CW8abFaFBNji",
@@ -10013,6 +8691,39 @@
       "summary_checked_at": "2026-12-07T16:43:25.029305+00:00"
     },
     {
+      "api_id": "evt-qW4EBH6L8ETfhOs",
+      "name": "Where is AI in 2026 and Where is it Going?",
+      "url": "https://lu.ma/1wia0g9l",
+      "start_at": "2026-12-21T20:30:00.000Z",
+      "end_at": "2026-12-21T22:00:00.000Z",
+      "timezone": "America/Los_Angeles",
+      "location": "San Francisco, CA",
+      "geo": {
+        "city": "San Francisco",
+        "region": "California",
+        "region_short": "CA",
+        "country_code": "US",
+        "latitude": 37.7790819,
+        "longitude": -122.41579610000001
+      },
+      "location_type": "offline",
+      "calendar_name": "Personal",
+      "host_names": [
+        "Pride Jia"
+      ],
+      "guest_count": 3,
+      "is_free": true,
+      "price_cents": null,
+      "price_currency": null,
+      "categories": [
+        "AI Events (Bay Area)"
+      ],
+      "first_seen_at": "2026-12-10T05:00:37.236714+00:00",
+      "summary": "Explore AI's impact on daily life and future trends in a beginner-friendly workshop.",
+      "summary_source_hash": "9da538cbeac776cc0bc6991f738b8967bafd6f89cd8b6c0243b93f87d9893ef4",
+      "summary_checked_at": "2026-12-10T05:00:47.636588+00:00"
+    },
+    {
       "api_id": "evt-V6tucnnnbOMHfcg",
       "name": "Christmas Party Edition Of The Future Of Compilers And Programming Languages (Session 4)",
       "url": "https://lu.ma/vs04jkuu",
@@ -10039,7 +8750,7 @@
         "Jake Hillard",
         "Intelligent Machine Guild"
       ],
-      "guest_count": 10,
+      "guest_count": 11,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -10050,6 +8761,74 @@
       "summary": "Attendees will discuss the future of compilers and programming languages amidst AI advancements and new technologies.",
       "summary_source_hash": "752e81bdd85e556bf661f5765158bceaf7192970276aad25c93a15f976caa8bb",
       "summary_checked_at": "2026-12-09T05:00:41.049918+00:00"
+    },
+    {
+      "api_id": "evt-vubbmpqKL47WG3B",
+      "name": "Hardware Hack Night & Fixit Clinic",
+      "url": "https://lu.ma/wriyhhpc",
+      "start_at": "2026-12-23T03:30:00.000Z",
+      "end_at": "2026-12-23T07:45:00.000Z",
+      "timezone": "America/Los_Angeles",
+      "location": "Oakland, CA",
+      "geo": {
+        "city": "Oakland",
+        "region": "California",
+        "region_short": "CA",
+        "country_code": "US",
+        "latitude": 37.8350548,
+        "longitude": -122.2642563
+      },
+      "location_type": "offline",
+      "calendar_name": "SudoRoom",
+      "host_names": [
+        "Romy Ilano"
+      ],
+      "guest_count": 3,
+      "is_free": true,
+      "price_cents": null,
+      "price_currency": null,
+      "categories": [
+        "Tech Events (Bay Area)"
+      ],
+      "first_seen_at": "2026-12-10T05:00:37.236714+00:00",
+      "summary": "Hack on hardware, repair broken items, and work on electronics projects in a collaborative space.",
+      "summary_source_hash": "7ac2f7ffce5161d7736efd331100f8688e454df01f807e78f9492f16d7ba1497",
+      "summary_checked_at": "2026-12-10T05:00:47.636588+00:00"
+    },
+    {
+      "api_id": "evt-uVFxyrsBep4Iwvr",
+      "name": "A Very Merry Shipmas Party with Casco",
+      "url": "https://lu.ma/eofnql7c",
+      "start_at": "2026-12-24T02:00:00.000Z",
+      "end_at": "2026-12-24T05:00:00.000Z",
+      "timezone": "America/Los_Angeles",
+      "location": "San Francisco, CA",
+      "geo": {
+        "city": "San Francisco",
+        "region": "California",
+        "region_short": "CA",
+        "country_code": "US",
+        "latitude": 37.7755122,
+        "longitude": -122.3978296
+      },
+      "location_type": "offline",
+      "calendar_name": "Personal",
+      "host_names": [
+        "Eleanor Sigel",
+        "Rene Brandel",
+        "Joel Hernandez Yanez"
+      ],
+      "guest_count": 0,
+      "is_free": true,
+      "price_cents": null,
+      "price_currency": null,
+      "categories": [
+        "Tech Events (Bay Area)"
+      ],
+      "first_seen_at": "2026-12-10T05:00:37.236714+00:00",
+      "summary": "Attend a holiday party for techies with food, drinks, and opportunities to showcase projects.",
+      "summary_source_hash": "ed5336b5571669d6afd6740a3deee45862a594e2b0122071d38b5863afadae74",
+      "summary_checked_at": "2026-12-10T05:00:47.636588+00:00"
     },
     {
       "api_id": "evt-FziNJCKia6UUayK",
@@ -10075,7 +8854,7 @@
       ],
       "guest_count": 7,
       "is_free": false,
-      "price_cents": 1590,
+      "price_cents": 2100,
       "price_currency": "usd",
       "categories": [
         "Tech Events (Bay Area)"
@@ -10216,7 +8995,10 @@
       "categories": [
         "Tech Events (Bay Area)"
       ],
-      "first_seen_at": "2026-12-09T18:44:04.507678+00:00"
+      "first_seen_at": "2026-12-09T18:44:04.507678+00:00",
+      "summary": "Hack on hardware, repair broken items, and work on electronics projects in a collaborative space.",
+      "summary_source_hash": "7ac2f7ffce5161d7736efd331100f8688e454df01f807e78f9492f16d7ba1497",
+      "summary_checked_at": "2026-12-10T05:00:47.636588+00:00"
     },
     {
       "api_id": "evt-l7EAB1oWyfuvei3",
@@ -10376,14 +9158,17 @@
       "host_names": [
         "Jackie Nguyen"
       ],
-      "guest_count": 77,
+      "guest_count": 160,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
       "categories": [
         "AI Events (Bay Area)"
       ],
-      "first_seen_at": "2026-11-19T22:54:55.969820+00:00"
+      "first_seen_at": "2026-11-19T22:54:55.969820+00:00",
+      "summary": "Attend research talks and discussions on the future of AI and its impact on society at Stanford.",
+      "summary_source_hash": "0b8d6d9d42d789d5df83e4904f84f5f0b38cd5c78ded05d293bb19847793f5d8",
+      "summary_checked_at": "2026-12-10T05:00:47.636588+00:00"
     },
     {
       "api_id": "evt-JH0U3NbcMfs73mi",
@@ -10473,7 +9258,7 @@
       "host_names": [
         "Alma Andino-Frydman"
       ],
-      "guest_count": 9,
+      "guest_count": 10,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -10761,6 +9546,40 @@
       "summary_checked_at": "2026-12-04T04:55:23.584797+00:00"
     },
     {
+      "api_id": "evt-6qHokVG2Xfk4AH0",
+      "name": "Persian Bioconnect at JPM",
+      "url": "https://lu.ma/nwgtqazj",
+      "start_at": "2027-01-10T21:00:00.000Z",
+      "end_at": "2027-01-11T01:00:00.000Z",
+      "timezone": "America/Los_Angeles",
+      "location": "Alameda, CA",
+      "geo": {
+        "city": "Alameda",
+        "region": "California",
+        "region_short": "CA",
+        "country_code": "US",
+        "latitude": 37.780782340433795,
+        "longitude": -122.26670084724319
+      },
+      "location_type": "offline",
+      "calendar_name": "Luma",
+      "host_names": [
+        "Mahdi Roohnikan",
+        "Mehdi Pirouz"
+      ],
+      "guest_count": 48,
+      "is_free": true,
+      "price_cents": null,
+      "price_currency": null,
+      "categories": [
+        "Tech Events (Bay Area)"
+      ],
+      "first_seen_at": "2026-12-10T05:00:37.236714+00:00",
+      "summary": "Network with Persian founders and investors in biotech and hear startup pitches.",
+      "summary_source_hash": "d2fa8b290b9e81b8807ebc56b0117aca37a3f30e3ad25135fe8a0dec84b35131",
+      "summary_checked_at": "2026-12-10T05:00:47.636588+00:00"
+    },
+    {
       "api_id": "evt-wnZXhnIcRu1wfqF",
       "name": "JPM Kick-Off: Funding Early Technical Risk",
       "url": "https://lu.ma/9oamciy7",
@@ -10782,7 +9601,7 @@
         "Robert H Lee",
         "NeuroSpike"
       ],
-      "guest_count": 8,
+      "guest_count": 9,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -10818,7 +9637,7 @@
         "SVE Silicon Valley Entrepreneurs",
         "F50 Nexus"
       ],
-      "guest_count": 131,
+      "guest_count": 133,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -10851,7 +9670,7 @@
       "host_names": [
         "Stephen Hubbard"
       ],
-      "guest_count": 17,
+      "guest_count": 21,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -10966,6 +9785,42 @@
       "summary_checked_at": "2026-12-09T05:00:41.049918+00:00"
     },
     {
+      "api_id": "evt-h5zgdRxS6pb8MUL",
+      "name": "Demo Day: MVMT Ventures Healthcare & Accessibility Accelerator by FoundersBoost during JPM",
+      "url": "https://lu.ma/hcademoday",
+      "start_at": "2027-01-11T23:00:00.000Z",
+      "end_at": "2027-01-12T02:30:00.000Z",
+      "timezone": "America/Los_Angeles",
+      "location": "San Francisco, CA",
+      "geo": {
+        "city": "San Francisco",
+        "region": "California",
+        "region_short": "CA",
+        "country_code": "US",
+        "latitude": 37.7936658,
+        "longitude": -122.39647289999999
+      },
+      "location_type": "offline",
+      "calendar_name": "FoundersBoost",
+      "host_names": [
+        "Juliana Garaizar",
+        "Andrea Helft",
+        "Victoria Mehran",
+        "Blake Caldwell"
+      ],
+      "guest_count": 0,
+      "is_free": true,
+      "price_cents": null,
+      "price_currency": null,
+      "categories": [
+        "Tech Events (Bay Area)"
+      ],
+      "first_seen_at": "2026-12-10T05:00:37.236714+00:00",
+      "summary": "Meet healthcare and accessibility innovators and hear pitches from promising startups.",
+      "summary_source_hash": "6ab936c7b311a796c46af5fec13f0c4f162523da4c90105b7a9b2b2bfaf53b52",
+      "summary_checked_at": "2026-12-10T05:00:47.636588+00:00"
+    },
+    {
       "api_id": "evt-jKxDrrBnUNgOJhv",
       "name": "[JPM2027] Rethinking IVF: New Biotechnologies for Better Outcomes",
       "url": "https://lu.ma/mbc-y9ti",
@@ -11029,7 +9884,10 @@
       "categories": [
         "Tech Events (Bay Area)"
       ],
-      "first_seen_at": "2026-11-19T22:54:55.969820+00:00"
+      "first_seen_at": "2026-11-19T22:54:55.969820+00:00",
+      "summary": "Connect with Korean bio and digital healthcare innovators and global investors during JPM Week.",
+      "summary_source_hash": "ad7caeab2036ea186a684eaf7690cf96abb85ce510a1e95f2aeb4a693863f6c1",
+      "summary_checked_at": "2026-12-10T05:00:47.636588+00:00"
     },
     {
       "api_id": "evt-YOCay8evBrEL4fB",
@@ -11211,6 +10069,42 @@
       "first_seen_at": "2026-12-04T04:55:08.541584+00:00"
     },
     {
+      "api_id": "evt-PwWXZZ8BQ2kVcd6",
+      "name": "JPM Innovation Networking Lounge",
+      "url": "https://lu.ma/5ruyhy2l",
+      "start_at": "2027-01-12T21:00:00.000Z",
+      "end_at": "2027-01-13T00:00:00.000Z",
+      "timezone": "America/Los_Angeles",
+      "location": "San Francisco, CA",
+      "geo": {
+        "city": "San Francisco",
+        "region": "California",
+        "region_short": "CA",
+        "country_code": "US",
+        "latitude": 37.787991999999996,
+        "longitude": -122.40429400000001
+      },
+      "location_type": "offline",
+      "calendar_name": "ScaleSpark.ai",
+      "host_names": [
+        "Katie Whitcraft",
+        "Charla Triplett",
+        "Maria Pienaar",
+        "Kim Fisher"
+      ],
+      "guest_count": 193,
+      "is_free": true,
+      "price_cents": null,
+      "price_currency": null,
+      "categories": [
+        "Tech Events (Bay Area)"
+      ],
+      "first_seen_at": "2026-12-10T05:00:37.236714+00:00",
+      "summary": null,
+      "summary_source_hash": "94beaa2b21857b7aaf434bf39baa57b430a5fed55a6eb1a32ca469af47d52583",
+      "summary_checked_at": "2026-12-10T05:00:47.636588+00:00"
+    },
+    {
       "api_id": "evt-ebeQb8CirDm0Zo6",
       "name": "10th Future & Health AI Investment Summit at JPM",
       "url": "https://lu.ma/g6awn8gy",
@@ -11301,7 +10195,7 @@
         "SVE Silicon Valley Entrepreneurs",
         "David Cao"
       ],
-      "guest_count": 67,
+      "guest_count": 68,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -11475,7 +10369,7 @@
       "host_names": [
         "StartUp Health"
       ],
-      "guest_count": 142,
+      "guest_count": 148,
       "is_free": false,
       "price_cents": 49900,
       "price_currency": "usd",
@@ -11603,7 +10497,7 @@
       "host_names": [
         "Daytona"
       ],
-      "guest_count": 47,
+      "guest_count": 50,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -11670,7 +10564,7 @@
         "Marko Tvrdic",
         "Gabriel Ocana Santero"
       ],
-      "guest_count": 113,
+      "guest_count": 116,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -11736,7 +10630,7 @@
       "host_names": [
         "Fabian Cornejo"
       ],
-      "guest_count": 84,
+      "guest_count": 85,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -11769,7 +10663,7 @@
       "host_names": [
         "HopeAI"
       ],
-      "guest_count": 21,
+      "guest_count": 22,
       "is_free": false,
       "price_cents": 9900,
       "price_currency": "usd",
@@ -11780,6 +10674,41 @@
       "summary": "Attendees will explore how AI can support faster clinical decisions and development",
       "summary_source_hash": "77d636aae0986e316235c7146c0ee3ae2dec734b571dd972f4df0b56203a571f",
       "summary_checked_at": "2026-12-04T04:55:23.584797+00:00"
+    },
+    {
+      "api_id": "evt-Ty4fJl3fIfncM9k",
+      "name": "Compound x Benchling - Data Factories Today and Tomorrow",
+      "url": "https://lu.ma/6izmo2nt",
+      "start_at": "2027-01-13T22:00:00.000Z",
+      "end_at": "2027-01-14T01:00:00.000Z",
+      "timezone": "America/Los_Angeles",
+      "location": "San Francisco, CA",
+      "geo": {
+        "city": "San Francisco",
+        "region": "California",
+        "region_short": "CA",
+        "country_code": "US",
+        "latitude": 37.78589467525498,
+        "longitude": -122.396775669277
+      },
+      "location_type": "offline",
+      "calendar_name": "Personal",
+      "host_names": [
+        "Shelby Newsad",
+        "Shantenu Agarwal",
+        "Shantenu Agarwal"
+      ],
+      "guest_count": 0,
+      "is_free": true,
+      "price_cents": null,
+      "price_currency": null,
+      "categories": [
+        "Tech Events (Bay Area)"
+      ],
+      "first_seen_at": "2026-12-10T05:00:37.236714+00:00",
+      "summary": "Attendees will learn about emerging bio data factories and their future developments from several speakers.",
+      "summary_source_hash": "17b80f1b12dcae858e4949185c67fe16f3509ac8853fe8b8251125e7b7bd1372",
+      "summary_checked_at": "2026-12-10T05:00:47.636588+00:00"
     },
     {
       "api_id": "evt-bdpjgn6mvnBmgJE",
@@ -11866,13 +10795,14 @@
         "longitude": -122.39793547485759
       },
       "location_type": "offline",
-      "calendar_name": "Personal",
+      "calendar_name": "Gradient",
       "host_names": [
         "Julia Peng",
         "Amit Deshwar",
         "Melissa Moore",
         "Vig Sachidananda",
-        "Gradient"
+        "Gradient",
+        "Andrew Brackin"
       ],
       "guest_count": 0,
       "is_free": true,
@@ -11885,39 +10815,6 @@
       "summary": "Attendees will explore AI's impact on biology and discuss scientific challenges and opportunities with industry leaders.",
       "summary_source_hash": "7b39f7868956e9b6dbb3bb87a7e3eb3bdafc184775fcdf111768749945b99bd5",
       "summary_checked_at": "2026-12-07T16:43:25.029305+00:00"
-    },
-    {
-      "api_id": "evt-fEB73jgyNXvWNwQ",
-      "name": "From AI Discovery to Drug Candidate with Enveda, Basecamp Research and True Ventures",
-      "url": "https://lu.ma/vilshf6v",
-      "start_at": "2027-01-14T01:00:00.000Z",
-      "end_at": "2027-01-14T03:00:00.000Z",
-      "timezone": "America/Los_Angeles",
-      "location": "San Francisco, CA",
-      "geo": {
-        "city": "San Francisco",
-        "region": "California",
-        "region_short": "CA",
-        "country_code": "US",
-        "latitude": 37.79353126845907,
-        "longitude": -122.40438519337552
-      },
-      "location_type": "offline",
-      "calendar_name": "True Ventures",
-      "host_names": [
-        "True Events"
-      ],
-      "guest_count": 0,
-      "is_free": true,
-      "price_cents": null,
-      "price_currency": null,
-      "categories": [
-        "AI Events (Bay Area)"
-      ],
-      "first_seen_at": "2026-12-09T05:00:28.738956+00:00",
-      "summary": null,
-      "summary_source_hash": "40ed0ca446f53ed60ac085d5dff605d8264128700cad7cbf6522cb5ba613d7ce",
-      "summary_checked_at": "2026-12-09T05:00:41.049918+00:00"
     },
     {
       "api_id": "evt-Z5gg8MROGQLayIQ",
@@ -12329,7 +11226,10 @@
       "categories": [
         "AI Events (Bay Area)"
       ],
-      "first_seen_at": "2026-12-08T05:00:30.896802+00:00"
+      "first_seen_at": "2026-12-08T05:00:30.896802+00:00",
+      "summary": "Attendees will learn about training AI agents through panels and discussions with industry experts",
+      "summary_source_hash": "8afb32934ab90e26415e46ba5744ec0a9864de13a0cf2570ff19b7fefc4a380c",
+      "summary_checked_at": "2026-12-10T05:00:47.636588+00:00"
     },
     {
       "api_id": "evt-AmQtNP2dV0eE5OM",
@@ -12457,7 +11357,7 @@
       "host_names": [
         "MelanInScience"
       ],
-      "guest_count": 10,
+      "guest_count": 11,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -12490,7 +11390,7 @@
       "host_names": [
         "Lexi Lewtan"
       ],
-      "guest_count": 72,
+      "guest_count": 74,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -12523,7 +11423,7 @@
       "host_names": [
         "StripeDevelopers"
       ],
-      "guest_count": 73,
+      "guest_count": 74,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -12557,7 +11457,7 @@
         "Faraz Siddiqi",
         "Ishaan Sehgal"
       ],
-      "guest_count": 8,
+      "guest_count": 10,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -12671,6 +11571,39 @@
       "summary_checked_at": "2026-12-07T16:43:25.029305+00:00"
     },
     {
+      "api_id": "evt-bx9p3KsogAGGBQ6",
+      "name": "Boilermaker Founders Meetup, Menlo Park - ☕",
+      "url": "https://lu.ma/igsp6mg9",
+      "start_at": "2027-01-15T16:30:00.000Z",
+      "end_at": "2027-01-15T17:30:00.000Z",
+      "timezone": "America/Los_Angeles",
+      "location": "Menlo Park, CA",
+      "geo": {
+        "city": "Menlo Park",
+        "region": "California",
+        "region_short": "CA",
+        "country_code": "US",
+        "latitude": 37.45497085396175,
+        "longitude": -122.18083614065011
+      },
+      "location_type": "offline",
+      "calendar_name": "Silicon Valley Boilermaker Founders",
+      "host_names": [
+        "Bruce Schechter"
+      ],
+      "guest_count": 3,
+      "is_free": true,
+      "price_cents": null,
+      "price_currency": null,
+      "categories": [
+        "Tech Events (Bay Area)"
+      ],
+      "first_seen_at": "2026-12-10T05:00:37.236714+00:00",
+      "summary": "Attendees connect with Purdue founders and professionals over coffee in Menlo Park.",
+      "summary_source_hash": "ab41da3215e28872eff0345ca73d86a5edf199d2c4e5626a2372380a9bd939e8",
+      "summary_checked_at": "2026-12-10T05:00:47.636588+00:00"
+    },
+    {
       "api_id": "evt-9bRcDnw8fib2E4x",
       "name": "Bay Area Hackathon",
       "url": "https://lu.ma/qgarcdzw",
@@ -12691,7 +11624,7 @@
       "host_names": [
         "Agentic AI Instit."
       ],
-      "guest_count": 167,
+      "guest_count": 169,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -12702,6 +11635,44 @@
       "summary": "Product managers, marketers, and non-engineers will experiment with the latest agentic AI tools, build practical workflows, and collaborate with other builders in a fast-paced hackathon format.",
       "summary_source_hash": "27fe51ed499fde4eadd0ecb3384b1e977a4eb96952ded20dbef5438db35eeff9",
       "summary_checked_at": "2026-12-07T16:43:25.029305+00:00"
+    },
+    {
+      "api_id": "evt-BpnKEYXgFYNWvyd",
+      "name": "HackStorm 3.0: Sense, Think and Act",
+      "url": "https://lu.ma/568fqhic",
+      "start_at": "2027-01-16T02:00:00.000Z",
+      "end_at": "2027-01-18T03:00:00.000Z",
+      "timezone": "America/Los_Angeles",
+      "location": "Mountain View, CA",
+      "geo": {
+        "city": "Mountain View",
+        "region": "California",
+        "region_short": "CA",
+        "country_code": "US",
+        "latitude": 37.39898051010251,
+        "longitude": -122.05746434755422
+      },
+      "location_type": "offline",
+      "calendar_name": "HackStorm",
+      "host_names": [
+        "HackStorm",
+        "Ben Nisevich",
+        "Philip Nisevich",
+        "Lisa L",
+        "Zhennian Liang",
+        "Dhruv Diddi"
+      ],
+      "guest_count": 0,
+      "is_free": true,
+      "price_cents": null,
+      "price_currency": null,
+      "categories": [
+        "AI Events (Bay Area)"
+      ],
+      "first_seen_at": "2026-12-10T05:00:37.236714+00:00",
+      "summary": null,
+      "summary_source_hash": "9ad2f0f5446d9113e0ceef2c71c7620c3d93b9af932055a4c37054762ff0d895",
+      "summary_checked_at": "2026-12-10T05:00:47.636588+00:00"
     },
     {
       "api_id": "evt-nAlzxD5P2vwy4rf",
@@ -12929,7 +11900,7 @@
       "host_names": [
         "Grafana Labs"
       ],
-      "guest_count": 9,
+      "guest_count": 10,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -13172,6 +12143,40 @@
       "summary": "Student inventors will present their STEM concept ideas and products to a panel of scientists and engineers while families explore an invention gallery.",
       "summary_source_hash": "b5c8e2e386d026ec7daaae0ff21b4581923097ac0e1894049575d4f3e44bec12",
       "summary_checked_at": "2026-12-07T16:43:25.029305+00:00"
+    },
+    {
+      "api_id": "evt-2ZR3KTMmb4OCDGM",
+      "name": "New Year, New MCP 🥂 Designing Tools Agents Can Actually Use",
+      "url": "https://lu.ma/mn91052a",
+      "start_at": "2027-01-21T02:00:00.000Z",
+      "end_at": "2027-01-21T04:00:00.000Z",
+      "timezone": "America/Los_Angeles",
+      "location": "San Francisco, CA",
+      "geo": {
+        "city": "San Francisco",
+        "region": "California",
+        "region_short": "CA",
+        "country_code": "US",
+        "latitude": 37.7882622,
+        "longitude": -122.4037743
+      },
+      "location_type": "offline",
+      "calendar_name": "Manufact Events",
+      "host_names": [
+        "Meg Hildreth",
+        "Andre Landgraf"
+      ],
+      "guest_count": 9,
+      "is_free": true,
+      "price_cents": null,
+      "price_currency": null,
+      "categories": [
+        "AI Events (Bay Area)"
+      ],
+      "first_seen_at": "2026-12-10T05:00:37.236714+00:00",
+      "summary": "Attendees will learn MCP design tips and how to create tools agents can use.",
+      "summary_source_hash": "005bee446215a34e3b259b5f020be3b77d769c17ec2993622ba67ce4b287b7e0",
+      "summary_checked_at": "2026-12-10T05:00:47.636588+00:00"
     },
     {
       "api_id": "evt-7rK1slPznSNOvu5",
@@ -13484,6 +12489,39 @@
       "summary_checked_at": "2026-12-04T15:59:10.692898+00:00"
     },
     {
+      "api_id": "evt-ICQAl7kQ4nsa1h0",
+      "name": "Leopard 2027 Mountain View Hang at Drivemode HQ 🚗 🪩 💜",
+      "url": "https://lu.ma/leopard-drivemode-2027",
+      "start_at": "2027-01-22T02:00:00.000Z",
+      "end_at": "2027-01-22T04:30:00.000Z",
+      "timezone": "America/Los_Angeles",
+      "location": "Mountain View, CA",
+      "geo": {
+        "city": "Mountain View",
+        "region": "California",
+        "region_short": "CA",
+        "country_code": "US",
+        "latitude": 37.396666013087106,
+        "longitude": -122.05210324738535
+      },
+      "location_type": "offline",
+      "calendar_name": "Leopard.FYI For Women & Genderqueer Software Engineers",
+      "host_names": [
+        "Lexi Lewtan"
+      ],
+      "guest_count": 30,
+      "is_free": true,
+      "price_cents": null,
+      "price_currency": null,
+      "categories": [
+        "Tech Events (Bay Area)"
+      ],
+      "first_seen_at": "2026-12-10T05:00:37.236714+00:00",
+      "summary": null,
+      "summary_source_hash": "583f795d888b764fe3212c830986642ef7d21f13a531c7a88e005c9b85d5a623",
+      "summary_checked_at": "2026-12-10T05:00:47.636588+00:00"
+    },
+    {
       "api_id": "evt-0symhGx2N7U2zFV",
       "name": "Stoneleap AI - No-code Game Jam",
       "url": "https://lu.ma/3jxaq4vt",
@@ -13702,7 +12740,7 @@
         "WorkOS",
         "Michael Grinich"
       ],
-      "guest_count": 23,
+      "guest_count": 30,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -13713,6 +12751,41 @@
       "summary": "Attendees share and demo their projects, receiving feedback from fellow builders.",
       "summary_source_hash": "b4f6c138ac30b125b648fcd4dc49ae58dbbeef3abbcfaeb213fabaea8967a578",
       "summary_checked_at": "2026-12-06T05:00:44.081250+00:00"
+    },
+    {
+      "api_id": "evt-Wh9Q697PK49cp6S",
+      "name": "Main Street AI Lab 01: Hands-On AI for Small Business Owners",
+      "url": "https://lu.ma/emergent-84c6",
+      "start_at": "2027-01-26T22:30:00.000Z",
+      "end_at": "2027-01-27T00:30:00.000Z",
+      "timezone": "America/Los_Angeles",
+      "location": "Sunnyvale, CA",
+      "geo": {
+        "city": "Sunnyvale",
+        "region": "California",
+        "region_short": "CA",
+        "country_code": "US",
+        "latitude": 37.3719916,
+        "longitude": -122.05345410000001
+      },
+      "location_type": "offline",
+      "calendar_name": "Emergent",
+      "host_names": [
+        "Emergent Team",
+        "Kyle Morrison",
+        "Tina Park"
+      ],
+      "guest_count": 17,
+      "is_free": true,
+      "price_cents": null,
+      "price_currency": null,
+      "categories": [
+        "AI Events (Bay Area)"
+      ],
+      "first_seen_at": "2026-12-09T05:00:28.738956+00:00",
+      "summary": "Build a working AI tool for your business with coaches and other owners.",
+      "summary_source_hash": "c979c33c441156d3f38e95c69ad70c5de687a09f17bdaef0b405662119169242",
+      "summary_checked_at": "2026-12-09T05:00:41.049918+00:00"
     },
     {
       "api_id": "evt-DBzyX5aW9FSJrIy",
@@ -13786,42 +12859,6 @@
       "summary_checked_at": "2026-12-07T16:43:25.029305+00:00"
     },
     {
-      "api_id": "evt-Qe74fBg8QFIFVna",
-      "name": "Co-Founder Mixer Night · AIT SJ 🤖",
-      "url": "https://lu.ma/iwwbesuv",
-      "start_at": "2027-01-27T02:00:00.000Z",
-      "end_at": "2027-01-27T05:00:00.000Z",
-      "timezone": "America/Los_Angeles",
-      "location": "San Jose, CA",
-      "geo": {
-        "city": "San Jose",
-        "region": "California",
-        "region_short": "CA",
-        "country_code": "US",
-        "latitude": 37.328019999999995,
-        "longitude": -121.88538919999998
-      },
-      "location_type": "offline",
-      "calendar_name": "AI Tinkerers - San Jose",
-      "host_names": [
-        "Amer Yahya",
-        "Sahar Mor (Bond AI)",
-        "TechEquity Ai",
-        "Boardy Boardman"
-      ],
-      "guest_count": 3,
-      "is_free": true,
-      "price_cents": null,
-      "price_currency": null,
-      "categories": [
-        "AI Events (Bay Area)"
-      ],
-      "first_seen_at": "2026-12-02T03:20:52.013613+00:00",
-      "summary": "Attendees will meet potential co-founders and connect with founders, engineers, and builders in a casual atmosphere.",
-      "summary_source_hash": "5149d20ba7e5a3c3901f26aeaff94cde1d3c16cd79b3c05656aa55aefa95f53d",
-      "summary_checked_at": "2026-12-04T04:55:23.584797+00:00"
-    },
-    {
       "api_id": "evt-GvDw8yHDpHbu4pX",
       "name": "San Francisco GILD AI Forum: AI and Engineering Leaders Dinner",
       "url": "https://lu.ma/GILDSF1",
@@ -13856,6 +12893,42 @@
       "summary": "Senior AI and engineering leaders discuss AI implementation challenges and share experiences in intimate table discussions.",
       "summary_source_hash": "6b5329fde44fccaa50241746d1225b4a3736ba708eeaceb1117c457b19c72199",
       "summary_checked_at": "2026-12-08T05:00:42.559493+00:00"
+    },
+    {
+      "api_id": "evt-Qe74fBg8QFIFVna",
+      "name": "Co-Founder Mixer Night · AIT SJ 🤖",
+      "url": "https://lu.ma/iwwbesuv",
+      "start_at": "2027-01-27T02:00:00.000Z",
+      "end_at": "2027-01-27T05:00:00.000Z",
+      "timezone": "America/Los_Angeles",
+      "location": "San Jose, CA",
+      "geo": {
+        "city": "San Jose",
+        "region": "California",
+        "region_short": "CA",
+        "country_code": "US",
+        "latitude": 37.328019999999995,
+        "longitude": -121.88538919999998
+      },
+      "location_type": "offline",
+      "calendar_name": "AI Tinkerers - San Jose",
+      "host_names": [
+        "Amer Yahya",
+        "Sahar Mor (Bond AI)",
+        "TechEquity Ai",
+        "Boardy Boardman"
+      ],
+      "guest_count": 3,
+      "is_free": true,
+      "price_cents": null,
+      "price_currency": null,
+      "categories": [
+        "AI Events (Bay Area)"
+      ],
+      "first_seen_at": "2026-12-02T03:20:52.013613+00:00",
+      "summary": "Attendees will meet potential co-founders and connect with founders, engineers, and builders in a casual atmosphere.",
+      "summary_source_hash": "5149d20ba7e5a3c3901f26aeaff94cde1d3c16cd79b3c05656aa55aefa95f53d",
+      "summary_checked_at": "2026-12-04T04:55:23.584797+00:00"
     },
     {
       "api_id": "evt-7X0Madmzdfb7y3n",
@@ -14061,6 +13134,40 @@
       "summary_checked_at": "2026-12-07T16:43:25.029305+00:00"
     },
     {
+      "api_id": "evt-mgDaqfPoUn2DWsV",
+      "name": "Platform Engineering & AI - Mountain View",
+      "url": "https://lu.ma/intuit-s7cl",
+      "start_at": "2027-01-29T01:00:00.000Z",
+      "end_at": "2027-01-29T04:00:00.000Z",
+      "timezone": "America/Los_Angeles",
+      "location": "Mountain View, CA",
+      "geo": {
+        "city": "Mountain View",
+        "region": "California",
+        "region_short": "CA",
+        "country_code": "US",
+        "latitude": 37.4305851,
+        "longitude": -122.09732310000001
+      },
+      "location_type": "offline",
+      "calendar_name": "Intuit Open Source Meetup",
+      "host_names": [
+        "Justin Chau",
+        "Monica Miyasato"
+      ],
+      "guest_count": 164,
+      "is_free": true,
+      "price_cents": null,
+      "price_currency": null,
+      "categories": [
+        "AI Events (Bay Area)"
+      ],
+      "first_seen_at": "2026-12-10T05:00:37.236714+00:00",
+      "summary": null,
+      "summary_source_hash": "699f14b3a0ebba4ef374df1c0d687c4e09a2ba24f93b73f53a969d125b973281",
+      "summary_checked_at": "2026-12-10T05:00:47.636588+00:00"
+    },
+    {
       "api_id": "evt-6ZpJvwB3FuBEnYl",
       "name": "SkyDeck Dinner Series: Fractal Semiconductor x Berkeley Grad Students",
       "url": "https://lu.ma/if1wv9fh",
@@ -14184,7 +13291,7 @@
         "Patricia Dugan",
         "tokens&"
       ],
-      "guest_count": 102,
+      "guest_count": 183,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -14328,7 +13435,7 @@
         "Adi Wabisabi",
         "Rohan Khameshra"
       ],
-      "guest_count": 45,
+      "guest_count": 50,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -14635,7 +13742,7 @@
       "host_names": [
         "DevNetwork"
       ],
-      "guest_count": 7,
+      "guest_count": 8,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -14803,7 +13910,7 @@
         "Ryan Muscato",
         "Michael Carney"
       ],
-      "guest_count": 3,
+      "guest_count": 4,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -14915,6 +14022,36 @@
       "summary": "Attendees will hear from women founders and investors, discussing AI, robotics, and innovation, and connect with industry leaders.",
       "summary_source_hash": "d019bf0789af83cd74f1cda923f0d2fc44e4b0821162ebf31c9103033e2a0bdc",
       "summary_checked_at": "2026-12-06T05:00:44.081250+00:00"
+    },
+    {
+      "api_id": "evt-rMqCYNNk2EEVsXE",
+      "name": "BioTech & Longevity - INNOVIT Demo Day",
+      "url": "https://lu.ma/io2w1cu6",
+      "start_at": "2027-02-12T00:30:00.000Z",
+      "end_at": "2027-02-12T04:00:00.000Z",
+      "timezone": "America/Los_Angeles",
+      "location": "San Francisco, CA",
+      "geo": {
+        "city": "San Francisco",
+        "region": "California",
+        "region_short": "CA",
+        "country_code": "US",
+        "latitude": 37.797001,
+        "longitude": -122.401806
+      },
+      "location_type": "offline",
+      "calendar_name": "INNOVIT Calendar",
+      "host_names": [
+        "INNOVIT"
+      ],
+      "guest_count": 0,
+      "is_free": true,
+      "price_cents": null,
+      "price_currency": null,
+      "categories": [
+        "Tech Events (Bay Area)"
+      ],
+      "first_seen_at": "2026-12-10T05:00:37.236714+00:00"
     },
     {
       "api_id": "evt-W4uVV9r8R5aXux3",
@@ -15032,7 +14169,7 @@
       "host_names": [
         "Ragavardhini pattangi"
       ],
-      "guest_count": 45,
+      "guest_count": 49,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -15064,10 +14201,11 @@
       "calendar_name": "Personal",
       "host_names": [
         "Sophie R",
-        "Siena Liang",
-        "LOOMUS"
+        "Ping Pong",
+        "LOOMUS",
+        "Siena Liang"
       ],
-      "guest_count": 96,
+      "guest_count": 99,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -15599,14 +14737,17 @@
       "host_names": [
         "Godavari Hughes"
       ],
-      "guest_count": 36,
+      "guest_count": 42,
       "is_free": false,
       "price_cents": 500,
       "price_currency": "usd",
       "categories": [
         "Tech Events (Bay Area)"
       ],
-      "first_seen_at": "2026-12-08T05:00:30.896802+00:00"
+      "first_seen_at": "2026-12-08T05:00:30.896802+00:00",
+      "summary": null,
+      "summary_source_hash": "122f5c19bf3cd3b1b23c59aa4da38524c5ce6c78e0cdb34460b46c6288a51bca",
+      "summary_checked_at": "2026-12-10T05:00:47.636588+00:00"
     },
     {
       "api_id": "evt-sc34J4EbCzzHQDV",
@@ -15994,7 +15135,7 @@
         "Gary Dempsey",
         "Doireann Mooney"
       ],
-      "guest_count": 125,
+      "guest_count": 127,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
@@ -16244,37 +15385,38 @@
       "summary_checked_at": "2026-12-06T14:13:38.172345+00:00"
     },
     {
-      "api_id": "evt-VB2LEhlsdkC9oSt",
-      "name": "StartX: P27 VIP Night [In-Person]",
-      "url": "https://lu.ma/md5eh0bq",
-      "start_at": "2027-04-09T00:30:00.000Z",
+      "api_id": "evt-oqZup9HfigJBJ1h",
+      "name": "Hello AI San Francisco — Hands-On Working Conference for Operators & Builders",
+      "url": "https://lu.ma/aic-sf-4-8",
+      "start_at": "2027-04-08T16:30:00.000Z",
       "end_at": "2027-04-09T03:30:00.000Z",
       "timezone": "America/Los_Angeles",
-      "location": "Palo Alto, California",
+      "location": "San Francisco, CA",
       "geo": {
-        "city": "Palo Alto",
+        "city": "San Francisco",
         "region": "California",
-        "region_short": "",
+        "region_short": "CA",
         "country_code": "US",
-        "latitude": 37.40761230199627,
-        "longitude": -122.14925383800856
+        "latitude": 37.79158237754719,
+        "longitude": -122.39766795176374
       },
       "location_type": "offline",
-      "calendar_name": "StartX Founder Exclusive",
+      "calendar_name": "The AI Collective",
       "host_names": [
-        "StartX Team"
+        "The AI Collective",
+        "Adelina Martiniuc",
+        "Ash Kumra",
+        "Bill Raymond",
+        "My Luu"
       ],
-      "guest_count": 4,
+      "guest_count": 0,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
       "categories": [
-        "Tech Events (Bay Area)"
+        "AI Events (Bay Area)"
       ],
-      "first_seen_at": "2026-12-05T05:00:32.599257+00:00",
-      "summary": "Attendees meet founders, see demos, and network over dinner at the Spring '27 Cohort Showcase.",
-      "summary_source_hash": "7a0a7cb826e48f868facb11edc5ddf1afd2d291d3bd4f83a58314ce9752a3004",
-      "summary_checked_at": "2026-12-05T14:03:46.394098+00:00"
+      "first_seen_at": "2026-12-10T05:00:37.236714+00:00"
     },
     {
       "api_id": "evt-hOHSyWQS0rDxh6E",
@@ -16375,6 +15517,39 @@
       "summary": null,
       "summary_source_hash": "a5e03b48fa61fd18afe8806ff3c7737021100fab4e5262957e1efbb9bbc00fd4",
       "summary_checked_at": "2026-12-04T04:55:23.584797+00:00"
+    },
+    {
+      "api_id": "evt-VB2LEhlsdkC9oSt",
+      "name": "StartX: P27 VIP Night [In-Person]",
+      "url": "https://lu.ma/md5eh0bq",
+      "start_at": "2027-04-16T00:30:00.000Z",
+      "end_at": "2027-04-16T03:30:00.000Z",
+      "timezone": "America/Los_Angeles",
+      "location": "Palo Alto, California",
+      "geo": {
+        "city": "Palo Alto",
+        "region": "California",
+        "region_short": "",
+        "country_code": "US",
+        "latitude": 37.40761230199627,
+        "longitude": -122.14925383800856
+      },
+      "location_type": "offline",
+      "calendar_name": "StartX Founder Exclusive",
+      "host_names": [
+        "StartX Team"
+      ],
+      "guest_count": 4,
+      "is_free": true,
+      "price_cents": null,
+      "price_currency": null,
+      "categories": [
+        "Tech Events (Bay Area)"
+      ],
+      "first_seen_at": "2026-12-05T05:00:32.599257+00:00",
+      "summary": "Attendees meet founders, see demos, and network over dinner at the Spring '27 Cohort Showcase.",
+      "summary_source_hash": "7a0a7cb826e48f868facb11edc5ddf1afd2d291d3bd4f83a58314ce9752a3004",
+      "summary_checked_at": "2026-12-05T14:03:46.394098+00:00"
     },
     {
       "api_id": "evt-c9zqlaiM7mY3YXe",
@@ -16834,7 +16009,7 @@
       "host_names": [
         "ERIN LEE"
       ],
-      "guest_count": 9,
+      "guest_count": 10,
       "is_free": true,
       "price_cents": null,
       "price_currency": null,
