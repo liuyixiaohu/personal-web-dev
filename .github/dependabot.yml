@@ -3,23 +3,31 @@ updates:
   - package-ecosystem: 'npm'
     directory: '/'
     schedule:
-      interval: 'weekly'
-      day: 'monday'
+      interval: 'monthly'
     open-pull-requests-limit: 5
     groups:
       minor-and-patch:
         update-types: ['minor', 'patch']
+    ignore:
+      # Major bumps for these are breaking and must be done by hand.
+      # See closed PRs #382, #383, #384 for prior context.
+      - dependency-name: 'astro'
+        update-types: ['version-update:semver-major']
+      - dependency-name: '@astrojs/mdx'
+        update-types: ['version-update:semver-major']
+      - dependency-name: '@huggingface/transformers'
+        update-types: ['version-update:semver-major']
+      - dependency-name: 'stylelint'
+        update-types: ['version-update:semver-major']
 
   - package-ecosystem: 'pip'
     directory: '/scripts/luma'
     schedule:
-      interval: 'weekly'
-      day: 'monday'
+      interval: 'monthly'
     open-pull-requests-limit: 3
 
   - package-ecosystem: 'github-actions'
     directory: '/'
     schedule:
-      interval: 'weekly'
-      day: 'monday'
+      interval: 'monthly'
     open-pull-requests-limit: 3
