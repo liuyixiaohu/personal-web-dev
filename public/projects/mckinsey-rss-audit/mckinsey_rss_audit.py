@@ -39,7 +39,6 @@ def _():
     import pandas as pd
 
     # kunli.co palette — warm, non-McKinsey
-    BG = "#faf7f2"
     DEEP_BLUE = "#1f2328"          # primary text
     MID_GRAY = "#8a939b"           # muted gray (axes edges, subtitles, secondary bars)
     LIGHT_GRAY = "#e2ded8"         # border / divider color
@@ -49,9 +48,10 @@ def _():
 
     mpl.rcParams.update(
         {
-            "figure.facecolor": BG,
-            "axes.facecolor": BG,
-            "savefig.facecolor": BG,
+            "figure.facecolor": "none",
+            "axes.facecolor": "none",
+            "savefig.facecolor": "none",
+            "savefig.transparent": True,
             "font.family": "sans-serif",
             "font.sans-serif": ["Arial", "Helvetica", "Liberation Sans", "DejaVu Sans"],
             "font.serif": ["EB Garamond", "Georgia", "Liberation Serif", "DejaVu Serif"],
@@ -424,7 +424,7 @@ def _(ASSETS_DIR, DEEP_BLUE, ELECTRIC_BLUE, MID_GRAY, mpl, plt, snapshots_df):
             family="serif", fontsize=13, color=DEEP_BLUE, pad=6, loc="left",
         )
         fig.text(
-            0.08, 0.95,
+            0.0, 0.95,
             "Collection timeline, 2026-11-01 → 2026-12-14",
             family="sans-serif", fontsize=9, color=MID_GRAY,
         )
@@ -435,8 +435,11 @@ def _(ASSETS_DIR, DEEP_BLUE, ELECTRIC_BLUE, MID_GRAY, mpl, plt, snapshots_df):
             label.set_fontfamily("sans-serif")
         fig.autofmt_xdate()
         fig.tight_layout(rect=[0, 0, 1, 0.90])
+        # Figure left, so y-axis labels cannot push the title right.
+        _title_box = ax.get_position()
+        ax._left_title.set_x((0.0 - _title_box.x0) / _title_box.width)
         if save:
-            fig.savefig(ASSETS_DIR / "01_collection_timeline.png", dpi=150, bbox_inches="tight")
+            fig.savefig(ASSETS_DIR / "01_collection_timeline.png", dpi=150, bbox_inches="tight", transparent=True)
         return fig
 
     fig_timeline = chart_timeline()
@@ -502,7 +505,7 @@ def _(ASSETS_DIR, DEEP_BLUE, ELECTRIC_BLUE, LIGHT_GRAY, MID_GRAY, emails, plt):
             family="serif", fontsize=12.5, color=DEEP_BLUE, pad=6, loc="left", wrap=True,
         )
         fig.text(
-            0.08, 0.96,
+            0.0, 0.96,
             "Capability-alert emails by featured item type (n = 77)",
             family="sans-serif", fontsize=9, color=MID_GRAY,
         )
@@ -510,8 +513,11 @@ def _(ASSETS_DIR, DEEP_BLUE, ELECTRIC_BLUE, LIGHT_GRAY, MID_GRAY, emails, plt):
         for label in ax.get_xticklabels() + ax.get_yticklabels():
             label.set_fontfamily("sans-serif")
         fig.tight_layout(rect=[0, 0, 1, 0.91])
+        # Figure left, so y-axis labels cannot push the title right.
+        _title_box = ax.get_position()
+        ax._left_title.set_x((0.0 - _title_box.x0) / _title_box.width)
         if save:
-            fig.savefig(ASSETS_DIR / "02_featured_types.png", dpi=150, bbox_inches="tight")
+            fig.savefig(ASSETS_DIR / "02_featured_types.png", dpi=150, bbox_inches="tight", transparent=True)
         return fig
 
     fig_types = chart_featured_types()
@@ -574,7 +580,7 @@ def _(ASSETS_DIR, CAPABILITIES, DEEP_BLUE, ELECTRIC_BLUE, LIGHT_GRAY, MID_GRAY, 
             family="serif", fontsize=12.5, color=DEEP_BLUE, pad=6, loc="left", wrap=True,
         )
         fig.text(
-            0.08, 0.96,
+            0.0, 0.96,
             "Capability-alert emails and the subset whose featured item was an article or case study",
             family="sans-serif", fontsize=9, color=MID_GRAY,
         )
@@ -582,8 +588,11 @@ def _(ASSETS_DIR, CAPABILITIES, DEEP_BLUE, ELECTRIC_BLUE, LIGHT_GRAY, MID_GRAY, 
         for label in ax.get_xticklabels() + ax.get_yticklabels():
             label.set_fontfamily("sans-serif")
         fig.tight_layout(rect=[0, 0, 1, 0.92])
+        # Figure left, so y-axis labels cannot push the title right.
+        _title_box = ax.get_position()
+        ax._left_title.set_x((0.0 - _title_box.x0) / _title_box.width)
         if save:
-            fig.savefig(ASSETS_DIR / "03_featured_per_list.png", dpi=150, bbox_inches="tight")
+            fig.savefig(ASSETS_DIR / "03_featured_per_list.png", dpi=150, bbox_inches="tight", transparent=True)
         return fig
 
     fig_per_list = chart_featured_per_list()
@@ -656,7 +665,7 @@ def _(ASSETS_DIR, CAPABILITIES, DEEP_BLUE, MID_GRAY, mpl, np, plt, rss_items):
             family="serif", fontsize=12.5, color=DEEP_BLUE, pad=6, loc="left", wrap=True,
         )
         fig.text(
-            0.08, 0.96,
+            0.0, 0.96,
             "Co-occurrence of exact capability labels across 164 archived RSS items",
             family="sans-serif", fontsize=9, color=MID_GRAY,
         )
@@ -666,8 +675,11 @@ def _(ASSETS_DIR, CAPABILITIES, DEEP_BLUE, MID_GRAY, mpl, np, plt, rss_items):
         cb.outline.set_visible(False)
         cb.ax.tick_params(colors=DEEP_BLUE)
         fig.tight_layout(rect=[0, 0, 1, 0.93])
+        # Figure left, so y-axis labels cannot push the title right.
+        _title_box = ax.get_position()
+        ax._left_title.set_x((0.0 - _title_box.x0) / _title_box.width)
         if save:
-            fig.savefig(ASSETS_DIR / "04_capability_overlap.png", dpi=150, bbox_inches="tight")
+            fig.savefig(ASSETS_DIR / "04_capability_overlap.png", dpi=150, bbox_inches="tight", transparent=True)
         return fig
 
     fig_overlap = chart_overlap_heatmap()
@@ -720,15 +732,18 @@ def _(ASSETS_DIR, DEEP_BLUE, ELECTRIC_BLUE, LIGHT_GRAY, MID_GRAY, plt, rss_only)
             family="serif", fontsize=12.5, color=DEEP_BLUE, pad=6, loc="left", wrap=True,
         )
         fig.text(
-            0.08, 0.95,
+            0.0, 0.95,
             "Section of URL for the 75 RSS items not linked from any email, by exact-URL recount",
             family="sans-serif", fontsize=9, color=MID_GRAY,
         )
         for lbl in ax.get_xticklabels() + ax.get_yticklabels():
             lbl.set_fontfamily("sans-serif")
         fig.tight_layout(rect=[0, 0, 1, 0.90])
+        # Figure left, so y-axis labels cannot push the title right.
+        _title_box = ax.get_position()
+        ax._left_title.set_x((0.0 - _title_box.x0) / _title_box.width)
         if save:
-            fig.savefig(ASSETS_DIR / "05_rss_only_sections.png", dpi=150, bbox_inches="tight")
+            fig.savefig(ASSETS_DIR / "05_rss_only_sections.png", dpi=150, bbox_inches="tight", transparent=True)
         return fig
 
     fig_rss_only = chart_rss_only_sections()
@@ -977,7 +992,6 @@ def _export_assets() -> None:
     import numpy as np
     import pandas as pd
 
-    BG = "#faf7f2"
     DEEP_BLUE = "#1f2328"
     MID_GRAY = "#8a939b"
     LIGHT_GRAY = "#e2ded8"
@@ -985,9 +999,10 @@ def _export_assets() -> None:
 
     mpl.rcParams.update(
         {
-            "figure.facecolor": BG,
-            "axes.facecolor": BG,
-            "savefig.facecolor": BG,
+            "figure.facecolor": "none",
+            "axes.facecolor": "none",
+            "savefig.facecolor": "none",
+            "savefig.transparent": True,
             "font.family": "sans-serif",
             "font.sans-serif": ["Arial", "Helvetica", "Liberation Sans", "DejaVu Sans"],
             "font.serif": ["EB Garamond", "Georgia", "Liberation Serif", "DejaVu Serif"],
@@ -1076,11 +1091,14 @@ def _export_assets() -> None:
     ax.set_ylim(0, 60)
     ax.set_ylabel("Items in feed window")
     ax.set_title("RSS stayed a steady ~50-item rolling window across 77 twice-daily snapshots", family="serif", color=DEEP_BLUE, loc="left", pad=6)
-    fig.text(0.08, 0.95, "Collection timeline, 2026-11-01 \u2192 2026-12-14", family="sans-serif", fontsize=9, color=MID_GRAY)
+    fig.text(0.0, 0.95, "Collection timeline, 2026-11-01 \u2192 2026-12-14", family="sans-serif", fontsize=9, color=MID_GRAY)
     ax.legend(frameon=False, loc="lower right")
     fig.autofmt_xdate()
     fig.tight_layout(rect=[0, 0, 1, 0.90])
-    fig.savefig(ASSETS_DIR / "01_collection_timeline.png", dpi=150, bbox_inches="tight")
+    # Figure left, so y-axis labels cannot push the title right.
+    _title_box = ax.get_position()
+    ax._left_title.set_x((0.0 - _title_box.x0) / _title_box.width)
+    fig.savefig(ASSETS_DIR / "01_collection_timeline.png", dpi=150, bbox_inches="tight", transparent=True)
     plt.close(fig)
 
     # Chart 2
@@ -1109,9 +1127,12 @@ def _export_assets() -> None:
     for bar, v in zip(bars, values):
         ax.text(bar.get_width() + 0.4, bar.get_y() + bar.get_height() / 2, str(int(v)), va="center", family="sans-serif", color=DEEP_BLUE, fontsize=9)
     ax.set_title("Articles and case studies lead 46 of 77 capability-alert emails; the rest are hubs, digests, and promos", family="serif", color=DEEP_BLUE, loc="left", pad=6, wrap=True)
-    fig.text(0.08, 0.96, "Capability-alert emails by featured item type (n = 77)", family="sans-serif", fontsize=9, color=MID_GRAY)
+    fig.text(0.0, 0.96, "Capability-alert emails by featured item type (n = 77)", family="sans-serif", fontsize=9, color=MID_GRAY)
     fig.tight_layout(rect=[0, 0, 1, 0.91])
-    fig.savefig(ASSETS_DIR / "02_featured_types.png", dpi=150, bbox_inches="tight")
+    # Figure left, so y-axis labels cannot push the title right.
+    _title_box = ax.get_position()
+    ax._left_title.set_x((0.0 - _title_box.x0) / _title_box.width)
+    fig.savefig(ASSETS_DIR / "02_featured_types.png", dpi=150, bbox_inches="tight", transparent=True)
     plt.close(fig)
 
     # Chart 3
@@ -1135,10 +1156,13 @@ def _export_assets() -> None:
     for i, (t, a) in enumerate(zip(totals, arts)):
         ax.text(t + 0.4, i, f"{a}/{t}", va="center", family="sans-serif", color=DEEP_BLUE, fontsize=9)
     ax.set_title("Every featured article was in RSS; several lists featured no articles at all in the window", family="serif", color=DEEP_BLUE, loc="left", pad=6, wrap=True)
-    fig.text(0.08, 0.96, "Capability-alert emails and the subset whose featured item was an article or case study", family="sans-serif", fontsize=9, color=MID_GRAY)
+    fig.text(0.0, 0.96, "Capability-alert emails and the subset whose featured item was an article or case study", family="sans-serif", fontsize=9, color=MID_GRAY)
     ax.legend(frameon=False, loc="lower right", fontsize=9)
     fig.tight_layout(rect=[0, 0, 1, 0.92])
-    fig.savefig(ASSETS_DIR / "03_featured_per_list.png", dpi=150, bbox_inches="tight")
+    # Figure left, so y-axis labels cannot push the title right.
+    _title_box = ax.get_position()
+    ax._left_title.set_x((0.0 - _title_box.x0) / _title_box.width)
+    fig.savefig(ASSETS_DIR / "03_featured_per_list.png", dpi=150, bbox_inches="tight", transparent=True)
     plt.close(fig)
 
     # Chart 4
@@ -1168,10 +1192,13 @@ def _export_assets() -> None:
         rect = mpl.patches.Rectangle((x - 0.5, y - 0.5), 1, 1, fill=False, edgecolor="#9a6868", linewidth=2.2)
         ax.add_patch(rect)
     ax.set_title("Diagonal counts each capability; AI \u00d7 Digital overlap is small (5 items)", family="serif", color=DEEP_BLUE, loc="left", pad=6, wrap=True)
-    fig.text(0.08, 0.96, "Co-occurrence of exact capability labels across 164 archived RSS items", family="sans-serif", fontsize=9, color=MID_GRAY)
+    fig.text(0.0, 0.96, "Co-occurrence of exact capability labels across 164 archived RSS items", family="sans-serif", fontsize=9, color=MID_GRAY)
     cb = fig.colorbar(im, ax=ax, shrink=0.75); cb.outline.set_visible(False); cb.ax.tick_params(colors=DEEP_BLUE)
     fig.tight_layout(rect=[0, 0, 1, 0.93])
-    fig.savefig(ASSETS_DIR / "04_capability_overlap.png", dpi=150, bbox_inches="tight")
+    # Figure left, so y-axis labels cannot push the title right.
+    _title_box = ax.get_position()
+    ax._left_title.set_x((0.0 - _title_box.x0) / _title_box.width)
+    fig.savefig(ASSETS_DIR / "04_capability_overlap.png", dpi=150, bbox_inches="tight", transparent=True)
     plt.close(fig)
 
     # Chart 5
@@ -1185,9 +1212,12 @@ def _export_assets() -> None:
     for bar, v in zip(bars, vals):
         ax.text(bar.get_width() + 0.3, bar.get_y() + bar.get_height() / 2, str(int(v)), va="center", family="sans-serif", color=DEEP_BLUE, fontsize=9)
     ax.set_title("RSS-only items are mostly industries, MGI, and UK \u2014 content no capability alert ships", family="serif", color=DEEP_BLUE, loc="left", pad=6, wrap=True)
-    fig.text(0.08, 0.95, "Section of URL for the 75 RSS items not linked from any email, by exact-URL recount", family="sans-serif", fontsize=9, color=MID_GRAY)
+    fig.text(0.0, 0.95, "Section of URL for the 75 RSS items not linked from any email, by exact-URL recount", family="sans-serif", fontsize=9, color=MID_GRAY)
     fig.tight_layout(rect=[0, 0, 1, 0.90])
-    fig.savefig(ASSETS_DIR / "05_rss_only_sections.png", dpi=150, bbox_inches="tight")
+    # Figure left, so y-axis labels cannot push the title right.
+    _title_box = ax.get_position()
+    ax._left_title.set_x((0.0 - _title_box.x0) / _title_box.width)
+    fig.savefig(ASSETS_DIR / "05_rss_only_sections.png", dpi=150, bbox_inches="tight", transparent=True)
     plt.close(fig)
 
     print(f"Wrote 5 PNGs into {ASSETS_DIR}")
