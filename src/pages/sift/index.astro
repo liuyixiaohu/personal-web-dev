@@ -118,6 +118,10 @@ const latestSiftVersion = siftChangelog[0].version;
 </BaseLayout>
 
 <style>
+  .sift-page {
+    overflow-wrap: anywhere;
+  }
+
   /* Hero */
   .sift-hero {
     display: flex;
@@ -145,12 +149,13 @@ const latestSiftVersion = siftChangelog[0].version;
     line-height: 1.05;
     color: var(--text);
     display: inline-flex;
+    flex-wrap: wrap;
     align-items: baseline;
     gap: 0.5rem;
   }
 
   .sift-version {
-    font-size: var(--fs-base);
+    font-size: var(--fs-xs);
     color: var(--text-light);
     font-weight: 400;
   }
@@ -248,7 +253,7 @@ const latestSiftVersion = siftChangelog[0].version;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
     gap: var(--space-md);
-    line-height: 1.55;
+    line-height: 1.5;
   }
 
   .sift-features h2 {

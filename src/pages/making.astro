@@ -41,7 +41,7 @@ const radii = [
 
 <BaseLayout
   title="Making kunli.co | Kun Li"
-  description="The colors, typography, spacing, and components behind kunli.co."
+  description="How I organize kunli.co, make design decisions, and keep event listings and emails in sync."
 >
   <main id="main" class="grid-page">
     <a href="/projects/" class="back-link">← Projects</a>
@@ -49,8 +49,8 @@ const radii = [
     <header class="ds-header wide">
       <h1>Making kunli.co</h1>
       <p class="ds-note">
-        The colors, type, spacing, and components behind this site. Every value is a named token, so
-        a change in one place shows up everywhere it is used.
+        A few decisions behind this site, followed by the colors, type, and components I use to
+        build it.
       </p>
     </header>
 
@@ -65,7 +65,60 @@ const radii = [
           <dt>Warm</dt>
           <dd>The palette comes from a little dragon I love, 小龙格林. Warm like the character.</dd>
         </div>
+        <div>
+          <dt>Structured</dt>
+          <dd>
+            Give each page a clear starting point. Put the details where a curious reader would look
+            next.
+          </dd>
+        </div>
       </dl>
+    </section>
+
+    <section class="ds-section wide">
+      <h2>Design decisions</h2>
+      <p>
+        On a wide screen, the descriptions on <a href="/sift/">Sift</a> used to be as large as their headings.
+        That made it hard to scan the two features. I kept the headings 25% larger than the copy so you
+        can pick out each feature before reading the details.
+      </p>
+    </section>
+
+    <section class="ds-section wide">
+      <h2>Information architecture</h2>
+      <p>
+        The <a href="/">home page</a> offers two ways in. <a href="/life-journey/">My Journey</a> tells
+        my story in order. <a href="/projects/">Projects</a> lets you skip straight to something I’ve
+        made.
+      </p>
+      <p>
+        On <a href="/sift/">Sift</a>, someone who came to install the extension can do that right
+        away. If you’re still deciding, the next two sections show what changes in your feed and
+        your job search. The changelog comes last for people who already use it.
+      </p>
+    </section>
+
+    <section class="ds-section wide">
+      <h2>System architecture</h2>
+      <p>
+        I wanted anyone who clicked through from an email to see the same new listings on the <a
+          href="/events/">events page</a
+        >. That made the order of operations important.
+      </p>
+      <ol class="ds-flow">
+        <li>
+          <strong>Collect.</strong> A scheduled GitHub Actions workflow pulls Bay Area events from Luma
+          and saves them in <code>events.json</code>.
+        </li>
+        <li>
+          <strong>Publish.</strong> Cloudflare Pages deploys the site with that snapshot. Visitors can
+          browse it without waiting for Luma to respond.
+        </li>
+        <li>
+          <strong>Notify.</strong> The workflow checks that the live file matches the new snapshot before
+          triggering email delivery. If the deploy falls behind, the emails wait.
+        </li>
+      </ol>
     </section>
 
     <section class="ds-section wide">
@@ -85,6 +138,16 @@ const radii = [
 
     <section class="ds-section wide">
       <h2>Typography</h2>
+      <p>
+        Body text sets the scale. With the browser’s default settings, it grows from 16 to 20 pixels
+        as the window widens. Subheadings are 1.25 times that size. Section headings and page titles
+        follow the same progression, with smaller steps on narrow screens to leave room for
+        wrapping.
+      </p>
+      <p>
+        Paragraphs use a line height of 1.5 to 1.6 times the type size. I save the smallest size for
+        short labels and captions.
+      </p>
       <p class="ds-note">English is EB Garamond. Chinese falls back to LXGW WenKai.</p>
       <div class="ds-scale">
         {
@@ -170,6 +233,11 @@ const radii = [
     margin-bottom: var(--space-xl);
   }
 
+  .ds-section,
+  .ds-header {
+    overflow-wrap: anywhere;
+  }
+
   .ds-section h2 {
     font-size: var(--fs-lg);
     font-weight: 500;
@@ -195,9 +263,23 @@ const radii = [
   }
 
   .ds-principles dd {
-    font-size: var(--fs-xs);
+    font-size: var(--fs-base);
     color: var(--text-light);
     line-height: 1.5;
+  }
+
+  .ds-section p + p,
+  .ds-flow {
+    margin-top: var(--space-sm);
+  }
+
+  .ds-flow {
+    padding-left: var(--space-md);
+    list-style: decimal;
+  }
+
+  .ds-section p a {
+    text-decoration: underline;
   }
 
   .ds-swatches {
@@ -258,7 +340,7 @@ const radii = [
     font-size: var(--fs-xs);
     color: var(--text-light);
     line-height: 1.5;
-    white-space: nowrap;
+    overflow-wrap: anywhere;
   }
 
   .ds-spacing {
@@ -268,12 +350,13 @@ const radii = [
 
   .ds-spacing-row {
     display: grid;
-    grid-template-columns: 7rem 1fr;
+    grid-template-columns: min(7rem, 55%) 1fr;
     align-items: center;
     gap: var(--space-sm);
   }
 
   .ds-spacing-bar {
+    max-width: 100%;
     height: 14px;
     background: var(--bubble-visual);
     border-radius: var(--radius-sm);

@@ -70,6 +70,7 @@ const stations = pins.map((pin) => {
   }
 
   .journey-route {
+    container-type: inline-size;
     margin-top: var(--space-sm);
   }
 
@@ -108,5 +109,15 @@ const stations = pins.map((pin) => {
     margin: 0.2rem 0 0;
     color: var(--text-light);
     font-style: italic;
+  }
+  @container (width < 14rem) {
+    .station {
+      grid-template-columns: minmax(0, 1fr);
+      overflow-wrap: anywhere;
+    }
+
+    .station-chapter {
+      grid-column: 1;
+    }
   }
 </style>
