@@ -6,6 +6,44 @@ export interface SiftChangelogEntry {
 
 export const siftChangelog: SiftChangelogEntry[] = [
   {
+    version: "v3.3.0",
+    why: {
+      en: "Spend less time reopening listings and keep promising roles in sight.",
+      zh: "减少重复打开职位的时间，让值得申请的岗位留在视线里。",
+    },
+    changes: {
+      en: [
+        "Scan Jobs skips Viewed listings. Retry incomplete checks on the same page.",
+        "Reposted labels follow the job shown in the details panel, even when titles repeat across locations.",
+        "A work authorization requirement alone no longer triggers No Sponsor. Good Match alone never hides or dims a job.",
+        "Feed and Jobs counts update together. Zero matches no longer trigger warnings.",
+      ],
+      zh: [
+        "扫描时跳过已浏览的职位，未完成的检查可以在当前页重试。",
+        "根据详情和地点匹配重复发布标签，区分不同地点的同名职位。",
+        "仅要求工作授权不会触发 No Sponsor，只有 Good Match 的职位不会被隐藏或淡化。",
+        "统一更新动态和职位统计，零命中不再显示警告。",
+      ],
+    },
+  },
+  {
+    version: "v3.2.1",
+    why: {
+      en: "Make filtering more reliable as LinkedIn changes its layout.",
+      zh: "适配 LinkedIn 页面布局变化。",
+    },
+    changes: {
+      en: [
+        "Restored feed filtering and inline unfollow controls after a layout change.",
+        "Improved detection of profile widgets that load late and reduced incorrect Reposted labels.",
+      ],
+      zh: [
+        "恢复动态过滤和直接取消关注的操作。",
+        "改进延迟加载的个人主页组件识别，减少重复发布误标。",
+      ],
+    },
+  },
+  {
     version: "v3.1",
     why: {
       en: "Hotfix for LinkedIn layout regressions, plus guardrails so the next one fails before release.",

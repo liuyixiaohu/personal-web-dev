@@ -2,12 +2,12 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { siftChangelog } from '../../data/siftChangelog';
 
-const latestSiftVersion = siftChangelog[0]?.version ?? 'v3.1';
+const latestSiftVersion = siftChangelog[0].version;
 ---
 
 <BaseLayout
-  title="Sift | Clean Up Your LinkedIn Feed (Chrome Extension)"
-  description="Sift is a Chrome extension that cleans up your LinkedIn feed and flags suspicious job listings. Free, open source, runs entirely in your browser. By Kun Li."
+  title="Sift | LinkedIn Feed Filters and Job Search for Chrome"
+  description="Hide LinkedIn ads, mute keywords, and spot reposted jobs and sponsorship restrictions in your results. Sift is a free, open-source Chrome extension by Kun Li."
 >
   <main id="main" class="sift-page grid-page">
     <a href="/projects/#touch-fish" class="back-link">← Projects</a>
@@ -17,8 +17,8 @@ const latestSiftVersion = siftChangelog[0]?.version ?? 'v3.1';
       <div class="sift-hero-top">
         <img src="/images/sift-icon.webp" alt="Sift icon" class="sift-logo" />
         <div class="sift-hero-title">
-          <h1>Sift <span class="sift-version">{latestSiftVersion}</span></h1>
-          <p class="sift-tagline">Take back a LinkedIn worth your time.</p>
+          <h1>Sift <span class="sift-version">Source {latestSiftVersion}</span></h1>
+          <p class="sift-tagline">Filter your LinkedIn feed and spot jobs worth a closer look.</p>
         </div>
       </div>
       <div class="sift-hero-cta">
@@ -44,6 +44,36 @@ const latestSiftVersion = siftChangelog[0]?.version ?? 'v3.1';
       </p>
     </header>
 
+    <section class="section sift-features" aria-label="What Sift does">
+      <div>
+        <h2>Clean up your feed</h2>
+        <p>
+          Hide ads and suggested posts. If a topic keeps coming up, select a phrase and right-click
+          to mute it. Pause Sift anytime to see the full feed.
+        </p>
+      </div>
+      <div>
+        <h2>Find jobs worth your time</h2>
+        <p>
+          See reposts, unpaid roles, and sponsorship restrictions in your results. A green Good
+          Match stays visible unless the job also has a red flag.
+        </p>
+      </div>
+      <details>
+        <summary>Why I chose to skip jobs marked Viewed</summary>
+        <p>
+          LinkedIn often shows the details I need only after I open a job. On one page I tested, I’d
+          already viewed 23 of 25 listings. Opening all 25 again would have slowed me down and
+          changed what LinkedIn marked as viewed.
+        </p>
+        <p>
+          I used LinkedIn’s Viewed label instead of saving a second browsing history. Sift opened
+          just two jobs in that test. The trade-off is that a quick glance counts as a view, so you
+          can always open a listing yourself to check it again.
+        </p>
+      </details>
+    </section>
+
     <!-- Changelog (inline) -->
     <section class="section">
       <h2>Changelog</h2>
@@ -68,10 +98,10 @@ const latestSiftVersion = siftChangelog[0]?.version ?? 'v3.1';
     <section class="section">
       <h2>Privacy</h2>
       <p>
-        Sift runs entirely in your browser. No data is collected, transmitted, or stored externally.
-        All preferences and stats stay on your device.
+        Sift filters content in your browser. Your rules and counts stay on your device. Scan Jobs
+        opens listings on LinkedIn, which may mark them as Viewed.
       </p>
-      <a href="/sift/privacy" class="sift-link">Full privacy policy →</a>
+      <a href="/sift/privacy/" class="sift-link">Full privacy policy →</a>
     </section>
 
     <!-- Open Source -->
@@ -212,6 +242,37 @@ const latestSiftVersion = siftChangelog[0]?.version ?? 'v3.1';
 
   .sift-link:hover {
     opacity: 0.7;
+  }
+
+  .sift-features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: var(--space-md);
+    line-height: 1.55;
+  }
+
+  .sift-features h2 {
+    font-size: var(--fs-md);
+    letter-spacing: normal;
+    text-transform: none;
+    color: var(--text);
+    margin-bottom: var(--space-xs);
+  }
+
+  .sift-features details {
+    grid-column: 1 / -1;
+    border-top: 1px solid var(--border);
+    padding-top: var(--space-sm);
+  }
+
+  .sift-features summary {
+    cursor: pointer;
+    font-weight: 500;
+  }
+
+  .sift-features details p {
+    margin-top: var(--space-xs);
+    max-width: 65ch;
   }
 
   /* Changelog (inline) */
