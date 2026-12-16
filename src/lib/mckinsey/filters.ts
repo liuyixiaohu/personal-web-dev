@@ -5,12 +5,11 @@
 // (`/industries/<slug>/` or `/capabilities/<slug>/`), never from category tags
 // or words in the title or body.
 //
-// A section that is in neither list is undecided. Undecided is not a keep:
-// the article stays only because nothing has excluded it. A section that
-// appears later is undecided too, so a new category is not auto-excluded.
+// Exclusion is the only stored choice. Every other section is kept, including
+// sections that were not named one by one and sections McKinsey adds later.
 
 export type SectionKind = 'industry' | 'capability';
-export type SectionDecision = 'excluded' | 'kept' | 'undecided';
+export type SectionDecision = 'excluded' | 'kept';
 
 export interface SectionedArticle {
   title: string;
@@ -23,16 +22,13 @@ export interface SectionedArticle {
 
 export interface MckinseyFilterSettings {
   excludedIndustries: string[];
-  keptIndustries: string[];
   excludedCapabilities: string[];
-  keptCapabilities: string[];
   excludeKeywords: string[];
 }
 
 export interface CatalogSection {
   slug: string;
   label: string;
-  initial: SectionDecision;
 }
 
 export interface VisibleSection {
@@ -47,58 +43,66 @@ const MAX_LIST = 100;
 const MAX_SLUG = 80;
 const MAX_KEYWORD = 80;
 
-/** Industries, in the order Kun reviewed them. Slugs are the mckinsey.com path segments. */
+/** Industries, in review order. Slugs are the mckinsey.com path segments. */
 export const INDUSTRY_CATALOG: readonly CatalogSection[] = [
-  { slug: 'life-sciences', label: 'Life sciences', initial: 'excluded' },
-  { slug: 'aerospace-and-defense', label: 'Aerospace and defense', initial: 'excluded' },
-  { slug: 'chemicals', label: 'Chemicals', initial: 'excluded' },
-  { slug: 'metals-and-mining', label: 'Metals and mining', initial: 'excluded' },
-  { slug: 'public-sector', label: 'Public sector', initial: 'excluded' },
-  { slug: 'social-sector', label: 'Social sector', initial: 'excluded' },
-  { slug: 'semiconductors', label: 'Semiconductors', initial: 'excluded' },
-  { slug: 'automotive-and-assembly', label: 'Automotive and assembly', initial: 'excluded' },
-  { slug: 'industrials', label: 'Industrials', initial: 'excluded' },
+  { slug: 'life-sciences', label: 'Life sciences' },
+  { slug: 'aerospace-and-defense', label: 'Aerospace and defense' },
+  { slug: 'chemicals', label: 'Chemicals' },
+  { slug: 'metals-and-mining', label: 'Metals and mining' },
+  { slug: 'public-sector', label: 'Public sector' },
+  { slug: 'social-sector', label: 'Social sector' },
+  { slug: 'semiconductors', label: 'Semiconductors' },
+  { slug: 'automotive-and-assembly', label: 'Automotive and assembly' },
+  { slug: 'industrials', label: 'Industrials' },
   {
     slug: 'engineering-construction-and-building-materials',
     label: 'Engineering, construction and building materials',
-    initial: 'excluded',
   },
-  { slug: 'private-capital', label: 'Private capital', initial: 'kept' },
-  { slug: 'travel', label: 'Travel', initial: 'kept' },
-  { slug: 'packaging-and-paper', label: 'Packaging and paper', initial: 'kept' },
-  { slug: 'retail', label: 'Retail', initial: 'kept' },
-  { slug: 'financial-services', label: 'Financial services', initial: 'undecided' },
-  { slug: 'consumer-packaged-goods', label: 'Consumer packaged goods', initial: 'undecided' },
-  { slug: 'healthcare', label: 'Healthcare', initial: 'undecided' },
+  { slug: 'private-capital', label: 'Private capital' },
+  { slug: 'travel', label: 'Travel' },
+  { slug: 'packaging-and-paper', label: 'Packaging and paper' },
+  { slug: 'retail', label: 'Retail' },
+  { slug: 'financial-services', label: 'Financial services' },
+  { slug: 'consumer-packaged-goods', label: 'Consumer packaged goods' },
+  { slug: 'healthcare', label: 'Healthcare' },
   {
     slug: 'technology-media-and-telecommunications',
     label: 'Technology, media and telecommunications',
-    initial: 'undecided',
   },
 ];
 
-/** Capability URL sections (职能栏目). Not the RSS category tags. */
+/**
+ * Capability URL sections (职能栏目). Not the RSS category tags.
+ * Mergers and acquisitions is `m-and-a` on mckinsey.com.
+ */
 export const CAPABILITY_CATALOG: readonly CatalogSection[] = [
-  { slug: 'sustainability', label: 'Sustainability', initial: 'excluded' },
-  { slug: 'geopolitics', label: 'Geopolitics', initial: 'excluded' },
-  { slug: 'people-and-organization', label: 'People and organization', initial: 'kept' },
-  { slug: 'risk-and-resilience', label: 'Risk and resilience', initial: 'kept' },
-  { slug: 'business-building', label: 'Business building', initial: 'kept' },
-  { slug: 'm-and-a', label: 'Mergers and acquisitions', initial: 'kept' },
-  {
-    slug: 'strategy-and-corporate-finance',
-    label: 'Strategy and corporate finance',
-    initial: 'undecided',
-  },
-  { slug: 'operations', label: 'Operations', initial: 'undecided' },
-  {
-    slug: 'growth-marketing-and-sales',
-    label: 'Growth, marketing and sales',
-    initial: 'undecided',
-  },
-  { slug: 'quantumblack', label: 'QuantumBlack', initial: 'undecided' },
-  { slug: 'tech-and-ai', label: 'Tech and AI', initial: 'undecided' },
+  { slug: 'sustainability', label: 'Sustainability' },
+  { slug: 'geopolitics', label: 'Geopolitics' },
+  { slug: 'people-and-organization', label: 'People and organization' },
+  { slug: 'risk-and-resilience', label: 'Risk and resilience' },
+  { slug: 'business-building', label: 'Business building' },
+  { slug: 'm-and-a', label: 'Mergers and acquisitions' },
+  { slug: 'strategy-and-corporate-finance', label: 'Strategy and corporate finance' },
+  { slug: 'operations', label: 'Operations' },
+  { slug: 'growth-marketing-and-sales', label: 'Growth, marketing and sales' },
+  { slug: 'quantumblack', label: 'QuantumBlack' },
+  { slug: 'tech-and-ai', label: 'Tech and AI' },
 ];
+
+export const DEFAULT_EXCLUDED_INDUSTRIES = [
+  'life-sciences',
+  'aerospace-and-defense',
+  'chemicals',
+  'metals-and-mining',
+  'public-sector',
+  'social-sector',
+  'semiconductors',
+  'automotive-and-assembly',
+  'industrials',
+  'engineering-construction-and-building-materials',
+] as const;
+
+export const DEFAULT_EXCLUDED_CAPABILITIES = ['sustainability', 'geopolitics'] as const;
 
 const LABEL_BY_SLUG = new Map(
   [...INDUSTRY_CATALOG, ...CAPABILITY_CATALOG].map((section) => [section.slug, section.label]),
@@ -120,16 +124,10 @@ function uniqueSorted(values: string[]): string[] {
   return [...new Set(values)].sort();
 }
 
-function slugsFrom(catalog: readonly CatalogSection[], initial: SectionDecision): string[] {
-  return catalog.filter((section) => section.initial === initial).map((section) => section.slug);
-}
-
 export function defaultFilterSettings(): MckinseyFilterSettings {
   return {
-    excludedIndustries: slugsFrom(INDUSTRY_CATALOG, 'excluded'),
-    keptIndustries: slugsFrom(INDUSTRY_CATALOG, 'kept'),
-    excludedCapabilities: slugsFrom(CAPABILITY_CATALOG, 'excluded'),
-    keptCapabilities: slugsFrom(CAPABILITY_CATALOG, 'kept'),
+    excludedIndustries: [...DEFAULT_EXCLUDED_INDUSTRIES],
+    excludedCapabilities: [...DEFAULT_EXCLUDED_CAPABILITIES],
     excludeKeywords: [],
   };
 }
@@ -156,38 +154,19 @@ function parseKeywords(value: unknown): string[] | null {
   return uniqueSorted(keywords);
 }
 
-function overlaps(left: string[], right: string[]): boolean {
-  const rightSet = new Set(right);
-  return left.some((slug) => rightSet.has(slug));
-}
-
-/** Returns null when the payload is not a valid filter record. */
+/**
+ * Returns null when the payload is not a valid filter record.
+ * Older saves may include kept-section lists. Those lists are ignored:
+ * a section is kept whenever it is absent from the excluded list.
+ */
 export function parseFilterSettings(value: unknown): MckinseyFilterSettings | null {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
   const record = value as Record<string, unknown>;
   const excludedIndustries = parseSlugList(record.excludedIndustries);
-  const keptIndustries = parseSlugList(record.keptIndustries);
   const excludedCapabilities = parseSlugList(record.excludedCapabilities);
-  const keptCapabilities = parseSlugList(record.keptCapabilities);
   const excludeKeywords = parseKeywords(record.excludeKeywords);
-  if (
-    !excludedIndustries ||
-    !keptIndustries ||
-    !excludedCapabilities ||
-    !keptCapabilities ||
-    !excludeKeywords
-  ) {
-    return null;
-  }
-  if (overlaps(excludedIndustries, keptIndustries)) return null;
-  if (overlaps(excludedCapabilities, keptCapabilities)) return null;
-  return {
-    excludedIndustries,
-    keptIndustries,
-    excludedCapabilities,
-    keptCapabilities,
-    excludeKeywords,
-  };
+  if (!excludedIndustries || !excludedCapabilities || !excludeKeywords) return null;
+  return { excludedIndustries, excludedCapabilities, excludeKeywords };
 }
 
 export function canonicalFilterJSON(settings: MckinseyFilterSettings): string {
@@ -206,59 +185,26 @@ export function sectionLabel(slug: string): string {
     .join(' ');
 }
 
-export function sectionDecision(
-  slug: string,
-  excluded: readonly string[],
-  kept: readonly string[],
-): SectionDecision {
-  if (excluded.includes(slug)) return 'excluded';
-  if (kept.includes(slug)) return 'kept';
-  return 'undecided';
+export function sectionDecision(slug: string, excluded: readonly string[]): SectionDecision {
+  return excluded.includes(slug) ? 'excluded' : 'kept';
 }
 
 export function decisionName(decision: SectionDecision): string {
-  if (decision === 'excluded') return 'Excluded';
-  if (decision === 'kept') return 'Kept';
-  return 'Not yet chosen';
+  return decision === 'excluded' ? 'Excluded' : 'Kept';
 }
 
-export function nextDecision(decision: SectionDecision): SectionDecision {
-  if (decision === 'undecided') return 'excluded';
-  if (decision === 'excluded') return 'kept';
-  return 'undecided';
-}
-
-export function withDecision(
+/** Click swaps excluded and kept. Kept is every section that is not excluded. */
+export function toggleSection(
   settings: MckinseyFilterSettings,
   kind: SectionKind,
   slug: string,
-  decision: SectionDecision,
 ): MckinseyFilterSettings {
-  const next: MckinseyFilterSettings = {
-    excludedIndustries: settings.excludedIndustries.filter(
-      (item) => !(kind === 'industry' && item === slug),
-    ),
-    keptIndustries: settings.keptIndustries.filter(
-      (item) => !(kind === 'industry' && item === slug),
-    ),
-    excludedCapabilities: settings.excludedCapabilities.filter(
-      (item) => !(kind === 'capability' && item === slug),
-    ),
-    keptCapabilities: settings.keptCapabilities.filter(
-      (item) => !(kind === 'capability' && item === slug),
-    ),
-    excludeKeywords: settings.excludeKeywords,
-  };
-  if (decision === 'undecided') return next;
-  if (kind === 'industry') {
-    if (decision === 'excluded') next.excludedIndustries = [...next.excludedIndustries, slug];
-    else next.keptIndustries = [...next.keptIndustries, slug];
-  } else if (decision === 'excluded') {
-    next.excludedCapabilities = [...next.excludedCapabilities, slug];
-  } else {
-    next.keptCapabilities = [...next.keptCapabilities, slug];
-  }
-  return next;
+  const key = kind === 'industry' ? 'excludedIndustries' : 'excludedCapabilities';
+  const current = settings[key];
+  const nextList = current.includes(slug)
+    ? current.filter((item) => item !== slug)
+    : [...current, slug];
+  return { ...settings, [key]: nextList };
 }
 
 export function sectionsFor(
@@ -269,7 +215,6 @@ export function sectionsFor(
   const catalog = kind === 'industry' ? INDUSTRY_CATALOG : CAPABILITY_CATALOG;
   const excluded =
     kind === 'industry' ? settings.excludedIndustries : settings.excludedCapabilities;
-  const kept = kind === 'industry' ? settings.keptIndustries : settings.keptCapabilities;
   const slugs = catalog.map((section) => section.slug);
   const seen = new Set(slugs);
   const extra = new Set<string>();
@@ -281,7 +226,7 @@ export function sectionsFor(
   return slugs.map((slug) => ({
     slug,
     label: sectionLabel(slug),
-    decision: sectionDecision(slug, excluded, kept),
+    decision: sectionDecision(slug, excluded),
     count: articles.filter(
       (article) => (kind === 'industry' ? article.industry : article.capability) === slug,
     ).length,
@@ -296,8 +241,8 @@ export function titleExcluded(title: string, keywords: readonly string[]): boole
 }
 
 /**
- * Exclusion, not an allowlist. A kept section does not rescue an article whose
- * other URL section is excluded. An undecided section does not exclude.
+ * Exclusion only. A kept section does not rescue an article whose other URL
+ * section is excluded.
  */
 export function articleVisible(
   article: { title: string; capability: string | null; industry: string | null },
@@ -333,19 +278,11 @@ export function otherSectionLabel(url: string): string {
 export function articleMeta(article: SectionedArticle, settings: MckinseyFilterSettings): string {
   if (article.book) return 'Interview';
   if (article.industry) {
-    const decision = sectionDecision(
-      article.industry,
-      settings.excludedIndustries,
-      settings.keptIndustries,
-    );
+    const decision = sectionDecision(article.industry, settings.excludedIndustries);
     return `${sectionLabel(article.industry)} · ${decisionName(decision).toLowerCase()}`;
   }
   if (article.capability) {
-    const decision = sectionDecision(
-      article.capability,
-      settings.excludedCapabilities,
-      settings.keptCapabilities,
-    );
+    const decision = sectionDecision(article.capability, settings.excludedCapabilities);
     return `${sectionLabel(article.capability)} · ${decisionName(decision).toLowerCase()}`;
   }
   return otherSectionLabel(article.url);

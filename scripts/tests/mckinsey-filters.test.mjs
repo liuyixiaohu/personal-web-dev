@@ -12,12 +12,12 @@ import {
   articleMeta,
   articleVisible,
   defaultFilterSettings,
-  nextDecision,
+  parseFilterSettings,
   sectionDecision,
   sectionsFor,
   sortArticles,
   titleExcluded,
-  withDecision,
+  toggleSection,
 } from '../../src/lib/mckinsey/filters.ts';
 import { handleMckinseySyncRequest } from '../../src/server/mckinsey-sync.ts';
 
@@ -36,12 +36,10 @@ function article(overrides) {
   };
 }
 
-test('default choices match the reviewed sections and leave undecided unlabeled', () => {
+test('only the named sections start excluded, and every other section is kept', () => {
   const settings = defaultFilterSettings();
-  const industry = (slug) =>
-    sectionDecision(slug, settings.excludedIndustries, settings.keptIndustries);
-  const capability = (slug) =>
-    sectionDecision(slug, settings.excludedCapabilities, settings.keptCapabilities);
+  const industry = (slug) => sectionDecision(slug, settings.excludedIndustries);
+  const capability = (slug) => sectionDecision(slug, settings.excludedCapabilities);
 
   for (const slug of [
     'life-sciences',
@@ -57,17 +55,19 @@ test('default choices match the reviewed sections and leave undecided unlabeled'
   ]) {
     assert.equal(industry(slug), 'excluded', slug);
   }
-  for (const slug of ['private-capital', 'travel', 'packaging-and-paper', 'retail']) {
-    assert.equal(industry(slug), 'kept', slug);
-  }
   for (const slug of [
+    'private-capital',
+    'travel',
+    'packaging-and-paper',
+    'retail',
     'financial-services',
     'consumer-packaged-goods',
     'healthcare',
     'technology-media-and-telecommunications',
+    'agriculture',
   ]) {
-    assert.equal(industry(slug), 'undecided', slug);
-    assert.equal(settings.keptIndustries.includes(slug), false);
+    assert.equal(industry(slug), 'kept', slug);
+    assert.equal(settings.excludedIndustries.includes(slug), false);
   }
   assert.equal(capability('sustainability'), 'excluded');
   assert.equal(capability('geopolitics'), 'excluded');
@@ -76,30 +76,29 @@ test('default choices match the reviewed sections and leave undecided unlabeled'
     'risk-and-resilience',
     'business-building',
     'm-and-a',
-  ]) {
-    assert.equal(capability(slug), 'kept', slug);
-  }
-  for (const slug of [
     'strategy-and-corporate-finance',
     'operations',
     'growth-marketing-and-sales',
     'quantumblack',
     'tech-and-ai',
   ]) {
-    assert.equal(capability(slug), 'undecided', slug);
-    assert.equal(settings.keptCapabilities.includes(slug), false);
+    assert.equal(capability(slug), 'kept', slug);
+    assert.equal(settings.excludedCapabilities.includes(slug), false);
   }
   assert.deepEqual(settings.excludeKeywords, []);
+  assert.equal('keptIndustries' in settings, false);
+  assert.equal('keptCapabilities' in settings, false);
   assert.equal(
     INDUSTRY_CATALOG.some((section) => section.slug === 'pharmaceuticals'),
     false,
   );
   assert.equal(
-    CAPABILITY_CATALOG.some(
-      (section) =>
-        section.initial === 'undecided' && settings.keptCapabilities.includes(section.slug),
-    ),
+    CAPABILITY_CATALOG.some((section) => section.slug === 'mergers-and-acquisitions'),
     false,
+  );
+  assert.equal(
+    CAPABILITY_CATALOG.some((section) => section.slug === 'm-and-a'),
+    true,
   );
 });
 
@@ -146,7 +145,7 @@ test('a section is excluded on either URL axis, and a keep does not rescue the o
   );
 });
 
-test('a newly seen section stays undecided and is not excluded', () => {
+test('a newly seen section is kept', () => {
   const settings = defaultFilterSettings();
   const fresh = article({
     industry: 'agriculture',
@@ -157,8 +156,10 @@ test('a newly seen section stays undecided and is not excluded', () => {
   const visible = sectionsFor('industry', settings, [fresh]);
   const agriculture = visible.find((section) => section.slug === 'agriculture');
   assert.ok(agriculture);
-  assert.equal(agriculture.decision, 'undecided');
-  assert.equal(articleMeta(fresh, settings), 'Agriculture · not yet chosen');
+  assert.equal(agriculture.decision, 'kept');
+  assert.equal(articleMeta(fresh, settings), 'Agriculture · kept');
+  const financial = visible.find((section) => section.slug === 'financial-services');
+  assert.equal(financial.decision, 'kept');
 });
 
 test('title keywords match the title only and are empty by default', () => {
@@ -178,28 +179,26 @@ test('title keywords match the title only and are empty by default', () => {
   );
 });
 
-test('clicking cycles not yet chosen, then excluded, then kept', () => {
+test('clicking toggles a section between kept and excluded', () => {
   let settings = defaultFilterSettings();
-  assert.equal(nextDecision('undecided'), 'excluded');
-  assert.equal(nextDecision('excluded'), 'kept');
-  assert.equal(nextDecision('kept'), 'undecided');
-  settings = withDecision(settings, 'industry', 'financial-services', 'excluded');
-  assert.equal(
-    sectionDecision('financial-services', settings.excludedIndustries, settings.keptIndustries),
-    'excluded',
-  );
-  settings = withDecision(settings, 'industry', 'financial-services', 'kept');
-  assert.equal(
-    sectionDecision('financial-services', settings.excludedIndustries, settings.keptIndustries),
-    'kept',
-  );
-  assert.equal(settings.excludedIndustries.includes('financial-services'), false);
-  settings = withDecision(settings, 'industry', 'financial-services', 'undecided');
-  assert.equal(
-    sectionDecision('financial-services', settings.excludedIndustries, settings.keptIndustries),
-    'undecided',
-  );
-  assert.equal(settings.keptIndustries.includes('financial-services'), false);
+  assert.equal(sectionDecision('financial-services', settings.excludedIndustries), 'kept');
+  settings = toggleSection(settings, 'industry', 'financial-services');
+  assert.equal(sectionDecision('financial-services', settings.excludedIndustries), 'excluded');
+  assert.equal(articleVisible(article({ industry: 'financial-services' }), settings), false);
+  settings = toggleSection(settings, 'industry', 'financial-services');
+  assert.equal(sectionDecision('financial-services', settings.excludedIndustries), 'kept');
+  settings = toggleSection(settings, 'industry', 'life-sciences');
+  assert.equal(sectionDecision('life-sciences', settings.excludedIndustries), 'kept');
+  assert.equal(articleVisible(article({ industry: 'life-sciences' }), settings), true);
+
+  const legacy = parseFilterSettings({
+    ...defaultFilterSettings(),
+    keptIndustries: ['life-sciences'],
+    keptCapabilities: ['sustainability'],
+  });
+  assert.equal(sectionDecision('life-sciences', legacy.excludedIndustries), 'excluded');
+  assert.equal(sectionDecision('sustainability', legacy.excludedCapabilities), 'excluded');
+  assert.equal('keptIndustries' in legacy, false);
 });
 
 test('URL classification ignores category tags and drops podcasts and test pages', () => {
@@ -393,19 +392,19 @@ test('mckinsey sync confirms one browser and does not touch events records', asy
   assert.equal(pushed.status, 200);
   const pulled = await post('pull', { email: 'kun@example.test', deviceToken: token });
   assert.deepEqual(pulled.data.settings.excludeKeywords, ['pharma']);
-  assert.equal(pulled.data.settings.keptIndustries.includes('financial-services'), false);
+  assert.equal(pulled.data.settings.keptIndustries, undefined);
+  assert.equal(pulled.data.settings.excludedIndustries.includes('financial-services'), false);
   assert.equal(pulled.data.settings.excludedIndustries.includes('life-sciences'), true);
 
-  const overlap = await post('push', {
+  const invalid = await post('push', {
     email: 'kun@example.test',
     deviceToken: token,
     settings: {
       ...defaultFilterSettings(),
-      keptIndustries: ['life-sciences'],
-      excludedIndustries: ['life-sciences'],
+      excludedIndustries: ['not a slug'],
     },
   });
-  assert.equal(overlap.status, 400);
+  assert.equal(invalid.status, 400);
   const still = await post('pull', { email: 'kun@example.test', deviceToken: token });
   assert.deepEqual(still.data.settings.excludeKeywords, ['pharma']);
 

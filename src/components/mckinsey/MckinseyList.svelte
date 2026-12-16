@@ -6,12 +6,10 @@
     articleVisible,
     canonicalFilterJSON,
     defaultFilterSettings,
-    nextDecision,
     parseFilterSettings,
     sectionsFor,
-    sectionDecision,
     sortArticles,
-    withDecision,
+    toggleSection,
     type MckinseyFilterSettings,
     type SectionKind,
   } from '../../lib/mckinsey/filters';
@@ -87,16 +85,8 @@
   );
   let hiddenCount = $derived(articles.length - visibleArticles.length);
 
-  function cycle(kind: SectionKind, slug: string) {
-    const excluded =
-      kind === 'industry' ? settings.excludedIndustries : settings.excludedCapabilities;
-    const kept = kind === 'industry' ? settings.keptIndustries : settings.keptCapabilities;
-    settings = withDecision(
-      settings,
-      kind,
-      slug,
-      nextDecision(sectionDecision(slug, excluded, kept)),
-    );
+  function toggle(kind: SectionKind, slug: string) {
+    settings = toggleSection(settings, kind, slug);
   }
 
   function formatPublished(isoDate: string): string {
@@ -130,7 +120,7 @@
     </div>
     <p class="article-subtitle">
       Recent articles from McKinsey's public insights feed. An article drops when its industry URL
-      or its capability URL is excluded.
+      or its capability URL is excluded. Every other section is kept.
     </p>
   </header>
 
@@ -165,7 +155,7 @@
     {industries}
     {capabilities}
     excludeKeywords={settings.excludeKeywords}
-    onCycle={cycle}
+    onToggle={toggle}
     onAddExclude={(keyword) => {
       settings = { ...settings, excludeKeywords: [...settings.excludeKeywords, keyword] };
     }}

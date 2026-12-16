@@ -2,7 +2,6 @@
   import '../../styles/filters.css';
   import {
     decisionName,
-    nextDecision,
     type SectionDecision,
     type SectionKind,
     type VisibleSection,
@@ -12,18 +11,17 @@
     industries: VisibleSection[];
     capabilities: VisibleSection[];
     excludeKeywords: string[];
-    onCycle: (kind: SectionKind, slug: string) => void;
+    onToggle: (kind: SectionKind, slug: string) => void;
     onAddExclude: (keyword: string) => void;
   }
 
-  let { industries, capabilities, excludeKeywords, onCycle, onAddExclude }: Props = $props();
+  let { industries, capabilities, excludeKeywords, onToggle, onAddExclude }: Props = $props();
 
   let excludeInput = $state('');
 
   const groups: { decision: SectionDecision; label: string }[] = [
     { decision: 'excluded', label: 'Excluded' },
     { decision: 'kept', label: 'Kept' },
-    { decision: 'undecided', label: 'Not yet chosen' },
   ];
 
   function inGroup(sections: VisibleSection[], decision: SectionDecision) {
@@ -53,20 +51,19 @@
           <span class="empty-group">None</span>
         {:else}
           {#each items as section (section.slug)}
-            {@const upcoming = nextDecision(section.decision)}
+            {@const nextLabel = section.decision === 'excluded' ? 'Kept' : 'Excluded'}
             <button
               type="button"
               class="pill decision-pill"
               class:decision-pill--excluded={section.decision === 'excluded'}
               class:decision-pill--kept={section.decision === 'kept'}
-              class:decision-pill--undecided={section.decision === 'undecided'}
               data-slug={section.slug}
               data-decision={section.decision}
               aria-label="{section.label}, {decisionName(
                 section.decision,
-              )}. Click to mark {decisionName(upcoming)}."
-              title="{section.slug}. Click to mark {decisionName(upcoming)}."
-              onclick={() => onCycle(kind, section.slug)}
+              )}. Click to mark {nextLabel}."
+              title="{section.slug}. Click to mark {nextLabel}."
+              onclick={() => onToggle(kind, section.slug)}
             >
               {section.label} <span class="pill-count">({section.count})</span>
             </button>
@@ -79,8 +76,8 @@
 
 <div class="filter-controls">
   <p class="cycle-note">
-    Click a section to change it: not yet chosen, then excluded, then kept, then not yet chosen
-    again. Kept stays because you chose it. Not yet chosen stays until you exclude it.
+    Click a section to exclude it or restore it. Every section stays unless it is excluded,
+    including sections added later.
   </p>
 
   <h3 class="group-heading" id="industry-filters">Industries</h3>
@@ -145,13 +142,6 @@
     background-color: var(--bubble-visual);
     border-color: var(--color-visual);
     color: var(--text);
-  }
-
-  .decision-pill--undecided {
-    background-color: transparent;
-    border-color: var(--border);
-    border-style: dashed;
-    color: var(--text-light);
   }
 
   .exclude-field {
