@@ -9,6 +9,8 @@
 // The page shows that as events-style pills: kept sections start selected.
 // Clearing every pill in a row shows every section in that row.
 
+import { parseDecisions, type ArticleDecision } from './decisions.ts';
+
 export type SectionKind = 'industry' | 'capability';
 export type SectionDecision = 'excluded' | 'kept';
 
@@ -29,6 +31,8 @@ export interface MckinseyFilterSettings {
   industriesShowAll: boolean;
   /** No capability pill is selected, so every capability section is shown. */
   capabilitiesShowAll: boolean;
+  /** Read and Ignore records, keyed by article id. */
+  decisions: Record<string, ArticleDecision>;
 }
 
 export interface CatalogSection {
@@ -78,7 +82,7 @@ export const INDUSTRY_CATALOG: readonly CatalogSection[] = [
 ];
 
 /**
- * Capability URL sections (职能栏目). Not the RSS category tags.
+ * Capability URL sections. Not the RSS category tags.
  * Mergers and acquisitions is `m-and-a` on mckinsey.com.
  */
 export const CAPABILITY_CATALOG: readonly CatalogSection[] = [
@@ -137,6 +141,7 @@ export function defaultFilterSettings(): MckinseyFilterSettings {
     excludeKeywords: [],
     industriesShowAll: false,
     capabilitiesShowAll: false,
+    decisions: {},
   };
 }
 
@@ -182,12 +187,14 @@ export function parseFilterSettings(value: unknown): MckinseyFilterSettings | nu
   const excludeKeywords = parseKeywords(record.excludeKeywords);
   const industriesShowAll = parseShowAll(record.industriesShowAll);
   const capabilitiesShowAll = parseShowAll(record.capabilitiesShowAll);
+  const decisions = parseDecisions(record.decisions);
   if (
     !excludedIndustries ||
     !excludedCapabilities ||
     !excludeKeywords ||
     industriesShowAll === null ||
-    capabilitiesShowAll === null
+    capabilitiesShowAll === null ||
+    !decisions
   ) {
     return null;
   }
@@ -197,6 +204,7 @@ export function parseFilterSettings(value: unknown): MckinseyFilterSettings | nu
     excludeKeywords,
     industriesShowAll,
     capabilitiesShowAll,
+    decisions,
   };
 }
 

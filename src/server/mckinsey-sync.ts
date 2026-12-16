@@ -37,7 +37,8 @@ const RESEND_API = 'https://api.resend.com';
 const DEFAULT_SITE_URL = 'https://kunli.co';
 const DEFAULT_EMAIL_FROM = 'Latest Luma Events <LatestLumaEvents@kunli.co>';
 
-const MAX_BODY_BYTES = 64 * 1024;
+// Keep this in step with MAX_BODY_BYTES in src/components/mckinsey/emailSyncUtils.ts.
+const MAX_BODY_BYTES = 256 * 1024;
 const MAX_DEVICES_PER_MAILBOX = 50;
 const CONFIRM_TTL_SECONDS = 24 * 60 * 60;
 const CONFIRM_COOLDOWN_SECONDS = 10 * 60;

@@ -20,6 +20,7 @@ import {
   titleExcluded,
   toggleSection,
 } from '../../src/lib/mckinsey/filters.ts';
+import { parseDecisions, pruneDecisions } from '../../src/lib/mckinsey/decisions.ts';
 import { handleMckinseySyncRequest } from '../../src/server/mckinsey-sync.ts';
 
 const NOW = new Date('2026-12-16T15:00:00Z');
@@ -184,6 +185,17 @@ test('title keywords match the title only and are empty by default', () => {
     articleVisible(article({ title: 'State of fashion', industry: 'retail' }), withKeyword),
     true,
   );
+  assert.equal(
+    articleVisible(
+      article({
+        title: 'State of fashion',
+        industry: 'retail',
+        description: 'A note that mentions pharma only in the summary',
+      }),
+      withKeyword,
+    ),
+    true,
+  );
 });
 
 test('clicking selects a section, and clearing a row shows every section', () => {
@@ -248,6 +260,45 @@ test('clicking selects a section, and clearing a row shows every section', () =>
   assert.equal(sectionDecision('life-sciences', legacy.excludedIndustries), 'excluded');
   assert.equal(sectionSelected('life-sciences', 'industry', legacy), false);
   assert.equal('keptIndustries' in legacy, false);
+  assert.deepEqual(legacy.decisions, {});
+
+  const read = {
+    status: 'read',
+    at: '2026-12-16T12:00:00.000Z',
+    article: {
+      id: 'article-1',
+      title: 'A read article',
+      url: 'https://www.mckinsey.com/industries/retail/our-insights/read',
+      published: '2026-12-10',
+      description: '',
+      capability: null,
+      industry: 'retail',
+      book: false,
+    },
+  };
+  const parsed = parseDecisions({
+    'article-1': read,
+    'article-2': { ...read, status: 'ignored', article: { ...read.article, id: 'article-2' } },
+  });
+  assert.equal(parsed['article-1'].status, 'read');
+  const pruned = pruneDecisions(
+    {
+      old: {
+        ...read,
+        article: { ...read.article, id: 'old', published: '2026-12-01' },
+      },
+      fresh: read,
+    },
+    NOW,
+  );
+  assert.equal(pruned.old, undefined);
+  assert.equal(pruned.fresh.status, 'read');
+  const keptLive = pruneDecisions(
+    { old: { ...read, article: { ...read.article, id: 'old', published: '2026-12-01' } } },
+    NOW,
+    new Set(['old']),
+  );
+  assert.equal(keptLive.old.status, 'read');
 });
 
 test('URL classification ignores category tags and drops podcasts and test pages', () => {
@@ -301,6 +352,7 @@ test('the candidate pool is the last 14 days, without podcasts or test pages, bo
   <rss><channel>
     <item>
       <title>Retail stays</title>
+      <description>Retail summary for the feed.</description>
       <link>https://www.mckinsey.com/industries/retail/our-insights/retail-stays</link>
       <guid>retail</guid>
       <pubDate>Tue, 10 Dec 2026</pubDate>
@@ -347,6 +399,11 @@ test('the candidate pool is the last 14 days, without podcasts or test pages, bo
     pool.map((item) => item.id),
     ['retail', 'book', 'new'],
   );
+  assert.equal(
+    pool.find((item) => item.id === 'retail').description,
+    'Retail summary for the feed.',
+  );
+  assert.equal(pool.find((item) => item.id === 'book').description, '');
   assert.equal(pool.find((item) => item.id === 'book').book, true);
   assert.equal(pool.find((item) => item.id === 'book').title, 'Author talks & hierarchies');
   const ordered = sortArticles(pool);
@@ -444,6 +501,41 @@ test('mckinsey sync confirms one browser and does not touch events records', asy
   assert.equal(pulled.data.settings.keptIndustries, undefined);
   assert.equal(pulled.data.settings.excludedIndustries.includes('financial-services'), false);
   assert.equal(pulled.data.settings.excludedIndustries.includes('life-sciences'), true);
+  assert.deepEqual(pulled.data.settings.decisions, {});
+
+  const marked = {
+    ...settings,
+    decisions: {
+      'article-1': {
+        status: 'read',
+        at: '2026-12-16T12:00:00.000Z',
+        article: {
+          id: 'article-1',
+          title: 'A read article',
+          url: 'https://www.mckinsey.com/industries/retail/our-insights/read',
+          published: '2026-12-10',
+          description: 'A short summary.',
+          capability: null,
+          industry: 'retail',
+          book: false,
+        },
+      },
+    },
+  };
+  const markedPush = await post('push', {
+    email: 'kun@example.test',
+    deviceToken: token,
+    settings: marked,
+  });
+  assert.equal(markedPush.status, 200);
+  const markedPull = await post('pull', { email: 'kun@example.test', deviceToken: token });
+  assert.equal(markedPull.data.settings.decisions['article-1'].status, 'read');
+  assert.equal(
+    markedPull.data.settings.decisions['article-1'].article.description,
+    'A short summary.',
+  );
+  const restored = { ...marked, decisions: {} };
+  await post('push', { email: 'kun@example.test', deviceToken: token, settings: restored });
 
   const invalid = await post('push', {
     email: 'kun@example.test',

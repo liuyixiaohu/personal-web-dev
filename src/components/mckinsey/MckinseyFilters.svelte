@@ -100,7 +100,7 @@
   </div>
 
   <div class="filter-row">
-    <span class="filter-label axis-label" title="职能栏目">Capabilities</span>
+    <span class="filter-label axis-label">Capabilities</span>
     <div class="location-pills-wrap">
       <div
         class="filter-pills filter-pills--wrap"

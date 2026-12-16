@@ -10,7 +10,9 @@ export const EMAIL_SYNC_DEVICE_TOKEN_KEY = 'mckinsey.sync.deviceToken';
 export const EMAIL_SYNC_TIME_KEY = 'mckinsey.sync.syncedAt';
 export const FILTERS_STORAGE_KEY = 'mckinsey.filters';
 
-const MAX_BODY_BYTES = 64 * 1024;
+// Keep this in step with MAX_BODY_BYTES in src/server/mckinsey-sync.ts.
+// A mailbox can hold the filter lists plus a snapshot of each marked article.
+const MAX_BODY_BYTES = 256 * 1024;
 
 export class EmailSyncError extends Error {
   status: number;

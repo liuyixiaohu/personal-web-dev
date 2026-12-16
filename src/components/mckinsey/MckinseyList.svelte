@@ -14,6 +14,12 @@
     type SectionKind,
   } from '../../lib/mckinsey/filters';
   import type { CandidateArticle } from '../../lib/mckinsey/articles';
+  import {
+    pruneDecisions,
+    snapshotArticle,
+    type ArticleDecision,
+    type ArticleDecisionStatus,
+  } from '../../lib/mckinsey/decisions';
   import MckinseyEmailSync from './MckinseyEmailSync.svelte';
   import MckinseyFilters from './MckinseyFilters.svelte';
   import { FILTERS_STORAGE_KEY } from './emailSyncUtils';
@@ -26,6 +32,8 @@
   let error = $state(false);
   let settings = $state<MckinseyFilterSettings>(loadSettings());
   let excludePopupOpen = $state(false);
+  let mode = $state<'current' | 'handled'>('current');
+  let handledReason = $state<'all' | ArticleDecisionStatus>('all');
 
   function loadSettings(): MckinseyFilterSettings {
     try {
@@ -78,12 +86,78 @@
     }
   });
 
-  let industries = $derived(sectionsFor('industry', settings, articles));
-  let capabilities = $derived(sectionsFor('capability', settings, articles));
-  let visibleArticles = $derived(
-    sortArticles(articles.filter((article) => articleVisible(article, settings))),
+  let liveIds = $derived(new Set(articles.map((article) => article.id)));
+  let activeDecisions = $derived(
+    pruneDecisions(settings.decisions, new Date(), loading ? undefined : liveIds),
   );
-  let hiddenCount = $derived(articles.length - visibleArticles.length);
+  let currentArticles = $derived(articles.filter((article) => !(article.id in activeDecisions)));
+  let handledArticles = $derived.by(() => {
+    const live = new Map(articles.map((article) => [article.id, article]));
+    const list: { article: CandidateArticle; decision: ArticleDecision }[] = [];
+    for (const decision of Object.values(activeDecisions)) {
+      if (handledReason !== 'all' && decision.status !== handledReason) continue;
+      const current = live.get(decision.article.id);
+      list.push({
+        article: current ?? { ...decision.article },
+        decision,
+      });
+    }
+    return list;
+  });
+  let handledCounts = $derived.by(() => {
+    let read = 0;
+    let ignored = 0;
+    for (const decision of Object.values(activeDecisions)) {
+      if (decision.status === 'read') read += 1;
+      else ignored += 1;
+    }
+    return { read, ignored };
+  });
+  let modePool = $derived(
+    mode === 'current' ? currentArticles : handledArticles.map((item) => item.article),
+  );
+  let industries = $derived(sectionsFor('industry', settings, modePool));
+  let capabilities = $derived(sectionsFor('capability', settings, modePool));
+  let visibleArticles = $derived(
+    sortArticles(modePool.filter((article) => articleVisible(article, settings))),
+  );
+  let decisionById = $derived.by(() => {
+    const byId = new Map<string, ArticleDecision>();
+    if (mode === 'handled') {
+      for (const item of handledArticles) byId.set(item.article.id, item.decision);
+    }
+    return byId;
+  });
+  let hiddenCount = $derived(modePool.length - visibleArticles.length);
+
+  $effect(() => {
+    if (loading) return;
+    const pruned = pruneDecisions(settings.decisions, new Date(), liveIds);
+    if (JSON.stringify(pruned) !== JSON.stringify(settings.decisions)) {
+      settings = { ...settings, decisions: pruned };
+    }
+  });
+
+  function remember(article: CandidateArticle, status: ArticleDecisionStatus) {
+    settings = {
+      ...settings,
+      decisions: {
+        ...settings.decisions,
+        [article.id]: {
+          status,
+          at: new Date().toISOString(),
+          article: snapshotArticle(article),
+        },
+      },
+    };
+  }
+
+  function restore(id: string) {
+    if (!(id in settings.decisions)) return;
+    const next = { ...settings.decisions };
+    delete next[id];
+    settings = { ...settings, decisions: next };
+  }
 
   function toggle(kind: SectionKind, slug: string) {
     const known = (kind === 'industry' ? industries : capabilities).map((section) => section.slug);
@@ -131,9 +205,10 @@
     </span>
     <p class="sync-hint">
       {#if sync.connected}
-        Your filters stay in sync across confirmed browsers for this email.
+        Your filters and read or ignored articles stay in sync across confirmed browsers for this
+        email.
       {:else}
-        Keep these filters on your other devices.
+        Keep these filters, and articles you mark read or ignored, on your other devices.
       {/if}
       <MckinseyEmailSync
         email={sync.email}
@@ -146,6 +221,62 @@
       />
     </p>
   </div>
+
+  <div class="filter-row">
+    <button
+      type="button"
+      class="pill"
+      class:pill--active={mode === 'current'}
+      aria-pressed={mode === 'current'}
+      onclick={() => (mode = 'current')}
+    >
+      Current <span class="pill-count">({currentArticles.length})</span>
+    </button>
+    <button
+      type="button"
+      class="pill"
+      class:pill--active={mode === 'handled'}
+      aria-pressed={mode === 'handled'}
+      onclick={() => (mode = 'handled')}
+    >
+      Handled <span class="pill-count">({handledCounts.read + handledCounts.ignored})</span>
+    </button>
+  </div>
+  {#if mode === 'handled'}
+    <div class="filter-row">
+      <button
+        type="button"
+        class="pill"
+        class:pill--active={handledReason === 'all'}
+        aria-pressed={handledReason === 'all'}
+        onclick={() => (handledReason = 'all')}
+      >
+        All <span class="pill-count">({handledCounts.read + handledCounts.ignored})</span>
+      </button>
+      <button
+        type="button"
+        class="pill"
+        class:pill--active={handledReason === 'read'}
+        aria-pressed={handledReason === 'read'}
+        onclick={() => (handledReason = 'read')}
+      >
+        Read <span class="pill-count">({handledCounts.read})</span>
+      </button>
+      <button
+        type="button"
+        class="pill"
+        class:pill--active={handledReason === 'ignored'}
+        aria-pressed={handledReason === 'ignored'}
+        onclick={() => (handledReason = 'ignored')}
+      >
+        Ignored <span class="pill-count">({handledCounts.ignored})</span>
+      </button>
+    </div>
+    <p class="article-handled-note">
+      Read and ignored articles stay here while they are in the last 14 days. After that the record
+      is deleted.
+    </p>
+  {/if}
 
   <MckinseyFilters
     {industries}
@@ -166,8 +297,8 @@
   {:else}
     <div class="article-count">
       <span>
-        {#if visibleArticles.length !== articles.length}
-          {visibleArticles.length} / {articles.length} articles
+        {#if visibleArticles.length !== modePool.length}
+          {visibleArticles.length} / {modePool.length} articles
         {:else}
           {visibleArticles.length} articles
         {/if}
@@ -221,16 +352,51 @@
       </p>
     {/if}
 
-    {#if visibleArticles.length === 0}
+    {#if mode === 'handled' && handledCounts.read + handledCounts.ignored === 0}
+      <p class="article-status">Nothing read or ignored in the last 14 days.</p>
+    {:else if mode === 'current' && articles.length > 0 && currentArticles.length === 0}
+      <p class="article-status">Everything in this feed is in Handled.</p>
+    {:else if visibleArticles.length === 0}
       <p class="article-status">No articles match these filters.</p>
     {/if}
 
     <ul class="article-cards">
       {#each visibleArticles as article (article.id)}
+        {@const decision = decisionById.get(article.id)}
         <li class="article-card list-row">
+          <div class="article-actions">
+            {#if decision}
+              <span class="article-decision">
+                {decision.status === 'read' ? 'Read' : 'Ignored'} · {formatFetchedAt(decision.at)}
+              </span>
+              <button type="button" class="article-action" onclick={() => restore(article.id)}>
+                Restore
+              </button>
+            {:else}
+              <button
+                type="button"
+                class="article-action"
+                title="Mark as read and hide it from the list"
+                onclick={() => remember(article, 'read')}
+              >
+                Read
+              </button>
+              <button
+                type="button"
+                class="article-action"
+                title="Ignore this article and hide it from the list"
+                onclick={() => remember(article, 'ignored')}
+              >
+                Ignore
+              </button>
+            {/if}
+          </div>
           <a href={article.url} target="_blank" rel="noopener noreferrer" class="article-name">
             {article.title}
           </a>
+          {#if article.description}
+            <p class="article-summary">{article.description}</p>
+          {/if}
           <p class="article-meta">
             {formatPublished(article.published)} · {articleMeta(article)}
           </p>
@@ -242,9 +408,10 @@
   <section class="privacy-section">
     <h2 class="privacy-heading">Privacy</h2>
     <p class="privacy-desc">
-      With no email, these filter choices stay in this browser. To use them on another device, enter
-      an email and open the confirmation link in that mailbox. Typing an email alone does not read
-      or save anyone's filters. This page does not send recommendation email.
+      With no email, these filter choices and articles you mark read or ignored stay in this
+      browser. To use them on another device, enter an email and open the confirmation link in that
+      mailbox. Typing an email alone does not read or save anyone's filters. This page does not send
+      recommendation email.
     </p>
     <a href="/mckinsey/privacy" class="privacy-link">Full privacy policy →</a>
   </section>
@@ -346,6 +513,42 @@
     list-style: none;
     padding: 0;
     margin: 0;
+  }
+
+  .article-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .article-action {
+    font-family: inherit;
+    font-size: var(--fs-xs);
+    color: var(--text);
+    background: transparent;
+    border: 1px solid var(--border);
+    padding: 0.28em 0.7em;
+    cursor: pointer;
+    line-height: 1.4;
+  }
+
+  .article-action:hover {
+    border-color: var(--text-light);
+  }
+
+  .article-decision {
+    font-size: var(--fs-xs);
+    color: var(--text-light);
+    line-height: 1.4;
+  }
+
+  .article-summary {
+    margin: 0.2rem 0 0;
+    font-size: var(--fs-base);
+    color: var(--text-light);
+    line-height: 1.6;
   }
 
   .article-name {

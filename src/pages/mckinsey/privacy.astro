@@ -19,8 +19,9 @@ import '../../styles/privacy.css';
       <h2>What This Page Does</h2>
       <p>
         The McKinsey article page lists recent public articles and lets you exclude industries,
-        capability sections, and title keywords. It runs in your browser. It can sync those choices
-        between your devices after you confirm an email address.
+        capability sections, and title keywords. You can also mark an article read or ignored. It
+        runs in your browser. It can sync those choices between your devices after you confirm an
+        email address.
       </p>
     </section>
 
@@ -28,9 +29,9 @@ import '../../styles/privacy.css';
       <h2>Local Storage</h2>
       <p>
         If you do not enter an email, the sections you have turned off, a cleared row that shows
-        every section, and your title keywords stay in this browser's local storage. A section you
-        have not turned off stays, including one added later. Those choices are not sent to this
-        site. Clearing site data in the browser removes them.
+        every section, your title keywords, and articles you mark read or ignored stay in this
+        browser's local storage. A section you have not turned off stays, including one added later.
+        Those choices are not sent to this site. Clearing site data in the browser removes them.
       </p>
     </section>
 
@@ -46,9 +47,11 @@ import '../../styles/privacy.css';
         The mailbox record keeps the confirmed email address so this page can show which address the
         browser is synced as, and so the confirmation message can be sent. Each browser's access
         token is stored only as a SHA-256 hash. Synced settings are the sections you turned off,
-        whether a row is cleared so every section in it shows, and the title keywords. A section you
-        have not turned off stays. Article text is not stored. Disconnecting a browser removes its
-        access token. Another confirmed browser for the same email keeps its own access.
+        whether a row is cleared so every section in it shows, the title keywords, and the read or
+        ignored articles. A section you have not turned off stays. A marked article keeps its title,
+        link, date, and the feed summary, so another confirmed browser can show it and restore it.
+        This page does not fetch or store the article page itself. Disconnecting a browser removes
+        its access token. Another confirmed browser for the same email keeps its own access.
       </p>
       <p>
         A confirmation link expires in 24 hours and works once. A new confirmation email for the

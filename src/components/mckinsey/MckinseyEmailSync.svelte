@@ -120,9 +120,9 @@
         </div>
       {:else}
         <p class="sync-text">
-          Optional. Enter your email to sync these filters across your devices. Confirm the link
-          from your mailbox to turn sync on for that browser. Without an email, your choices stay on
-          this device only.
+          Optional. Enter your email to sync these filters and the articles you mark read or
+          ignored. Confirm the link from your mailbox to turn sync on for that browser. Without an
+          email, your choices stay on this device only.
         </p>
         <form class="sync-join" onsubmit={submit}>
           <label class="sr-only" for="mckinsey-sync-email">Email</label>

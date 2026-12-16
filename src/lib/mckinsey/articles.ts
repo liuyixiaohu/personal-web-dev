@@ -45,6 +45,8 @@ const NAMED_ENTITIES: Record<string, string> = {
 
 export interface CandidateArticle extends SectionedArticle {
   id: string;
+  /** Feed summary. Empty when the RSS item has no description. */
+  description: string;
 }
 
 export interface ParsedRssItem extends CandidateArticle {
@@ -161,6 +163,7 @@ export function parseRssItems(xml: string): ParsedRssItem[] {
       id: guid || url,
       title,
       url,
+      description: tagText(block, 'description'),
       published: publishedDate ?? '',
       publishedDate,
       capability: classified.capability,
@@ -185,6 +188,7 @@ export function selectCandidatePool(
       id: item.id,
       title: item.title,
       url: item.url,
+      description: item.description,
       published: item.publishedDate,
       capability: item.capability,
       industry: item.industry,
