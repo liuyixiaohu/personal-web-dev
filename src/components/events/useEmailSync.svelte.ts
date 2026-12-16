@@ -2,15 +2,18 @@
 // called during component initialisation. Off until the confirmation page
 // writes an email + device token to this browser's localStorage.
 //
-// Last write wins. A device pulls on load and when the tab becomes visible,
-// and pushes its own changes after a short pause. Mirrors the shape of
-// useEventSync.svelte.ts so the Events page can swap one for the other.
+// The first time this browser connects, keywords and handled decisions are
+// merged with the mailbox and written back. Auto-push stays off until the
+// opening pull finishes, so a snapshot from before that pull cannot replace
+// the mailbox. After that, last write wins: pull when the tab becomes visible,
+// and push local changes after a short pause.
 import { onMount } from 'svelte';
 import {
   EMAIL_SYNC_DEVICE_TOKEN_KEY,
   EMAIL_SYNC_EMAIL_KEY,
   EMAIL_SYNC_TIME_KEY,
   EmailSyncError,
+  createEmailSyncController,
   disconnectEmailSync,
   mergeOnJoin,
   pullEmailSync,
@@ -32,14 +35,30 @@ export interface EmailSyncOptions {
 }
 
 export function createEmailSync(options: EmailSyncOptions) {
-  let email = $state(localStorage.getItem(EMAIL_SYNC_EMAIL_KEY) ?? '');
-  let deviceToken = $state(localStorage.getItem(EMAIL_SYNC_DEVICE_TOKEN_KEY) ?? '');
-  let syncedAt = $state(localStorage.getItem(EMAIL_SYNC_TIME_KEY) ?? '');
+  const controller = createEmailSyncController({
+    currentSettings: options.currentSettings,
+    applySettings: options.applySettings,
+    pullRemote: pullEmailSync,
+    pushRemote: pushEmailSync,
+  });
+
+  let email = $state('');
+  let deviceToken = $state('');
+  let syncedAt = $state('');
+  // Published only after a pull settles. Keeping this false for the whole
+  // first pull means applySettings cannot schedule a push of the pre-merge list.
+  let autoPushEnabled = $state(false);
   let status = $state<EmailSyncStatus>('idle');
   let error = $state('');
-  // The JSON this device last sent or received. Compared with the current
-  // settings so applying remote data does not echo back as a push.
-  let lastSyncedJSON = '';
+
+  function publish() {
+    const snap = controller.snapshot();
+    email = snap.email;
+    deviceToken = snap.deviceToken;
+    syncedAt = snap.syncedAt;
+    autoPushEnabled = snap.autoPushEnabled;
+    if (snap.syncedAt) localStorage.setItem(EMAIL_SYNC_TIME_KEY, snap.syncedAt);
+  }
 
   function syncFailed(e: unknown, detail: string) {
     status = 'error';
@@ -50,60 +69,51 @@ export function createEmailSync(options: EmailSyncOptions) {
     console.error('events email sync failed:', e);
   }
 
+  controller.connectFromStorage(
+    localStorage.getItem(EMAIL_SYNC_EMAIL_KEY) ?? '',
+    localStorage.getItem(EMAIL_SYNC_DEVICE_TOKEN_KEY) ?? '',
+    localStorage.getItem(EMAIL_SYNC_TIME_KEY) ?? '',
+  );
+  publish();
+
   async function pull() {
     if (!email || !deviceToken) return;
     status = 'syncing';
     error = '';
     try {
-      const remote = await pullEmailSync(email, deviceToken);
-      if (!remote.settings || !remote.updated_at) {
-        // First time this mailbox is used: push the local settings so the
-        // server starts from this device's state rather than resetting it.
-        const settings = options.currentSettings();
-        const json = canonicalJSON(settings);
-        const { updated_at } = await pushEmailSync(email, deviceToken, settings);
-        lastSyncedJSON = json;
-        syncedAt = updated_at;
-        localStorage.setItem(EMAIL_SYNC_TIME_KEY, updated_at);
-        status = 'idle';
-        return;
-      }
-      const lastSeen = syncedAt;
-      if (!lastSeen || remote.updated_at > lastSeen) {
-        lastSyncedJSON = options.applySettings(remote.settings);
-        syncedAt = remote.updated_at;
-        localStorage.setItem(EMAIL_SYNC_TIME_KEY, remote.updated_at);
-      }
-      status = 'idle';
+      const result = await controller.runPull();
+      // Publish after the pull, including its merge write, so the effect
+      // below cannot send a snapshot taken before that write.
+      publish();
+      if (result.status === 'synced') status = 'idle';
     } catch (e) {
-      syncFailed(e, 'Sync failed.');
-    }
-  }
-
-  async function push(json: string) {
-    const currentEmail = email;
-    const currentToken = deviceToken;
-    if (!currentEmail || !currentToken) return;
-    status = 'syncing';
-    try {
-      const { updated_at } = await pushEmailSync(
-        currentEmail,
-        currentToken,
-        JSON.parse(json) as SyncSettings,
-      );
-      lastSyncedJSON = json;
-      syncedAt = updated_at;
-      localStorage.setItem(EMAIL_SYNC_TIME_KEY, updated_at);
-      status = 'idle';
-    } catch (e) {
+      publish();
       syncFailed(e, 'Sync failed.');
     }
   }
 
   $effect(() => {
     const json = canonicalJSON(options.currentSettings());
-    if (!email || !deviceToken || json === lastSyncedJSON) return;
-    const timer = setTimeout(() => void push(json), 1500);
+    if (!autoPushEnabled) return;
+    const scheduled = controller.acceptDelayedPush(json);
+    if (!scheduled) return;
+    const timer = setTimeout(() => {
+      void (async () => {
+        if (!controller.delayedPushCurrent(scheduled)) return;
+        status = 'syncing';
+        try {
+          const didPush = await controller.runDelayedPush(scheduled);
+          publish();
+          // A join pull that superseded this ticket owns the status field.
+          if (didPush || controller.snapshot().generation === scheduled.generation) {
+            status = 'idle';
+          }
+        } catch (e) {
+          publish();
+          syncFailed(e, 'Sync failed.');
+        }
+      })();
+    }, 1500);
     return () => clearTimeout(timer);
   });
 
@@ -137,10 +147,12 @@ export function createEmailSync(options: EmailSyncOptions) {
     },
     /** Rehydrate from localStorage, e.g. when returning from the confirm page. */
     refreshFromStorage() {
-      email = localStorage.getItem(EMAIL_SYNC_EMAIL_KEY) ?? '';
-      deviceToken = localStorage.getItem(EMAIL_SYNC_DEVICE_TOKEN_KEY) ?? '';
-      syncedAt = localStorage.getItem(EMAIL_SYNC_TIME_KEY) ?? '';
-      lastSyncedJSON = '';
+      controller.connectFromStorage(
+        localStorage.getItem(EMAIL_SYNC_EMAIL_KEY) ?? '',
+        localStorage.getItem(EMAIL_SYNC_DEVICE_TOKEN_KEY) ?? '',
+        localStorage.getItem(EMAIL_SYNC_TIME_KEY) ?? '',
+      );
+      publish();
       status = 'idle';
       error = '';
       if (email && deviceToken) void pull();
@@ -151,12 +163,10 @@ export function createEmailSync(options: EmailSyncOptions) {
     async disconnect() {
       const currentEmail = email;
       const currentToken = deviceToken;
-      email = '';
-      deviceToken = '';
-      syncedAt = '';
+      controller.disconnect();
+      publish();
       status = 'idle';
       error = '';
-      lastSyncedJSON = '';
       localStorage.removeItem(EMAIL_SYNC_EMAIL_KEY);
       localStorage.removeItem(EMAIL_SYNC_DEVICE_TOKEN_KEY);
       localStorage.removeItem(EMAIL_SYNC_TIME_KEY);
