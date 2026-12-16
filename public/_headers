@@ -3,10 +3,17 @@
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: cdn.jsdelivr.net www.googletagmanager.com www.google-analytics.com static.cloudflareinsights.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' fonts.googleapis.com cdnjs.cloudflare.com; font-src 'self' data: fonts.gstatic.com cdnjs.cloudflare.com; img-src 'self' data: blob: www.google-analytics.com region1.google-analytics.com; connect-src 'self' huggingface.co *.cdn.hf.co cdn-lfs.huggingface.co cdn.jsdelivr.net wasm.marimo.app files.pythonhosted.org www.google-analytics.com region1.google-analytics.com analytics.google.com *.google-analytics.com static.cloudflareinsights.com; frame-src 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: cdn.jsdelivr.net www.googletagmanager.com www.google-analytics.com static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' fonts.googleapis.com cdnjs.cloudflare.com; font-src 'self' data: fonts.gstatic.com cdnjs.cloudflare.com; img-src 'self' data: www.google-analytics.com region1.google-analytics.com; connect-src 'self' huggingface.co *.cdn.hf.co cdn-lfs.huggingface.co cdn.jsdelivr.net www.google-analytics.com region1.google-analytics.com analytics.google.com *.google-analytics.com static.cloudflareinsights.com; frame-src 'none'
 
 # Daily-updated JSON: short freshness window + stale-while-revalidate so
 # repeat visits within an hour skip the network, but a refresh after the
 # GitHub Actions cron run picks up new data within minutes.
 /data/*
   Cache-Control: public, max-age=600, stale-while-revalidate=3600
+
+# Python wheels vendored for the McKinsey RSS audit report are
+# content-addressed by their filename (name + version), so a wheel's
+# bytes never change under its URL. Let the browser cache them for a
+# year. Scoped to one path, no effect on the rest of the site.
+/projects/mckinsey-rss-audit/pyodide/*.whl
+  Cache-Control: public, max-age=31536000, immutable
