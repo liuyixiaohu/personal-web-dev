@@ -5,8 +5,9 @@
 // (`/industries/<slug>/` or `/capabilities/<slug>/`), never from category tags
 // or words in the title or body.
 //
-// Exclusion is the only stored choice. Every other section is kept, including
-// sections that were not named one by one and sections McKinsey adds later.
+// A section stays unless it is excluded, including a section added later.
+// The page shows that as events-style pills: kept sections start selected.
+// Clearing every pill in a row shows every section in that row.
 
 export type SectionKind = 'industry' | 'capability';
 export type SectionDecision = 'excluded' | 'kept';
@@ -24,6 +25,10 @@ export interface MckinseyFilterSettings {
   excludedIndustries: string[];
   excludedCapabilities: string[];
   excludeKeywords: string[];
+  /** No industry pill is selected, so every industry section is shown. */
+  industriesShowAll: boolean;
+  /** No capability pill is selected, so every capability section is shown. */
+  capabilitiesShowAll: boolean;
 }
 
 export interface CatalogSection {
@@ -34,7 +39,8 @@ export interface CatalogSection {
 export interface VisibleSection {
   slug: string;
   label: string;
-  decision: SectionDecision;
+  /** Pressed pill. False for an excluded section, and for every pill when the row is cleared. */
+  selected: boolean;
   count: number;
 }
 
@@ -129,6 +135,8 @@ export function defaultFilterSettings(): MckinseyFilterSettings {
     excludedIndustries: [...DEFAULT_EXCLUDED_INDUSTRIES],
     excludedCapabilities: [...DEFAULT_EXCLUDED_CAPABILITIES],
     excludeKeywords: [],
+    industriesShowAll: false,
+    capabilitiesShowAll: false,
   };
 }
 
@@ -154,6 +162,13 @@ function parseKeywords(value: unknown): string[] | null {
   return uniqueSorted(keywords);
 }
 
+/** Missing flags are false, so an older save still opens with its exclusions selected off. */
+function parseShowAll(value: unknown): boolean | null {
+  if (value === undefined) return false;
+  if (typeof value === 'boolean') return value;
+  return null;
+}
+
 /**
  * Returns null when the payload is not a valid filter record.
  * Older saves may include kept-section lists. Those lists are ignored:
@@ -165,8 +180,24 @@ export function parseFilterSettings(value: unknown): MckinseyFilterSettings | nu
   const excludedIndustries = parseSlugList(record.excludedIndustries);
   const excludedCapabilities = parseSlugList(record.excludedCapabilities);
   const excludeKeywords = parseKeywords(record.excludeKeywords);
-  if (!excludedIndustries || !excludedCapabilities || !excludeKeywords) return null;
-  return { excludedIndustries, excludedCapabilities, excludeKeywords };
+  const industriesShowAll = parseShowAll(record.industriesShowAll);
+  const capabilitiesShowAll = parseShowAll(record.capabilitiesShowAll);
+  if (
+    !excludedIndustries ||
+    !excludedCapabilities ||
+    !excludeKeywords ||
+    industriesShowAll === null ||
+    capabilitiesShowAll === null
+  ) {
+    return null;
+  }
+  return {
+    excludedIndustries,
+    excludedCapabilities,
+    excludeKeywords,
+    industriesShowAll,
+    capabilitiesShowAll,
+  };
 }
 
 export function canonicalFilterJSON(settings: MckinseyFilterSettings): string {
@@ -189,22 +220,48 @@ export function sectionDecision(slug: string, excluded: readonly string[]): Sect
   return excluded.includes(slug) ? 'excluded' : 'kept';
 }
 
-export function decisionName(decision: SectionDecision): string {
-  return decision === 'excluded' ? 'Excluded' : 'Kept';
+export function sectionSelected(
+  slug: string,
+  kind: SectionKind,
+  settings: MckinseyFilterSettings,
+): boolean {
+  if (kind === 'industry') {
+    return !settings.industriesShowAll && !settings.excludedIndustries.includes(slug);
+  }
+  return !settings.capabilitiesShowAll && !settings.excludedCapabilities.includes(slug);
 }
 
-/** Click swaps excluded and kept. Kept is every section that is not excluded. */
+/**
+ * Click selects or clears a pill, matching the events page.
+ * A cleared row shows every section. The next click selects only that pill.
+ * A section that is not excluded stays selected, including one added later.
+ */
 export function toggleSection(
   settings: MckinseyFilterSettings,
   kind: SectionKind,
   slug: string,
+  knownSlugs: readonly string[],
 ): MckinseyFilterSettings {
-  const key = kind === 'industry' ? 'excludedIndustries' : 'excludedCapabilities';
-  const current = settings[key];
-  const nextList = current.includes(slug)
-    ? current.filter((item) => item !== slug)
-    : [...current, slug];
-  return { ...settings, [key]: nextList };
+  const showAllKey = kind === 'industry' ? 'industriesShowAll' : 'capabilitiesShowAll';
+  const excludedKey = kind === 'industry' ? 'excludedIndustries' : 'excludedCapabilities';
+  const known = [...new Set(knownSlugs)];
+  if (settings[showAllKey]) {
+    return {
+      ...settings,
+      [showAllKey]: false,
+      [excludedKey]: known.filter((item) => item !== slug),
+    };
+  }
+  const excluded = settings[excludedKey];
+  if (excluded.includes(slug)) {
+    return { ...settings, [excludedKey]: excluded.filter((item) => item !== slug) };
+  }
+  const nextExcluded = [...excluded, slug];
+  const anySelected = known.some((item) => !nextExcluded.includes(item));
+  if (!anySelected) {
+    return { ...settings, [showAllKey]: true, [excludedKey]: nextExcluded };
+  }
+  return { ...settings, [excludedKey]: nextExcluded };
 }
 
 export function sectionsFor(
@@ -213,8 +270,6 @@ export function sectionsFor(
   articles: readonly { capability: string | null; industry: string | null }[],
 ): VisibleSection[] {
   const catalog = kind === 'industry' ? INDUSTRY_CATALOG : CAPABILITY_CATALOG;
-  const excluded =
-    kind === 'industry' ? settings.excludedIndustries : settings.excludedCapabilities;
   const slugs = catalog.map((section) => section.slug);
   const seen = new Set(slugs);
   const extra = new Set<string>();
@@ -226,7 +281,7 @@ export function sectionsFor(
   return slugs.map((slug) => ({
     slug,
     label: sectionLabel(slug),
-    decision: sectionDecision(slug, excluded),
+    selected: sectionSelected(slug, kind, settings),
     count: articles.filter(
       (article) => (kind === 'industry' ? article.industry : article.capability) === slug,
     ).length,
@@ -241,16 +296,27 @@ export function titleExcluded(title: string, keywords: readonly string[]): boole
 }
 
 /**
- * Exclusion only. A kept section does not rescue an article whose other URL
- * section is excluded.
+ * With any pill selected, only those sections stay. A cleared row shows every
+ * section on that axis. A kept section does not rescue the other axis.
  */
 export function articleVisible(
   article: { title: string; capability: string | null; industry: string | null },
   settings: MckinseyFilterSettings,
 ): boolean {
-  if (article.industry && settings.excludedIndustries.includes(article.industry)) return false;
-  if (article.capability && settings.excludedCapabilities.includes(article.capability))
+  if (
+    article.industry &&
+    !settings.industriesShowAll &&
+    settings.excludedIndustries.includes(article.industry)
+  ) {
     return false;
+  }
+  if (
+    article.capability &&
+    !settings.capabilitiesShowAll &&
+    settings.excludedCapabilities.includes(article.capability)
+  ) {
+    return false;
+  }
   if (titleExcluded(article.title, settings.excludeKeywords)) return false;
   return true;
 }
@@ -275,15 +341,9 @@ export function otherSectionLabel(url: string): string {
   }
 }
 
-export function articleMeta(article: SectionedArticle, settings: MckinseyFilterSettings): string {
+export function articleMeta(article: SectionedArticle): string {
   if (article.book) return 'Interview';
-  if (article.industry) {
-    const decision = sectionDecision(article.industry, settings.excludedIndustries);
-    return `${sectionLabel(article.industry)} · ${decisionName(decision).toLowerCase()}`;
-  }
-  if (article.capability) {
-    const decision = sectionDecision(article.capability, settings.excludedCapabilities);
-    return `${sectionLabel(article.capability)} · ${decisionName(decision).toLowerCase()}`;
-  }
+  if (article.industry) return sectionLabel(article.industry);
+  if (article.capability) return sectionLabel(article.capability);
   return otherSectionLabel(article.url);
 }

@@ -86,7 +86,8 @@
   let hiddenCount = $derived(articles.length - visibleArticles.length);
 
   function toggle(kind: SectionKind, slug: string) {
-    settings = toggleSection(settings, kind, slug);
+    const known = (kind === 'industry' ? industries : capabilities).map((section) => section.slug);
+    settings = toggleSection(settings, kind, slug, known);
   }
 
   function formatPublished(isoDate: string): string {
@@ -118,19 +119,14 @@
     <div class="article-title-row">
       <h2 class="article-title">McKinsey article recommendations</h2>
     </div>
-    <p class="article-subtitle">
-      Recent articles from McKinsey's public insights feed. An article drops when its industry URL
-      or its capability URL is excluded. Every other section is kept.
-    </p>
   </header>
 
   <div class="article-meta-bar">
     <span class="article-updated">
       {#if fetchedAt}
-        Feed checked {formatFetchedAt(fetchedAt)}. Last 14 days. Podcasts and test pages are left
-        out.
+        Feed checked {formatFetchedAt(fetchedAt)}. Last 14 days.
       {:else}
-        Last 14 days. Podcasts and test pages are left out.
+        Last 14 days.
       {/if}
     </span>
     <p class="sync-hint">
@@ -221,11 +217,8 @@
     {#if hiddenCount > 0}
       <p class="article-handled-note">
         {hiddenCount}
-        {hiddenCount === 1 ? 'article is' : 'articles are'} hidden by an excluded section or a title keyword.
-        McKinsey on Books interviews stay at the end of the list.
+        {hiddenCount === 1 ? 'article is' : 'articles are'} hidden.
       </p>
-    {:else}
-      <p class="article-handled-note">McKinsey on Books interviews stay at the end of the list.</p>
     {/if}
 
     {#if visibleArticles.length === 0}
@@ -239,7 +232,7 @@
             {article.title}
           </a>
           <p class="article-meta">
-            {formatPublished(article.published)} · {articleMeta(article, settings)}
+            {formatPublished(article.published)} · {articleMeta(article)}
           </p>
         </li>
       {/each}
@@ -275,14 +268,6 @@
     line-height: 1.05;
     color: var(--text);
     margin-bottom: var(--space-xs);
-  }
-
-  .article-subtitle {
-    font-size: var(--fs-base);
-    font-style: italic;
-    color: var(--text-light);
-    margin: 0 0 var(--space-sm);
-    line-height: 1.5;
   }
 
   .article-meta-bar {

@@ -14,6 +14,7 @@ import {
   defaultFilterSettings,
   parseFilterSettings,
   sectionDecision,
+  sectionSelected,
   sectionsFor,
   sortArticles,
   titleExcluded,
@@ -156,10 +157,16 @@ test('a newly seen section is kept', () => {
   const visible = sectionsFor('industry', settings, [fresh]);
   const agriculture = visible.find((section) => section.slug === 'agriculture');
   assert.ok(agriculture);
-  assert.equal(agriculture.decision, 'kept');
-  assert.equal(articleMeta(fresh, settings), 'Agriculture · kept');
+  assert.equal(agriculture.selected, true);
+  assert.equal(articleMeta(fresh), 'Agriculture');
   const financial = visible.find((section) => section.slug === 'financial-services');
-  assert.equal(financial.decision, 'kept');
+  assert.equal(financial.selected, true);
+  assert.equal(sectionSelected('life-sciences', 'industry', settings), false);
+  assert.equal(sectionSelected('healthcare', 'industry', settings), true);
+  assert.equal(sectionSelected('sustainability', 'capability', settings), false);
+  assert.equal(sectionSelected('operations', 'capability', settings), true);
+  assert.equal(settings.industriesShowAll, false);
+  assert.equal(settings.capabilitiesShowAll, false);
 });
 
 test('title keywords match the title only and are empty by default', () => {
@@ -179,25 +186,67 @@ test('title keywords match the title only and are empty by default', () => {
   );
 });
 
-test('clicking toggles a section between kept and excluded', () => {
+test('clicking selects a section, and clearing a row shows every section', () => {
+  const known = INDUSTRY_CATALOG.map((section) => section.slug);
   let settings = defaultFilterSettings();
-  assert.equal(sectionDecision('financial-services', settings.excludedIndustries), 'kept');
-  settings = toggleSection(settings, 'industry', 'financial-services');
-  assert.equal(sectionDecision('financial-services', settings.excludedIndustries), 'excluded');
+  assert.equal(sectionSelected('financial-services', 'industry', settings), true);
+  settings = toggleSection(settings, 'industry', 'financial-services', known);
+  assert.equal(sectionSelected('financial-services', 'industry', settings), false);
   assert.equal(articleVisible(article({ industry: 'financial-services' }), settings), false);
-  settings = toggleSection(settings, 'industry', 'financial-services');
-  assert.equal(sectionDecision('financial-services', settings.excludedIndustries), 'kept');
-  settings = toggleSection(settings, 'industry', 'life-sciences');
-  assert.equal(sectionDecision('life-sciences', settings.excludedIndustries), 'kept');
+  settings = toggleSection(settings, 'industry', 'financial-services', known);
+  assert.equal(sectionSelected('financial-services', 'industry', settings), true);
+  settings = toggleSection(settings, 'industry', 'life-sciences', known);
+  assert.equal(sectionSelected('life-sciences', 'industry', settings), true);
   assert.equal(articleVisible(article({ industry: 'life-sciences' }), settings), true);
 
+  settings = defaultFilterSettings();
+  for (const slug of known) {
+    if (sectionSelected(slug, 'industry', settings)) {
+      settings = toggleSection(settings, 'industry', slug, known);
+    }
+  }
+  assert.equal(settings.industriesShowAll, true);
+  assert.equal(sectionSelected('life-sciences', 'industry', settings), false);
+  assert.equal(sectionSelected('healthcare', 'industry', settings), false);
+  assert.equal(articleVisible(article({ industry: 'life-sciences' }), settings), true);
+  assert.equal(articleVisible(article({ industry: 'healthcare' }), settings), true);
+  assert.equal(
+    articleVisible(
+      article({
+        industry: null,
+        capability: 'sustainability',
+        url: 'https://www.mckinsey.com/capabilities/sustainability/our-insights/example',
+      }),
+      settings,
+    ),
+    false,
+  );
+
+  settings = toggleSection(settings, 'industry', 'healthcare', known);
+  assert.equal(settings.industriesShowAll, false);
+  assert.equal(sectionSelected('healthcare', 'industry', settings), true);
+  assert.equal(sectionSelected('retail', 'industry', settings), false);
+  assert.equal(articleVisible(article({ industry: 'healthcare' }), settings), true);
+  assert.equal(articleVisible(article({ industry: 'retail' }), settings), false);
+  const later = article({ industry: 'agriculture' });
+  assert.equal(articleVisible(later, settings), true);
+  assert.equal(
+    sectionsFor('industry', settings, [later]).find((section) => section.slug === 'agriculture')
+      .selected,
+    true,
+  );
+
   const legacy = parseFilterSettings({
-    ...defaultFilterSettings(),
+    excludedIndustries: defaultFilterSettings().excludedIndustries,
+    excludedCapabilities: defaultFilterSettings().excludedCapabilities,
+    excludeKeywords: [],
     keptIndustries: ['life-sciences'],
     keptCapabilities: ['sustainability'],
   });
+  assert.equal(legacy.industriesShowAll, false);
+  assert.equal(legacy.capabilitiesShowAll, false);
   assert.equal(sectionDecision('life-sciences', legacy.excludedIndustries), 'excluded');
-  assert.equal(sectionDecision('sustainability', legacy.excludedCapabilities), 'excluded');
+  assert.equal(sectionSelected('life-sciences', 'industry', legacy), false);
   assert.equal('keptIndustries' in legacy, false);
 });
 
@@ -305,7 +354,7 @@ test('the candidate pool is the last 14 days, without podcasts or test pages, bo
     ordered.map((item) => item.id),
     ['new', 'retail', 'book'],
   );
-  assert.equal(articleMeta(ordered[2], defaultFilterSettings()), 'Interview');
+  assert.equal(articleMeta(ordered[2]), 'Interview');
 });
 
 function makeEnv() {

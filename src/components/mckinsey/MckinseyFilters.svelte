@@ -1,11 +1,6 @@
 <script lang="ts">
   import '../../styles/filters.css';
-  import {
-    decisionName,
-    type SectionDecision,
-    type SectionKind,
-    type VisibleSection,
-  } from '../../lib/mckinsey/filters';
+  import { type SectionKind, type VisibleSection } from '../../lib/mckinsey/filters';
 
   interface Props {
     industries: VisibleSection[];
@@ -18,15 +13,34 @@
   let { industries, capabilities, excludeKeywords, onToggle, onAddExclude }: Props = $props();
 
   let excludeInput = $state('');
+  let industryExpanded = $state(false);
+  let industryOverflows = $state(false);
+  let industryPillsEl: HTMLElement | undefined = $state();
+  let capabilityExpanded = $state(false);
+  let capabilityOverflows = $state(false);
+  let capabilityPillsEl: HTMLElement | undefined = $state();
 
-  const groups: { decision: SectionDecision; label: string }[] = [
-    { decision: 'excluded', label: 'Excluded' },
-    { decision: 'kept', label: 'Kept' },
-  ];
-
-  function inGroup(sections: VisibleSection[], decision: SectionDecision) {
-    return sections.filter((section) => section.decision === decision);
+  function ordered(sections: VisibleSection[]): VisibleSection[] {
+    return [
+      ...sections.filter((section) => section.selected && section.count > 0),
+      ...sections.filter((section) => section.selected && section.count === 0),
+      ...sections.filter((section) => !section.selected),
+    ];
   }
+
+  $effect(() => {
+    industries;
+    if (industryPillsEl && !industryExpanded) {
+      industryOverflows = industryPillsEl.scrollHeight > industryPillsEl.clientHeight;
+    }
+  });
+
+  $effect(() => {
+    capabilities;
+    if (capabilityPillsEl && !capabilityExpanded) {
+      capabilityOverflows = capabilityPillsEl.scrollHeight > capabilityPillsEl.clientHeight;
+    }
+  });
 
   function handleExcludeKeydown(event: KeyboardEvent) {
     if (event.key !== 'Enter') return;
@@ -41,61 +55,76 @@
   }
 </script>
 
-{#snippet sectionButtons(sections: VisibleSection[], kind: SectionKind)}
-  {#each groups as group (group.decision)}
-    {@const items = inGroup(sections, group.decision)}
-    <div class="filter-row">
-      <span class="filter-label state-label">{group.label}</span>
-      <div class="filter-pills">
-        {#if items.length === 0}
-          <span class="empty-group">None</span>
-        {:else}
-          {#each items as section (section.slug)}
-            {@const nextLabel = section.decision === 'excluded' ? 'Kept' : 'Excluded'}
-            <button
-              type="button"
-              class="pill decision-pill"
-              class:decision-pill--excluded={section.decision === 'excluded'}
-              class:decision-pill--kept={section.decision === 'kept'}
-              data-slug={section.slug}
-              data-decision={section.decision}
-              aria-label="{section.label}, {decisionName(
-                section.decision,
-              )}. Click to mark {nextLabel}."
-              title="{section.slug}. Click to mark {nextLabel}."
-              onclick={() => onToggle(kind, section.slug)}
-            >
-              {section.label} <span class="pill-count">({section.count})</span>
-            </button>
-          {/each}
-        {/if}
-      </div>
-    </div>
+{#snippet pills(sections: VisibleSection[], kind: SectionKind)}
+  {#each ordered(sections) as section (section.slug)}
+    <button
+      type="button"
+      class="pill"
+      class:pill--active={section.selected}
+      class:pill--empty={section.count === 0}
+      data-slug={section.slug}
+      data-selected={section.selected ? 'true' : 'false'}
+      aria-pressed={section.selected}
+      aria-label={section.selected ? `${section.label}, selected` : section.label}
+      title={section.slug === 'life-sciences'
+        ? 'Pharmaceuticals and biopharma are filed under Life sciences.'
+        : section.slug}
+      onclick={() => onToggle(kind, section.slug)}
+    >
+      {section.label} <span class="pill-count">({section.count})</span>
+    </button>
   {/each}
 {/snippet}
 
 <div class="filter-controls">
-  <p class="cycle-note">
-    Click a section to exclude it or restore it. Every section stays unless it is excluded,
-    including sections added later.
-  </p>
+  <div class="filter-row">
+    <span class="filter-label axis-label">Industries</span>
+    <div class="location-pills-wrap">
+      <div
+        class="filter-pills filter-pills--wrap"
+        class:filter-pills--collapsed={!industryExpanded}
+        bind:this={industryPillsEl}
+      >
+        {@render pills(industries, 'industry')}
+      </div>
+      {#if industryOverflows || industryExpanded}
+        <button
+          type="button"
+          class="show-more-btn"
+          class:show-more-btn--collapsed={!industryExpanded}
+          onclick={() => (industryExpanded = !industryExpanded)}
+        >
+          {industryExpanded ? 'Less' : 'More'}
+        </button>
+      {/if}
+    </div>
+  </div>
 
-  <h3 class="group-heading" id="industry-filters">Industries</h3>
-  <p class="group-note">From the industry section of the URL.</p>
-  {@render sectionButtons(industries, 'industry')}
-  <p class="group-note">
-    Pharmaceuticals and biopharma have no industry URL of their own. McKinsey files them under Life
-    sciences.
-  </p>
+  <div class="filter-row">
+    <span class="filter-label axis-label" title="职能栏目">Capabilities</span>
+    <div class="location-pills-wrap">
+      <div
+        class="filter-pills filter-pills--wrap"
+        class:filter-pills--collapsed={!capabilityExpanded}
+        bind:this={capabilityPillsEl}
+      >
+        {@render pills(capabilities, 'capability')}
+      </div>
+      {#if capabilityOverflows || capabilityExpanded}
+        <button
+          type="button"
+          class="show-more-btn"
+          class:show-more-btn--collapsed={!capabilityExpanded}
+          onclick={() => (capabilityExpanded = !capabilityExpanded)}
+        >
+          {capabilityExpanded ? 'Less' : 'More'}
+        </button>
+      {/if}
+    </div>
+  </div>
 
-  <h3 class="group-heading" id="capability-filters">
-    Capabilities <span lang="zh">职能栏目</span>
-  </h3>
-  <p class="group-note">From the capability section of the URL. Category tags are ignored.</p>
-  {@render sectionButtons(capabilities, 'capability')}
-
-  <div class="filter-row filter-row--stacked exclude-field">
-    <label class="filter-label" for="mckinsey-exclude">Exclude titles containing…</label>
+  <div class="filter-row">
+    <label class="filter-label axis-label" for="mckinsey-exclude">Exclude</label>
     <input
       id="mckinsey-exclude"
       class="search-input"
@@ -104,47 +133,15 @@
       bind:value={excludeInput}
       onkeydown={handleExcludeKeydown}
     />
-    <span class="group-note">Matches the title only. Press Enter to add it.</span>
   </div>
 </div>
 
 <style>
-  .cycle-note,
-  .group-note,
-  .empty-group {
-    margin: 0;
-    color: var(--text-light);
-    font-size: var(--fs-xs);
-    line-height: 1.5;
+  .axis-label {
+    min-width: 12ch;
   }
 
-  .group-heading {
-    margin: var(--space-sm) 0 0;
-    color: var(--text);
-    font-size: var(--fs-xs);
-    font-weight: 500;
-    letter-spacing: 0.05em;
-    line-height: 1.5;
-    text-transform: uppercase;
-  }
-
-  .state-label {
-    min-width: 7.5rem;
-  }
-
-  .decision-pill--excluded {
-    background-color: var(--bubble-pm);
-    border-color: var(--color-pm);
-    color: var(--text);
-  }
-
-  .decision-pill--kept {
-    background-color: var(--bubble-visual);
-    border-color: var(--color-visual);
-    color: var(--text);
-  }
-
-  .exclude-field {
-    margin-top: var(--space-sm);
+  .filter-row .search-input {
+    margin-bottom: 0;
   }
 </style>

@@ -27,8 +27,9 @@ import '../../styles/privacy.css';
     <section class="section">
       <h2>Local Storage</h2>
       <p>
-        If you do not enter an email, the sections you have excluded and your title keywords stay in
-        this browser's local storage. Every other section stays. Those choices are not sent to this
+        If you do not enter an email, the sections you have turned off, a cleared row that shows
+        every section, and your title keywords stay in this browser's local storage. A section you
+        have not turned off stays, including one added later. Those choices are not sent to this
         site. Clearing site data in the browser removes them.
       </p>
     </section>
@@ -44,10 +45,10 @@ import '../../styles/privacy.css';
       <p>
         The mailbox record keeps the confirmed email address so this page can show which address the
         browser is synced as, and so the confirmation message can be sent. Each browser's access
-        token is stored only as a SHA-256 hash. Synced settings are the excluded section slugs and
-        the title keywords. Every section that is not excluded stays. Article text is not stored.
-        Disconnecting a browser removes its access token. Another confirmed browser for the same
-        email keeps its own access.
+        token is stored only as a SHA-256 hash. Synced settings are the sections you turned off,
+        whether a row is cleared so every section in it shows, and the title keywords. A section you
+        have not turned off stays. Article text is not stored. Disconnecting a browser removes its
+        access token. Another confirmed browser for the same email keeps its own access.
       </p>
       <p>
         A confirmation link expires in 24 hours and works once. A new confirmation email for the
