@@ -7,5 +7,8 @@ node_modules/
 public/data/*.json
 data/
 
+# Third-party built bundle: static export of a marimo notebook, served as-is.
+public/projects/mckinsey-rss-audit/
+
 # lockfile
 package-lock.json
