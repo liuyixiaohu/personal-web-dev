@@ -100,8 +100,9 @@
           whichever device you want to sync and click the link there.
         </p>
         <p class="sync-meta">
-          The link works once and expires in 24 hours. Until confirmed, this browser only stores
-          your choices locally.
+          The link works once and expires in 24 hours. A new confirmation email for the same address
+          only goes out once every 10 minutes, so check your spam folder before requesting another.
+          Until confirmed, this browser only stores your choices locally.
         </p>
         <div class="sync-actions">
           <button type="button" class="pill" onclick={close}>Done</button>
@@ -129,6 +130,9 @@
             {busy ? 'Sending…' : 'Send confirmation link'}
           </button>
         </form>
+        <p class="sync-meta">
+          A new confirmation email for the same address only goes out once every 10 minutes.
+        </p>
         <p class="sync-meta">
           Typing someone else's email never reveals or changes their saved filters. Only the browser
           that opens the confirmation link gains access.
