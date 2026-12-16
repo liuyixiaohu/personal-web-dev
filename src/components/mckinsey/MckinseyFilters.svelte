@@ -61,7 +61,6 @@
       type="button"
       class="pill"
       class:pill--active={section.selected}
-      class:pill--empty={section.count === 0}
       data-slug={section.slug}
       data-selected={section.selected ? 'true' : 'false'}
       aria-pressed={section.selected}
