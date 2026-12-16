@@ -25,10 +25,10 @@
   } from './eventUtils';
   import EventFilters from './EventFilters.svelte';
   import EventCard from './EventCard.svelte';
-  import EventSync from './EventSync.svelte';
+  import EventEmailSync from './EventEmailSync.svelte';
   import { rankWithinDay } from './intentRanking';
   import { createIntentSearch } from './useIntentSearch.svelte';
-  import { createEventSync } from './useEventSync.svelte';
+  import { createEmailSync } from './useEmailSync.svelte';
   import { type SyncSettings, canonicalJSON } from './syncUtils';
   import Popup from '../Popup.svelte';
   import '../../styles/filters.css';
@@ -102,7 +102,7 @@
     return canonicalJSON(next);
   }
 
-  const sync = createEventSync({ currentSettings, applySettings });
+  const sync = createEmailSync({ currentSettings, applySettings });
 
   // --- Data fetching ---
   // Show events whose Pacific start day is today or later. Applied and ignored
@@ -136,7 +136,7 @@
     } finally {
       loading = false;
     }
-    sync.pullIfConnected();
+    sync.refreshFromStorage();
   });
 
   // --- Derived filter options (single-pass) ---
@@ -307,20 +307,18 @@
           Last checked: {formatUpdatedAt(updatedAt)} (Refreshes once daily)
         </span>
         <p class="sync-hint">
-          {#if sync.code}
+          {#if sync.connected}
             Your filters and handled events stay in sync across devices.
           {:else}
-            Keep your filters and handled events on your other devices.
+            Keep your filters and handled events on your other devices with a confirmed email.
           {/if}
-          <EventSync
-            code={sync.code}
+          <EventEmailSync
+            email={sync.email}
+            connected={sync.connected}
             syncedAt={sync.syncedAt}
             status={sync.status}
             error={sync.error}
-            onCreate={sync.create}
-            onJoin={sync.join}
-            onShowCode={() => sync.code}
-            onRotate={sync.rotate}
+            onRequestConfirmation={sync.requestConfirmation}
             onDisconnect={sync.disconnect}
           />
         </p>
@@ -484,8 +482,9 @@
       <p class="privacy-desc">
         Event data is fetched from a public source and displayed directly in your browser. Applied
         and ignored choices stay on this device until that event's start day has passed. Your
-        choices are sent to this site only if you turn on Sync with a code, and only to the devices
-        that have that code. Current intent stays in your browser for this visit.
+        choices are sent to this site only if you confirm an email for cross-device sync, and only
+        for the browsers that open the confirmation link. Current intent stays in your browser for
+        this visit.
       </p>
       <a href="/events/privacy" class="privacy-link">Full privacy policy →</a>
     </section>

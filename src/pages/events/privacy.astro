@@ -9,7 +9,7 @@ import '../../styles/privacy.css';
 
     <header class="privacy-header">
       <h1>Privacy Policy</h1>
-      <p class="privacy-updated">Last updated: November 12, 2026</p>
+      <p class="privacy-updated">Last updated: December 16, 2026</p>
     </header>
 
     <section class="section">
@@ -17,7 +17,7 @@ import '../../styles/privacy.css';
       <p>
         The Bay Area Tech and AI Events page displays the tech and AI events Luma is currently
         listing for the Bay Area. It runs in your browser, and it can optionally sync your choices
-        between your devices (see Optional Sync below).
+        between your devices once you confirm an email address (see Optional Sync below).
       </p>
     </section>
 
@@ -87,13 +87,25 @@ import '../../styles/privacy.css';
     <section class="section">
       <h2>Optional Sync</h2>
       <p>
-        Your filter and handled-event choices leave your browser only if you choose to sync. If you
-        create a sync code, this page sends your selected locations, selected days, New filter,
-        excluded keywords, and applied or ignored events (with the event name, date, location, and
-        host fields) to this site's sync storage, so your other devices can read the same settings.
-        Your sync code is stored only as a one-way hash, so the site cannot read it back. Anyone who
-        has the code can read and change those settings. Disconnecting a device removes the code
-        from that device only. Synced settings are kept until you rotate or stop using the code.
+        Your filter and handled-event choices leave your browser only if you choose to sync. To sync
+        across devices, you enter your email on the events page and confirm the link sent to that
+        mailbox. Only after that link is opened does the browser that opened it gain access to that
+        email's stored settings. Entering someone else's email does not reveal or change their
+        settings.
+      </p>
+      <p>
+        Once confirmed, this page sends your selected locations, selected days, New filter, excluded
+        keywords, and applied or ignored events (with the event name, date, location, and host
+        fields) to this site's sync storage, so your other confirmed browsers can read the same
+        settings. Email addresses are stored only as a one-way hash in sync storage, and each
+        browser's access token is stored only as a one-way hash, so the site cannot read either one
+        back. Disconnecting a browser removes its access token. Synced settings are kept until you
+        disconnect every browser for that email, after which the stored settings may be removed.
+      </p>
+      <p>
+        A confirmed email may later be reused for recommendations or notifications within this
+        feature. Separately subscribing to event-update emails is unchanged (see Email Subscriptions
+        above).
       </p>
     </section>
 
