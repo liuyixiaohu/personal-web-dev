@@ -95,6 +95,8 @@ body {
    space, so the footer rests at the bottom of the viewport even when content
    is short — without forcing a scroll when content already fits. */
 body {
+  /* The root already scales with the viewport. Reuse that size without scaling rem twice. */
+  --fs-base: 1rem;
   display: flex;
   flex-direction: column;
 }

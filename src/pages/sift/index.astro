@@ -2,12 +2,12 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { siftChangelog } from '../../data/siftChangelog';
 
-const latestSiftVersion = siftChangelog[0]?.version ?? 'v3.1';
+const latestSiftVersion = siftChangelog[0].version;
 ---
 
 <BaseLayout
-  title="Sift | Clean Up Your LinkedIn Feed (Chrome Extension)"
-  description="Sift is a Chrome extension that cleans up your LinkedIn feed and flags suspicious job listings. Free, open source, runs entirely in your browser. By Kun Li."
+  title="Sift | LinkedIn Feed Filters and Job Search for Chrome"
+  description="Hide LinkedIn ads, mute keywords, and spot reposted jobs and sponsorship restrictions in your results. Sift is a free, open-source Chrome extension by Kun Li."
 >
   <main id="main" class="sift-page grid-page">
     <a href="/projects/#touch-fish" class="back-link">← Projects</a>
@@ -17,8 +17,8 @@ const latestSiftVersion = siftChangelog[0]?.version ?? 'v3.1';
       <div class="sift-hero-top">
         <img src="/images/sift-icon.webp" alt="Sift icon" class="sift-logo" />
         <div class="sift-hero-title">
-          <h1>Sift <span class="sift-version">{latestSiftVersion}</span></h1>
-          <p class="sift-tagline">Take back a LinkedIn worth your time.</p>
+          <h1>Sift <span class="sift-version">Source {latestSiftVersion}</span></h1>
+          <p class="sift-tagline">Filter your LinkedIn feed and spot jobs worth a closer look.</p>
         </div>
       </div>
       <div class="sift-hero-cta">
@@ -44,6 +44,36 @@ const latestSiftVersion = siftChangelog[0]?.version ?? 'v3.1';
       </p>
     </header>
 
+    <section class="section sift-features" aria-label="What Sift does">
+      <div>
+        <h2>Clean up your feed</h2>
+        <p>
+          Hide ads and suggested posts. If a topic keeps coming up, select a phrase and right-click
+          to mute it. Pause Sift anytime to see the full feed.
+        </p>
+      </div>
+      <div>
+        <h2>Find jobs worth your time</h2>
+        <p>
+          See reposts, unpaid roles, and sponsorship restrictions in your results. A green Good
+          Match stays visible unless the job also has a red flag.
+        </p>
+      </div>
+      <details>
+        <summary>Why I chose to skip jobs marked Viewed</summary>
+        <p>
+          LinkedIn often shows sponsorship details only after I open a job. Sift used to open every
+          listing to check. On one results page, LinkedIn had already marked 23 of 25 jobs as
+          Viewed. Why open those 23 again?
+        </p>
+        <p>
+          I chose to use LinkedIn’s Viewed label so Sift wouldn’t need to keep its own history of
+          job IDs. In that test, Sift opened just the two remaining listings. A quick glance can
+          count as a view, so opening any job manually still runs the checks.
+        </p>
+      </details>
+    </section>
+
     <!-- Changelog (inline) -->
     <section class="section">
       <h2>Changelog</h2>
@@ -68,10 +98,10 @@ const latestSiftVersion = siftChangelog[0]?.version ?? 'v3.1';
     <section class="section">
       <h2>Privacy</h2>
       <p>
-        Sift runs entirely in your browser. No data is collected, transmitted, or stored externally.
-        All preferences and stats stay on your device.
+        Sift filters content in your browser. Your rules and counts stay on your device. Scan Jobs
+        opens listings on LinkedIn, which may mark them as Viewed.
       </p>
-      <a href="/sift/privacy" class="sift-link">Full privacy policy →</a>
+      <a href="/sift/privacy/" class="sift-link">Full privacy policy →</a>
     </section>
 
     <!-- Open Source -->
@@ -88,6 +118,10 @@ const latestSiftVersion = siftChangelog[0]?.version ?? 'v3.1';
 </BaseLayout>
 
 <style>
+  .sift-page {
+    overflow-wrap: anywhere;
+  }
+
   /* Hero */
   .sift-hero {
     display: flex;
@@ -115,12 +149,13 @@ const latestSiftVersion = siftChangelog[0]?.version ?? 'v3.1';
     line-height: 1.05;
     color: var(--text);
     display: inline-flex;
+    flex-wrap: wrap;
     align-items: baseline;
     gap: 0.5rem;
   }
 
   .sift-version {
-    font-size: var(--fs-base);
+    font-size: var(--fs-xs);
     color: var(--text-light);
     font-weight: 400;
   }
@@ -212,6 +247,37 @@ const latestSiftVersion = siftChangelog[0]?.version ?? 'v3.1';
 
   .sift-link:hover {
     opacity: 0.7;
+  }
+
+  .sift-features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: var(--space-md);
+    line-height: 1.5;
+  }
+
+  .sift-features h2 {
+    font-size: var(--fs-md);
+    letter-spacing: normal;
+    text-transform: none;
+    color: var(--text);
+    margin-bottom: var(--space-xs);
+  }
+
+  .sift-features details {
+    grid-column: 1 / -1;
+    border-top: 1px solid var(--border);
+    padding-top: var(--space-sm);
+  }
+
+  .sift-features summary {
+    cursor: pointer;
+    font-weight: 500;
+  }
+
+  .sift-features details p {
+    margin-top: var(--space-xs);
+    max-width: 65ch;
   }
 
   /* Changelog (inline) */

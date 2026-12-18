@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#faf7f2" />
+    <title>Data files — McKinsey RSS coverage audit | Kun Li</title>
+    <meta
+      name="description"
+      content="Public data files the McKinsey RSS coverage audit notebook reads."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #faf7f2;
+        --text: #1f2328;
+        --text-light: #5a636b;
+        --border: #e2ded8;
+        --font-body: 'EB Garamond', 'LXGW WenKai', 'PingFang SC', Georgia, serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--font-body);
+        font-size: clamp(1rem, 0.9rem + 0.5vw, 1.25rem);
+        line-height: 1.6;
+      }
+      main {
+        max-width: 42rem;
+        margin: 0 auto;
+        padding: clamp(4rem, 8vh, 6rem) clamp(1rem, 4vw, 3rem) 4rem;
+      }
+      .back-link {
+        display: inline-block;
+        font-size: 0.75rem;
+        color: var(--text-light);
+        text-decoration: none;
+        margin-bottom: clamp(1.5rem, 3vw, 3rem);
+      }
+      .back-link:hover {
+        color: var(--text);
+      }
+      h1 {
+        font-size: clamp(1.75rem, 1.7rem + 0.38vw, 1.953rem);
+        font-weight: 500;
+        line-height: 1.2;
+        margin: 0 0 clamp(0.5rem, 1vw, 0.75rem);
+      }
+      p {
+        color: var(--text-light);
+        margin: 0 0 clamp(1rem, 2vw, 2rem);
+      }
+      ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      li a {
+        display: block;
+        padding: 0.6rem 0;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+        color: var(--text);
+        text-decoration: none;
+        font-size: 1.25rem;
+        font-weight: 500;
+        transition: opacity 0.15s ease;
+      }
+      li a:hover {
+        opacity: 0.6;
+      }
+      li a .desc {
+        display: block;
+        font-size: 0.75rem;
+        font-weight: 400;
+        color: var(--text-light);
+        margin-top: 0.15rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <a class="back-link" href="/projects/mckinsey-rss-audit/">← Back to report</a>
+      <h1>Data files</h1>
+      <p>
+        The public data files the notebook reads. Everything on this page is served from the site
+        itself; no external sources.
+      </p>
+      <ul>
+        <li>
+          <a href="./rss_items.json"
+            >rss_items.json<span class="desc"
+              >Archived McKinsey RSS items across the collection window.</span
+            ></a
+          >
+        </li>
+        <li>
+          <a href="./rss_snapshots.jsonl"
+            >rss_snapshots.jsonl<span class="desc"
+              >Per-snapshot RSS window sizes, one JSON object per line.</span
+            ></a
+          >
+        </li>
+        <li>
+          <a href="./emails_featured.csv"
+            >emails_featured.csv<span class="desc"
+              >One row per capability-alert email in the window, with its featured URL and the RSS
+              match result.</span
+            ></a
+          >
+        </li>
+        <li>
+          <a href="./rss_only.csv"
+            >rss_only.csv<span class="desc"
+              >RSS items not featured in any email during the window.</span
+            ></a
+          >
+        </li>
+        <li>
+          <a href="./email_links_not_in_rss.csv"
+            >email_links_not_in_rss.csv<span class="desc"
+              >Email links not matched to any RSS item.</span
+            ></a
+          >
+        </li>
+      </ul>
+    </main>
+  </body>
+</html>
