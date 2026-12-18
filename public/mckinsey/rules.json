@@ -1,0 +1,348 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-17T00:00:00Z",
+  "notes": "Selection rules for the McKinsey reading list.",
+  "url_section_excludes": {
+    "capabilities": [
+      "geopolitics",
+      "sustainability"
+    ],
+    "industries": [
+      "aerospace-and-defense",
+      "automotive-and-assembly",
+      "chemicals",
+      "engineering-construction-and-building-materials",
+      "industrials",
+      "life-sciences",
+      "metals-and-mining",
+      "public-sector",
+      "semiconductors",
+      "social-sector"
+    ]
+  },
+  "podcast_url_fragments": [
+    "podcasts-and-videos",
+    "future-of-asia-podcasts"
+  ],
+  "explainer_url_fragment": "featured-insights/mckinsey-explainers/",
+  "test_article_regex": "-test\\d*$|testing article|for-product-testing",
+  "keyword_excludes": [
+    [
+      "pharma",
+      "pharma"
+    ],
+    [
+      "biotech",
+      "biotech"
+    ],
+    [
+      "life sciences",
+      "\\blife[- ]scien"
+    ],
+    [
+      "medtech",
+      "\\bmedtech|\\bmedical devices?\\b"
+    ],
+    [
+      "drug",
+      "\\bdrugs?\\b"
+    ],
+    [
+      "clinical trial",
+      "\\bclinical trials?\\b"
+    ],
+    [
+      "aerospace",
+      "\\baerospace"
+    ],
+    [
+      "defense",
+      "\\bdefen[cs]e\\b"
+    ],
+    [
+      "military",
+      "\\bmilitar"
+    ],
+    [
+      "chemical",
+      "\\bchemical"
+    ],
+    [
+      "metals",
+      "\\bmetals?\\b"
+    ],
+    [
+      "mining",
+      "\\bmining\\b|\\bminers?\\b"
+    ],
+    [
+      "steel",
+      "\\bsteel"
+    ],
+    [
+      "public sector",
+      "\\bpublic[- ]sector"
+    ],
+    [
+      "government",
+      "\\bgovernments?\\b"
+    ],
+    [
+      "social sector",
+      "\\bsocial[- ]sector"
+    ],
+    [
+      "nonprofit",
+      "\\bnon-?profit|\\bphilanthrop|\\bfor-purpose"
+    ],
+    [
+      "semiconductor",
+      "\\bsemiconductor"
+    ],
+    [
+      "chip",
+      "\\bchips?\\b|\\bchipmakers?\\b"
+    ],
+    [
+      "automotive",
+      "\\bautomotive|\\bautomakers?\\b"
+    ],
+    [
+      "EV",
+      "\\bEVs?\\b|\\belectric vehicles?\\b"
+    ],
+    [
+      "industrial",
+      "\\bindustrials?\\b"
+    ],
+    [
+      "construction",
+      "\\bconstruction\\b"
+    ],
+    [
+      "building materials",
+      "\\bbuilding materials|\\bcement\\b"
+    ],
+    [
+      "sustainability",
+      "\\bsustainab"
+    ],
+    [
+      "decarbonization",
+      "\\bdecarboni"
+    ],
+    [
+      "net zero",
+      "\\bnet[- ]zero"
+    ],
+    [
+      "climate",
+      "\\bclimate\\b"
+    ],
+    [
+      "emissions",
+      "\\bemissions?\\b"
+    ],
+    [
+      "energy transition",
+      "\\benergy transition"
+    ],
+    [
+      "ESG",
+      "\\bESG\\b"
+    ],
+    [
+      "geopolitics",
+      "\\bgeopolit"
+    ],
+    [
+      "tariff",
+      "\\btariffs?\\b"
+    ]
+  ],
+  "case_sensitive_excludes": [
+    "ESG",
+    "EV"
+  ],
+  "summary_ok": [
+    "ESG",
+    "aerospace",
+    "biotech",
+    "chemical",
+    "climate",
+    "clinical trial",
+    "decarbonization",
+    "energy transition",
+    "life sciences",
+    "medtech",
+    "net zero",
+    "public sector",
+    "semiconductor",
+    "social sector",
+    "sustainability"
+  ],
+  "high_score_sections": [
+    "capabilities/operations",
+    "capabilities/quantumblack",
+    "capabilities/strategy-and-corporate-finance",
+    "capabilities/tech-and-ai",
+    "industries/technology-media-and-telecommunications"
+  ],
+  "interest_bonuses": [
+    [
+      "AI",
+      "agentic",
+      "\\bagentic\\b|\\bAI agents?\\b",
+      "TS"
+    ],
+    [
+      "AI",
+      "gen AI",
+      "\\bgen(erative)? ?AI\\b",
+      "TS"
+    ],
+    [
+      "AI",
+      "LLM",
+      "\\bLLMs?\\b|large language model",
+      "TS"
+    ],
+    [
+      "Product",
+      "product mgmt",
+      "\\bproduct (management|managers?|development|teams?|leaders?)\\b",
+      "TS"
+    ],
+    [
+      "Product",
+      "forward-deployed",
+      "forward[- ]deployed",
+      "TS"
+    ],
+    [
+      "Software",
+      "software/SaaS",
+      "\\bsoftware\\b|\\bSaaS\\b",
+      "TS"
+    ],
+    [
+      "Software",
+      "B2B/enterprise tech",
+      "\\bB2B\\b|\\benterprise (software|technology|tech)\\b",
+      "TS"
+    ],
+    [
+      "Pricing",
+      "pricing",
+      "\\bpricing\\b|\\bmonetiz",
+      "TS"
+    ],
+    [
+      "GTM",
+      "go-to-market",
+      "\\bgo-to-market\\b|\\bGTM\\b",
+      "TS"
+    ],
+    [
+      "GTM",
+      "sales/marketing",
+      "\\bsales\\b|\\bmarketing\\b|\\bCMOs?\\b",
+      "T"
+    ],
+    [
+      "GTM",
+      "growth",
+      "\\b(revenue|commercial) growth\\b|\\bgrowth strateg",
+      "TS"
+    ],
+    [
+      "GTM",
+      "customer",
+      "\\bcustomers?\\b",
+      "T"
+    ],
+    [
+      "Data",
+      "analytics",
+      "\\banalytics\\b",
+      "TS"
+    ],
+    [
+      "Data",
+      "data",
+      "\\bdata\\b",
+      "T"
+    ],
+    [
+      "Data",
+      "semantic",
+      "semantic layer|master data|data platform",
+      "TS"
+    ],
+    [
+      "Strategy",
+      "strategy",
+      "\\bstrateg(y|ies|ic)\\b",
+      "T"
+    ],
+    [
+      "Strategy",
+      "CEO/board",
+      "\\bCEOs?\\b|\\bboards?\\b|\\bC-suite\\b",
+      "T"
+    ],
+    [
+      "Deals",
+      "M&A",
+      "\\bM&A\\b|\\bmergers?\\b|\\bacquisitions?\\b|\\bdeals?\\b",
+      "TS"
+    ],
+    [
+      "Deals",
+      "business building",
+      "business building|new business(es)?\\b|\\bventures?\\b|\\bstartups?\\b",
+      "TS"
+    ],
+    [
+      "Ops",
+      "operating model",
+      "\\boperating models?\\b",
+      "TS"
+    ],
+    [
+      "Ops",
+      "operations",
+      "\\boperations\\b",
+      "T"
+    ],
+    [
+      "Ops",
+      "supply chain",
+      "\\bsupply chains?\\b",
+      "T"
+    ],
+    [
+      "TMT",
+      "TMT",
+      "\\btelecoms?\\b|\\btelcos?\\b|\\btech companies\\b|\\bhyperscalers?\\b",
+      "TS"
+    ]
+  ],
+  "case_sensitive_bonuses": [
+    "B2B/enterprise tech",
+    "CEO/board",
+    "LLM",
+    "M&A",
+    "gen AI",
+    "go-to-market",
+    "software/SaaS"
+  ],
+  "nonordinary_url_regex": "how-we-help-clients|mckinsey-on-books|-on-winning-|-on-making-",
+  "nonordinary_category_regex": "podcast|talks operations|how we help clients|mckinsey on books",
+  "nonordinary_title_regex": "interview|conversation with|author talks",
+  "interest_bonus_cap": 3,
+  "high_section_score": 2,
+  "base_section_score": 1,
+  "candidate_lookback_days": 13,
+  "neardup_similarity": 0.75
+}
