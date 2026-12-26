@@ -1,13 +1,170 @@
-"""Shared utilities for event fetch/merge scripts."""
+"""Shared utilities for event fetch/merge scripts.
+
+HTTPS calls go through a requests session. A bare ``requests.get`` or
+``requests.post`` never installs an SSLContext. The adapter keeps certificate
+and hostname checks on and offers the hybrid group first.
+"""
 
 from __future__ import annotations
 
+import http.client
 import json
+import os
+import ssl
+import sys
 import time
 from datetime import datetime, timezone
 from pathlib import Path
 
 import requests
+from requests.adapters import HTTPAdapter
+
+# Hybrid first. Both classical groups stay until a logged handshake shows the hybrid.
+TLS_GROUPS = ("X25519MLKEM768", "secp384r1", "x25519")
+
+
+def group_list() -> str:
+    return ":".join(TLS_GROUPS)
+
+
+def client_context() -> ssl.SSLContext:
+    """Default-verifying context whose ClientHello leads with the hybrid group."""
+    context = ssl.create_default_context()
+    if context.verify_mode != ssl.CERT_REQUIRED or context.check_hostname is not True:
+        raise RuntimeError(
+            "ssl.create_default_context() did not leave certificate and hostname verification on."
+        )
+    if not hasattr(context, "set_groups"):
+        raise RuntimeError(
+            "ssl.SSLContext.set_groups is missing. "
+            f"Python {sys.version.split()[0]} ({ssl.OPENSSL_VERSION}) cannot set TLS groups. "
+            "Python 3.15 or newer, linked to OpenSSL 3.5 or newer, is required."
+        )
+    groups = group_list()
+    try:
+        context.set_groups(groups)
+    except NotImplementedError as exc:
+        raise RuntimeError(
+            "ssl.SSLContext.set_groups is not implemented by this OpenSSL. "
+            f"{ssl.OPENSSL_VERSION} is too old to offer X25519MLKEM768."
+        ) from exc
+    except (ssl.SSLError, ValueError) as exc:
+        raise RuntimeError(
+            f"OpenSSL rejected the TLS group list {groups} ({ssl.OPENSSL_VERSION}). "
+            "OpenSSL 3.5 or newer is required, and it must accept "
+            "X25519MLKEM768, secp384r1, and x25519. This step does not continue "
+            "with the default groups."
+        ) from exc
+    return context
+
+
+class HybridTLSAdapter(HTTPAdapter):
+    """HTTPS adapter. requests uses the context only for sessions that mount this."""
+
+    def __init__(self, *args, **kwargs) -> None:
+        self.ssl_context = client_context()
+        super().__init__(*args, **kwargs)
+
+    def init_poolmanager(self, connections, maxsize, block=False, **pool_kwargs):
+        pool_kwargs["ssl_context"] = self.ssl_context
+        return super().init_poolmanager(connections, maxsize, block=block, **pool_kwargs)
+
+    def proxy_manager_for(self, proxy, **proxy_kwargs):
+        proxy_kwargs["ssl_context"] = self.ssl_context
+        return super().proxy_manager_for(proxy, **proxy_kwargs)
+
+    def build_connection_pool_key_attributes(self, request, verify, cert=None):
+        # Per-request pool kwargs replace the manager context. Put ours here or
+        # requests speaks TLS with its own default groups.
+        if verify is False:
+            raise RuntimeError(
+                "Certificate verification must stay on. Refusing to send without it."
+            )
+        host_params, pool_kwargs = super().build_connection_pool_key_attributes(
+            request, verify, cert
+        )
+        pool_kwargs["ssl_context"] = self.ssl_context
+        return host_params, pool_kwargs
+
+    def send(self, request, stream=False, timeout=None, verify=True, cert=None, proxies=None):
+        if verify is False:
+            raise RuntimeError(
+                "Certificate verification must stay on. Refusing to send without it."
+            )
+        response = super().send(
+            request,
+            stream=stream,
+            timeout=timeout,
+            verify=verify,
+            cert=cert,
+            proxies=proxies,
+        )
+        log_response_group(response)
+        return response
+
+
+def https_session() -> requests.Session:
+    """Session for Luma, Cloudflare, and the other HTTPS calls in these scripts."""
+    session = requests.Session()
+    session.mount("https://", HybridTLSAdapter())
+    return session
+
+
+def _ssl_socket(response: requests.Response) -> ssl.SSLSocket | None:
+    raw = getattr(response, "raw", None)
+    connection = getattr(raw, "_connection", None)
+    if connection is None:
+        connection = getattr(raw, "connection", None)
+    sock = getattr(connection, "sock", None)
+    if isinstance(sock, ssl.SSLSocket):
+        return sock
+    return None
+
+
+def log_negotiated_group(sock: object) -> None:
+    """Record SSLSocket.group() only. Never certificates, tokens, or bodies."""
+    if not isinstance(sock, ssl.SSLSocket):
+        return
+    try:
+        name = sock.group()
+    except NotImplementedError as exc:
+        raise RuntimeError(
+            "SSLSocket.group() is not implemented by this OpenSSL. "
+            f"{ssl.OPENSSL_VERSION} cannot report the negotiated TLS group."
+        ) from exc
+    if not isinstance(name, str) or not name:
+        raise RuntimeError("The TLS handshake finished without a negotiated group name.")
+    _emit_group(name)
+
+
+def log_response_group(response: object) -> None:
+    if isinstance(response, requests.Response):
+        url = response.url or ""
+        if url.startswith("http://"):
+            return
+        sock = _ssl_socket(response)
+        if sock is None:
+            raise RuntimeError("Could not read the negotiated TLS group from the HTTPS response.")
+        log_negotiated_group(sock)
+        return
+    if isinstance(response, http.client.HTTPResponse):
+        # HTTPResponse.fp is a BufferedReader over SocketIO. _sock is the SSLSocket.
+        fp = getattr(response, "fp", None)
+        raw = getattr(fp, "raw", None)
+        sock = getattr(raw, "_sock", None)
+        if not isinstance(sock, ssl.SSLSocket):
+            raise RuntimeError("Could not read the negotiated TLS group from the HTTPS response.")
+        log_negotiated_group(sock)
+
+
+def _emit_group(name: str) -> None:
+    line = f"Negotiated TLS group: {name}"
+    print(line)
+    summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if not summary:
+        return
+    with open(summary, "a", encoding="utf-8") as handle:
+        handle.write(f"- {line}\n")
 
 
 def request_with_retry(
@@ -21,11 +178,13 @@ def request_with_retry(
     """GET *url* with retry on transient and 5xx errors.
 
     Returns the raw ``requests.Response`` so callers can use ``.json()``
-    or ``.text`` as needed.
+    or ``.text`` as needed. HTTPS calls use ``https_session`` so the hybrid
+    group list is actually offered.
     """
     for attempt in range(max_retries + 1):
+        session = https_session()
         try:
-            resp = requests.get(url, params=params, headers=headers, timeout=30)
+            resp = session.get(url, params=params, headers=headers, timeout=30)
             resp.raise_for_status()
             return resp
         except (requests.exceptions.ConnectionError, requests.exceptions.Timeout) as e:
@@ -41,6 +200,8 @@ def request_with_retry(
                 time.sleep(backoff)
             else:
                 raise
+        finally:
+            session.close()
     # Unreachable in practice (the last attempt either returns or raises),
     # but keeps mypy happy.
     raise RuntimeError("request_with_retry: exhausted retries without result")
@@ -217,3 +378,20 @@ def prune_past_events(
             del events_map[aid]
             pruned += 1
     return pruned
+
+
+def main() -> int:
+    """Exit unless this interpreter can offer the group list. No network, no secrets."""
+    print(f"Python {sys.version.split()[0]}")
+    print(ssl.OPENSSL_VERSION)
+    try:
+        client_context()
+    except RuntimeError as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 1
+    print(f"OpenSSL accepted the TLS group list {group_list()}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

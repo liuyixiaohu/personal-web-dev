@@ -19,6 +19,20 @@ from scripts.enrich_event_summaries import (
 )
 
 
+def _patch_summary_post(response):
+    """The Workers AI call has to go through the TLS session. requests.post does not."""
+    session = Mock()
+    session.post.return_value = response
+    return (
+        patch("scripts.enrich_event_summaries.https_session", return_value=session),
+        patch(
+            "scripts.enrich_event_summaries.requests.post",
+            side_effect=AssertionError("requests.post ignores the TLS adapter"),
+        ),
+        session,
+    )
+
+
 class EventSummaryTests(unittest.TestCase):
     def test_prosemirror_detail_is_flattened(self):
         detail = {
@@ -132,14 +146,12 @@ class EventSummaryTests(unittest.TestCase):
         }
         fake_response.raise_for_status = Mock()
 
-        with patch(
-            "scripts.enrich_event_summaries.requests.post",
-            return_value=fake_response,
-        ) as post:
+        session_patch, bare_post, session = _patch_summary_post(fake_response)
+        with session_patch, bare_post:
             result = request_batch(items, {"account_id": "acc-123", "token": "tok-xyz"})
 
         self.assertEqual(result, {"evt-a": "Summary A.", "evt-b": None})
-        call = post.call_args
+        call = session.post.call_args
         self.assertIn("acc-123", call.kwargs["url"] if "url" in call.kwargs else call.args[0])
         headers = call.kwargs["headers"]
         self.assertEqual(headers["Authorization"], "Bearer tok-xyz")
@@ -164,10 +176,8 @@ class EventSummaryTests(unittest.TestCase):
             },
         }
         fake_response.raise_for_status = Mock()
-        with patch(
-            "scripts.enrich_event_summaries.requests.post",
-            return_value=fake_response,
-        ):
+        session_patch, bare_post, _session = _patch_summary_post(fake_response)
+        with session_patch, bare_post:
             result = request_batch(items, {"account_id": "acc", "token": "tok"})
         self.assertEqual(result, {"evt-a": "A one-sentence summary."})
 
@@ -187,10 +197,8 @@ class EventSummaryTests(unittest.TestCase):
             },
         }
         fake_response.raise_for_status = Mock()
-        with patch(
-            "scripts.enrich_event_summaries.requests.post",
-            return_value=fake_response,
-        ):
+        session_patch, bare_post, _session = _patch_summary_post(fake_response)
+        with session_patch, bare_post:
             result = request_batch(items, {"account_id": "acc", "token": "tok"})
         self.assertEqual(result, {"evt-only": "Reassigned summary."})
 
@@ -204,10 +212,8 @@ class EventSummaryTests(unittest.TestCase):
             "result": None,
         }
         fake_response.raise_for_status = Mock()
-        with patch(
-            "scripts.enrich_event_summaries.requests.post",
-            return_value=fake_response,
-        ):
+        session_patch, bare_post, _session = _patch_summary_post(fake_response)
+        with session_patch, bare_post:
             result = request_batch(items, {"account_id": "acc", "token": "tok"})
         self.assertEqual(result, {})
 
