@@ -6,6 +6,65 @@ export interface SiftChangelogEntry {
 
 export const siftChangelog: SiftChangelogEntry[] = [
   {
+    version: "v3.6.0",
+    why: {
+      en: "Manage skipped companies in their own tab and export visible jobs as CSV.",
+      zh: "在独立标签页管理跳过公司，并将当前可见职位导出为 CSV。",
+    },
+    changes: {
+      en: [
+        "Added a Companies tab to view, search, add, and remove skipped companies in sync with Controls.",
+        "Added an Export jobs button on LinkedIn job search pages that downloads visible jobs locally as CSV with a sift flag column for dimmed cards.",
+      ],
+      zh: [
+        "新增 Companies 标签页，可查看、搜索、添加和移除跳过公司，并与 Controls 保持同步。",
+        "在 LinkedIn 职位搜索页的弹窗中新增 Export jobs 按钮，可在本地将当前可见职位导出为 CSV，并附带 sift flag 列标出淡化卡片。",
+      ],
+    },
+  },
+  {
+    version: "v3.5.0",
+    why: {
+      en: "Added area filtering, clearer job hints and a choice for how Reposted counts.",
+      zh: "新增地区筛选和更清楚的职位提示，并可选择 Reposted 是否算作红旗。",
+    },
+    changes: {
+      en: [
+        "Added Your areas to flag listings outside your chosen locations while keeping remote roles in area by default.",
+        "Added a job type comparison and Remote option badge to Job detail hints without dimming cards.",
+        "Added a toggle to count Reposted as a red flag or keep it as a gray label.",
+        "Moved badges to the bottom right, kept the panel fully on screen, and reduced wrong job detail hints.",
+      ],
+      zh: [
+        "新增 Your areas 地区筛选，可标记不在指定地点的职位，并默认将远程职位视为符合范围。",
+        "职位详情提示新增工作类型比对和远程选项徽章，且不会淡化卡片。",
+        "新增开关，可选择将 Reposted 计为红旗或仅保留为灰色标签。",
+        "将徽章移至卡片右下角，让面板完整留在屏幕内，并减少错误的职位详情提示。",
+      ],
+    },
+  },
+  {
+    version: "v3.4.0",
+    why: {
+      en: "Badges now explain themselves, and optional controls keep filtering reversible.",
+      zh: "徽章现在会说明触发原因，并新增可选控制让过滤更灵活。",
+    },
+    changes: {
+      en: [
+        "Hover any badge to see the matched keyword, company entry, or job description sentence.",
+        "Added Never Skip Titles With to keep matching titles even when a skip keyword also matches.",
+        "Added an option to ask before auto skipping a company and optional job detail hints that never dim cards.",
+        "Recorded automatically skipped companies and cleared stale skip labels when rules change.",
+      ],
+      zh: [
+        "悬停任意徽章即可查看触发该标记的关键词、公司条目或职位描述原句。",
+        "新增 Never Skip Titles With，即使同时命中跳过关键词也会保留匹配标题。",
+        "新增自动跳过公司前先询问的选项，以及不会淡化卡片的可选职位详情提示。",
+        "记录自动跳过的公司，并在规则变更时清除过时的跳过标签。",
+      ],
+    },
+  },
+  {
     version: "v3.3.0",
     why: {
       en: "Spend less time reopening listings and keep promising roles in sight.",
