@@ -15,20 +15,18 @@ export const siftChangelog: SiftChangelogEntry[] = [
       en: [
         "Added a Companies tab to view, search, add, and remove skipped companies in sync with Controls.",
         "Added an Export jobs button on LinkedIn job search pages that downloads visible jobs locally as CSV with a sift flag column for dimmed cards.",
-        "Fixed the Companies tab to safely ignore entries that are not strings.",
       ],
       zh: [
         "新增 Companies 标签页，可查看、搜索、添加和移除跳过公司，并与 Controls 保持同步。",
         "在 LinkedIn 职位搜索页的弹窗中新增 Export jobs 按钮，可在本地将当前可见职位导出为 CSV，并附带 sift flag 列标出淡化卡片。",
-        "修复 Companies 标签页遇到非字符串条目时的处理问题。",
       ],
     },
   },
   {
     version: "v3.5.0",
     why: {
-      en: "Existing filters stay the same, with new area and job hint controls plus cleaner badges.",
-      zh: "现有过滤行为保持不变，新增地区筛选、职位提示选项和更清晰的徽章布局。",
+      en: "Added area filtering, clearer job hints and a choice for how Reposted counts.",
+      zh: "新增地区筛选和更清楚的职位提示，并可选择 Reposted 是否算作红旗。",
     },
     changes: {
       en: [
