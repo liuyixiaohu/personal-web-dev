@@ -18,6 +18,11 @@ from pathlib import Path
 
 import requests
 
+try:
+    from .common import https_session
+except ImportError:
+    from common import https_session
+
 EVENTS_FILE = Path(__file__).resolve().parent.parent / "public/data/events.json"
 LUMA_API_URL = os.environ.get("LUMA_API_URL") or "https://api.lu.ma"
 # Llama 3.3 70B fp8-fast is on Workers AI's JSON Mode allow-list (so the
@@ -66,8 +71,9 @@ def is_due(event: dict, now: datetime) -> bool:
 
 def fetch_detail(event: dict) -> tuple[str, str] | None:
     for attempt in range(3):
+        session = https_session()
         try:
-            response = requests.get(
+            response = session.get(
                 f"{LUMA_API_URL.rstrip('/')}/event/get",
                 params={"event_api_id": event["api_id"]},
                 timeout=30,
@@ -81,6 +87,8 @@ def fetch_detail(event: dict) -> tuple[str, str] | None:
                 print(f"  Detail unavailable for {event['api_id']}: {exc}")
                 return None
             time.sleep(2 ** attempt)
+        finally:
+            session.close()
     return None
 
 
@@ -166,15 +174,19 @@ def request_batch(items: list[dict], credentials: dict) -> dict[str, str | None]
         },
     }
     for attempt in range(5):
-        response = requests.post(
-            url,
-            headers={
-                "Authorization": f"Bearer {credentials['token']}",
-                "Content-Type": "application/json",
-            },
-            json=request_body,
-            timeout=90,
-        )
+        session = https_session()
+        try:
+            response = session.post(
+                url,
+                headers={
+                    "Authorization": f"Bearer {credentials['token']}",
+                    "Content-Type": "application/json",
+                },
+                json=request_body,
+                timeout=90,
+            )
+        finally:
+            session.close()
         if response.status_code in (429, 500, 502, 503, 504) and attempt < 4:
             time.sleep(min(30, 2 ** attempt * 3))
             continue

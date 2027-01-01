@@ -49,6 +49,10 @@ import urllib.request
 from pathlib import Path
 from urllib.parse import urlparse
 
+if str(Path(__file__).resolve().parent) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+from common import client_context, log_response_group
+
 PYODIDE_VERSION = "v314.0.0"
 MARIMO_VERSION = "0.26.1"
 
@@ -100,7 +104,8 @@ INDEX_HTML = REPO_ROOT / "public" / "projects" / "mckinsey-rss-audit" / "index.h
 
 def fetch(url: str) -> bytes:
     req = urllib.request.Request(url, headers={"User-Agent": "vendor-mckinsey-rss-audit/1.0"})
-    with urllib.request.urlopen(req, timeout=120) as resp:
+    with urllib.request.urlopen(req, timeout=120, context=client_context()) as resp:
+        log_response_group(resp)
         return resp.read()
 
 

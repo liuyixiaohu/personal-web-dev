@@ -37,6 +37,9 @@ test('event updates use a pull request and explicitly dispatch required checks',
   }
 
   assert.doesNotMatch(fetchEventsWorkflow, /git push(?:\s+origin)?\s+main/);
+  assert.match(fetchEventsWorkflow, /ubuntu-26\.04/);
+  assert.match(fetchEventsWorkflow, /\.\/\.github\/actions\/tls-python/);
+  assert.doesNotMatch(fetchEventsWorkflow, /python-version: '3\.12'/);
 });
 
 test('subscriber notifications wait for production and have a daily fallback', () => {
